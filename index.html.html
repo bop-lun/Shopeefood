@@ -1,0 +1,2498 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Thu nhập">
+  <meta name="theme-color" content="#F2F2F7">
+  <title>Thu nhập</title>
+  <style>
+    :root {
+      --bg: #F2F2F7;
+      --surface: #FFFFFF;
+      --surface-secondary: #EFEFF4;
+      --text: #111111;
+      --text-secondary: #6C6C70;
+      --text-tertiary: #AEAEB2;
+      --accent: #FF6600;
+      --accent-soft: rgba(255, 102, 0, 0.14);
+      --accent-text: #C44E00;
+      --divider: rgba(60, 60, 67, 0.10);
+      --danger: #D93025;
+      --radius-card: 22px;
+      --radius-btn: 16px;
+      --radius-chip: 12px;
+      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.03);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --dur-fast: 160ms;
+      --dur-med: 260ms;
+      --dur-sync: 520ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif;
+      font-size: 15px;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100dvh;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      margin: 0;
+      transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    input {
+      font-family: inherit;
+      color: var(--text);
+    }
+
+    .app {
+      max-width: 460px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      padding: max(16px, env(safe-area-inset-top, 16px)) 16px max(28px, env(safe-area-inset-bottom, 28px));
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius-card);
+      border: 0.5px solid rgba(0, 0, 0, 0.04);
+      box-shadow: var(--shadow-card);
+      padding: 16px;
+    }
+
+    /* 1. Apple Large Title Header */
+    .header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 2px 2px 2px;
+    }
+
+    .header-left {
+      min-width: 0;
+    }
+
+    .large-title {
+      margin: 0;
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.6px;
+      line-height: 1.1;
+      color: var(--text);
+    }
+
+    .header-sub {
+      margin-top: 4px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .settings-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 0.5px solid rgba(0, 0, 0, 0.05);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Backup Reminder Banner */
+    .backup-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 0.5px solid rgba(255, 102, 0, 0.25);
+      border-radius: 999px;
+      padding: 8px 10px 8px 14px;
+      font-size: 12.5px;
+      color: var(--text);
+      box-shadow: var(--shadow-card);
+    }
+
+    .backup-banner.show {
+      display: flex;
+    }
+
+    .backup-banner-text {
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .backup-banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .banner-btn-save {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .banner-btn-close {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--surface-secondary);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    /* 2. Hero Card — Apple Fitness Ring Layout */
+    .hero-card {
+      padding: 16px 18px 18px;
+    }
+
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      color: var(--text);
+    }
+
+    .hero-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 108px;
+      height: 108px;
+      flex-shrink: 0;
+    }
+
+    .ring-svg {
+      width: 108px;
+      height: 108px;
+      display: block;
+    }
+
+    .ring-progress-arc {
+      transition: stroke-dashoffset var(--dur-sync) var(--ease-out);
+    }
+
+    .ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .ring-pct {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      color: var(--text);
+    }
+
+    .hero-stack {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .hero-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .hero-amount {
+      font-size: clamp(26px, 7.6vw, 32px);
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      line-height: 1.1;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hero-unit {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-left: 2px;
+    }
+
+    .hero-goal-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .hero-goal-text {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .jpy-pill {
+      background: var(--surface-secondary);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* 3. Symmetric 2-Column Metric Cards */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .metric-card {
+      padding: 14px 14px 12px;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .metric-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .metric-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .metric-badge {
+      background: var(--surface-secondary);
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .metric-sub {
+      margin-top: 2px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .metric-value {
+      margin-top: 4px;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .metric-value.accent {
+      color: var(--accent);
+    }
+
+    .metric-value.mono {
+      color: var(--text);
+    }
+
+    .tick-chart-wrap {
+      margin-top: 10px;
+    }
+
+    .tick-svg {
+      width: 100%;
+      height: 44px;
+      display: block;
+    }
+
+    .tick-axis {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 4px;
+      font-size: 9px;
+      font-weight: 500;
+      color: var(--text-tertiary);
+    }
+
+    /* 4. Primary Action Row + Quick Chips */
+    .actions-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      height: 50px;
+      border-radius: var(--radius-btn);
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .btn-secondary {
+      height: 50px;
+      border-radius: var(--radius-btn);
+      background: var(--surface);
+      color: var(--text);
+      border: 0.5px solid rgba(0, 0, 0, 0.04);
+      box-shadow: var(--shadow-card);
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .chips-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .chip-btn {
+      min-width: 0;
+      height: 40px;
+      border-radius: var(--radius-chip);
+      background: var(--surface);
+      color: var(--text);
+      border: 0.5px solid rgba(0, 0, 0, 0.04);
+      box-shadow: var(--shadow-card);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    /* 5. Compact 7-Day Card */
+    .chart-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .chart-head .card-title {
+      margin: 0;
+    }
+
+    .chart-pill {
+      background: var(--surface-secondary);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .chart-meta {
+      margin-top: 3px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .bars-grid {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+      align-items: end;
+      height: 108px;
+    }
+
+    .bar-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      gap: 5px;
+    }
+
+    .bar-track {
+      width: 100%;
+      max-width: 24px;
+      height: 78px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .bar-fill {
+      width: 100%;
+      border-radius: 8px 8px 4px 4px;
+      background: #E5E5EA;
+      min-height: 4px;
+      transition: height var(--dur-sync) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+    }
+
+    .bar-fill.has-data {
+      background: #D1D1D6;
+    }
+
+    .bar-fill.active {
+      background: var(--accent);
+    }
+
+    .bar-day {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      line-height: 1.1;
+    }
+
+    .bar-btn.is-active .bar-day {
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    /* 6. History Card (iOS Inset Grouped List) */
+    .history-card {
+      padding: 16px 0 8px;
+    }
+
+    .history-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 0 16px 10px;
+    }
+
+    .history-title-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .history-title-stack .card-title {
+      margin: 0;
+    }
+
+    .swipe-hint {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-tertiary);
+      display: none;
+    }
+
+    .swipe-hint.show {
+      display: block;
+    }
+
+    .segmented {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface-secondary);
+      border-radius: 9px;
+      padding: 2px;
+      width: 148px;
+      flex-shrink: 0;
+    }
+
+    .seg-indicator {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: calc(50% - 2px);
+      height: calc(100% - 4px);
+      background: var(--surface);
+      border-radius: 7px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      transition: transform var(--dur-med) var(--ease-out);
+      pointer-events: none;
+    }
+
+    .segmented[data-filter="all"] .seg-indicator {
+      transform: translateX(100%);
+    }
+
+    .seg-btn {
+      position: relative;
+      z-index: 1;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 5px 6px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .seg-btn.active {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .date-group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background: #FAFAFC;
+      border-top: 0.5px solid var(--divider);
+      border-bottom: 0.5px solid var(--divider);
+    }
+
+    .date-group-head:first-child {
+      border-top: none;
+    }
+
+    .date-group-net {
+      color: var(--text);
+    }
+
+    /* Swipeable Row with iOS Indented Hairline */
+    .tx-wrap {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tx-wrap::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 58px;
+      right: 0;
+      height: 0.5px;
+      background: var(--divider);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .tx-wrap:last-child::after {
+      display: none;
+    }
+
+    .tx-actions {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 124px;
+      display: flex;
+    }
+
+    .tx-action-btn {
+      flex: 1;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tx-action-edit {
+      background: #6C6C70;
+    }
+
+    .tx-action-del {
+      background: var(--danger);
+    }
+
+    .tx-front {
+      position: relative;
+      z-index: 1;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      transform: translateX(0);
+      transition: transform var(--dur-med) var(--ease-out);
+      touch-action: pan-y;
+      cursor: pointer;
+    }
+
+    .tx-front.dragging {
+      transition: none;
+    }
+
+    .tx-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .tx-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .tx-icon.order {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .tx-icon.expense {
+      background: var(--surface-secondary);
+      color: var(--text);
+    }
+
+    .tx-info {
+      min-width: 0;
+    }
+
+    .tx-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tx-time {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 1px;
+    }
+
+    .tx-amount {
+      font-size: 14.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .tx-amount.order {
+      color: var(--text);
+    }
+
+    .tx-amount.expense {
+      color: var(--text-secondary);
+    }
+
+    .empty-state {
+      padding: 26px 16px 24px;
+      text-align: center;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    /* Bottom Sheets */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.36);
+      z-index: 100;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--dur-med) var(--ease-out);
+    }
+
+    .sheet-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 460px;
+      max-height: 92dvh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-radius: 26px 26px 0 0;
+      padding: 8px 18px max(24px, env(safe-area-inset-bottom, 24px));
+      transform: translateY(100%);
+      transition: transform var(--dur-med) var(--ease-out);
+    }
+
+    .sheet-backdrop.open .sheet {
+      transform: translateY(0);
+    }
+
+    .sheet-grabber {
+      width: 36px;
+      height: 5px;
+      border-radius: 999px;
+      background: #D1D1D6;
+      margin: 0 auto 14px;
+    }
+
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .sheet-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      color: var(--text);
+    }
+
+    .sheet-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--surface-secondary);
+      color: var(--text-secondary);
+      font-size: 19px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .input-box {
+      width: 100%;
+      height: 48px;
+      border-radius: 14px;
+      border: 1px solid #E5E5EA;
+      background: #F9F9FB;
+      padding: 0 14px;
+      font-size: 16px;
+      font-weight: 700;
+      outline: none;
+      transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+    }
+
+    .input-box:focus {
+      border-color: var(--accent);
+      background: #FFFFFF;
+    }
+
+    .preset-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .preset-chip {
+      height: 36px;
+      border-radius: 10px;
+      background: var(--surface-secondary);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .cat-btn {
+      height: 38px;
+      border-radius: 11px;
+      background: var(--surface-secondary);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .cat-btn.active {
+      background: var(--text);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    /* Custom iOS-Safe Date & Time Pickers */
+    .dt-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .picker-box {
+      position: relative;
+      height: 48px;
+      border-radius: 14px;
+      border: 1px solid #E5E5EA;
+      background: #F9F9FB;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .picker-display {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      pointer-events: none;
+    }
+
+    .picker-native {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+      -webkit-appearance: none;
+      appearance: none;
+      border: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .form-error {
+      margin-top: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--danger);
+      display: none;
+    }
+
+    .form-error.show {
+      display: block;
+    }
+
+    .sheet-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .btn-full {
+      width: 100%;
+      height: 48px;
+      border-radius: 14px;
+      font-size: 15.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-full.primary {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-full.dark {
+      background: var(--text);
+      color: #FFFFFF;
+    }
+
+    .btn-full.danger-outline {
+      background: var(--surface);
+      color: var(--danger);
+      border: 1px solid rgba(217, 48, 37, 0.28);
+    }
+
+    .btn-full.danger-solid {
+      background: var(--danger);
+      color: #FFFFFF;
+    }
+
+    .settings-section {
+      border-top: 0.5px solid var(--divider);
+      margin-top: 16px;
+      padding-top: 16px;
+    }
+
+    .settings-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .backup-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .backup-btn {
+      height: 40px;
+      border-radius: 11px;
+      background: var(--surface-secondary);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .import-box {
+      display: none;
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 14px;
+      background: #F9F9FB;
+      border: 1px solid #E5E5EA;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .import-box.show {
+      display: flex;
+    }
+
+    .import-text {
+      font-size: 12.5px;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .import-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr 0.7fr;
+      gap: 6px;
+    }
+
+    .mini-btn {
+      height: 34px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .mini-btn.dark { background: var(--text); color: #FFFFFF; }
+    .mini-btn.accent { background: var(--accent); color: #FFFFFF; }
+    .mini-btn.gray { background: var(--surface-secondary); color: var(--text-secondary); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: max(20px, env(safe-area-inset-bottom, 20px));
+      transform: translate(-50%, 14px);
+      background: #1C1C1E;
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-med) var(--ease-out);
+      white-space: nowrap;
+      max-width: calc(100vw - 32px);
+    }
+
+    .toast.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, 0);
+    }
+
+    .toast-undo {
+      color: #FF8533;
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- 1. Apple Large Title Header -->
+    <header class="header">
+      <div class="header-left">
+        <h1 class="large-title">Hôm nay</h1>
+        <div id="headerDateSub" class="header-sub">Thứ Năm, 24 thg 12</div>
+      </div>
+      <button type="button" id="btnOpenSettings" class="settings-btn" aria-label="Cài đặt">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Optional Backup Reminder Banner -->
+    <div id="backupBanner" class="backup-banner" role="status">
+      <span class="backup-banner-text">Quá 7 ngày chưa sao lưu JSON</span>
+      <div class="backup-banner-actions">
+        <button type="button" id="bannerExportBtn" class="banner-btn-save">Sao lưu</button>
+        <button type="button" id="bannerDismissBtn" class="banner-btn-close" aria-label="Đóng">&times;</button>
+      </div>
+    </div>
+
+    <!-- 2. Hero Card — Tiến độ ngày (Apple Fitness Ring Layout) -->
+    <section class="card hero-card" aria-label="Tiến độ ngày">
+      <h2 class="card-title">Tiến độ ngày</h2>
+      <div class="hero-row">
+        <div class="ring-wrap" aria-label="Vòng tiến độ mục tiêu">
+          <svg class="ring-svg" width="108" height="108" viewBox="0 0 112 112" fill="none">
+            <circle cx="56" cy="56" r="44" fill="none" stroke="rgba(255,102,0,0.14)" stroke-width="15"></circle>
+            <circle id="ringProgress" class="ring-progress-arc" cx="56" cy="56" r="44" fill="none" stroke="#FF6600" stroke-width="15" stroke-linecap="round" transform="rotate(-90 56 56)" stroke-dasharray="276.46" stroke-dashoffset="276.46"></circle>
+            <circle id="ringStartDot" cx="56" cy="12" r="6" fill="#FF6600" stroke="none"></circle>
+            <path id="ringStartArrow" d="M54 9.5L57.5 12L54 14.5" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <div class="ring-center">
+            <span id="ringPercent" class="ring-pct tabular">0%</span>
+          </div>
+        </div>
+
+        <div class="hero-stack">
+          <span class="hero-label">Thực nhận</span>
+          <div class="hero-amount tabular"><span id="netAmount">0</span><span class="hero-unit">đ</span></div>
+          <div class="hero-goal-row">
+            <span class="hero-goal-text tabular"><span id="goalCurrent" style="color:#FF6600;font-weight:700">0</span> <span style="color:#6C6C70">/ <span id="goalTarget">300k</span></span></span>
+            <button type="button" id="jpyBadgeBtn" class="jpy-pill tabular" aria-label="Chỉnh tỷ giá Yên Nhật">≈ ¥0</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 2-Column Symmetric Apple Fitness Metric Cards -->
+    <section class="metrics-grid" aria-label="Chỉ số hôm nay">
+      <div class="card metric-card">
+        <div class="metric-head">
+          <span class="metric-title">Tổng đơn</span>
+          <span id="orderCountBadge" class="metric-badge tabular">0 đơn</span>
+        </div>
+        <div id="avgPerOrder" class="metric-sub tabular">TB 0 đ / đơn</div>
+        <div id="grossAmount" class="metric-value accent tabular">0 đ</div>
+        <div class="tick-chart-wrap">
+          <svg id="orderTickSvg" class="tick-svg" width="100%" height="44" viewBox="0 0 160 44" fill="none" preserveAspectRatio="none"></svg>
+          <div class="tick-axis tabular"><span>00h</span><span>06h</span><span>12h</span><span>18h</span></div>
+        </div>
+      </div>
+
+      <div class="card metric-card">
+        <div class="metric-head">
+          <span class="metric-title">Chi phí</span>
+          <span id="expenseRatioBadge" class="metric-badge tabular">0%</span>
+        </div>
+        <div id="expenseSub" class="metric-sub">Chưa phát sinh</div>
+        <div id="expenseAmount" class="metric-value mono tabular">0 đ</div>
+        <div class="tick-chart-wrap">
+          <svg id="expenseTickSvg" class="tick-svg" width="100%" height="44" viewBox="0 0 160 44" fill="none" preserveAspectRatio="none"></svg>
+          <div class="tick-axis tabular"><span>00h</span><span>06h</span><span>12h</span><span>18h</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Primary Action Row + 5 Non-Clipping Preset Chips -->
+    <section class="actions-wrap" aria-label="Thao tác nhanh">
+      <div class="action-row">
+        <button type="button" id="btnAddOrder" class="btn-primary">+ Thêm đơn</button>
+        <button type="button" id="btnAddExpense" class="btn-secondary">− Chi phí</button>
+      </div>
+      <div class="chips-grid">
+        <button type="button" class="chip-btn tabular" data-quick="13500">13.5k</button>
+        <button type="button" class="chip-btn tabular" data-quick="15000">15k</button>
+        <button type="button" class="chip-btn tabular" data-quick="18000">18k</button>
+        <button type="button" class="chip-btn tabular" data-quick="22000">22k</button>
+        <button type="button" class="chip-btn tabular" data-quick="25000">25k</button>
+      </div>
+    </section>
+
+    <!-- 5. Compact 7-Day Card -->
+    <section class="card" aria-label="7 ngày gần nhất">
+      <div class="chart-head">
+        <h2 class="card-title">7 ngày gần nhất</h2>
+        <span id="chartSelectedVal" class="chart-pill tabular">0 đ</span>
+      </div>
+      <div id="chartSelectedMeta" class="chart-meta tabular">Hôm nay • 0 đơn • Chạm cột xem chi tiết</div>
+      <div id="sevenDayBars" class="bars-grid"></div>
+    </section>
+
+    <!-- 6. History Section (iOS Inset Grouped List) -->
+    <section class="card history-card" aria-label="Lịch sử">
+      <div class="history-head">
+        <div class="history-title-stack">
+          <h2 class="card-title">Lịch sử</h2>
+          <span id="swipeHint" class="swipe-hint">Vuốt trái để sửa/xóa</span>
+        </div>
+        <div id="segmentedFilter" class="segmented" data-filter="today" role="tablist">
+          <div class="seg-indicator"></div>
+          <button type="button" class="seg-btn active" data-filter-btn="today" role="tab" aria-selected="true">Hôm nay</button>
+          <button type="button" class="seg-btn" data-filter-btn="all" role="tab" aria-selected="false">Tất cả</button>
+        </div>
+      </div>
+      <div id="historyList" class="history-list"></div>
+    </section>
+  </div>
+
+  <!-- Order Bottom Sheet -->
+  <div id="orderSheetBackdrop" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="orderSheetTitle">
+    <div class="sheet">
+      <div class="sheet-grabber"></div>
+      <div class="sheet-head">
+        <h3 id="orderSheetTitle" class="sheet-title">Thêm đơn</h3>
+        <button type="button" class="sheet-close" data-close-sheet="orderSheetBackdrop" aria-label="Đóng">&times;</button>
+      </div>
+      <form id="orderForm" novalidate>
+        <div class="field">
+          <label class="field-label" for="orderBaseInput">Tiền ship cơ bản (VNĐ)</label>
+          <input id="orderBaseInput" class="input-box tabular" type="text" inputmode="numeric" autocomplete="off" placeholder="">
+          <div class="preset-row">
+            <button type="button" class="preset-chip tabular" data-preset="13500">13.5k</button>
+            <button type="button" class="preset-chip tabular" data-preset="15000">15k</button>
+            <button type="button" class="preset-chip tabular" data-preset="18000">18k</button>
+            <button type="button" class="preset-chip tabular" data-preset="22000">22k</button>
+            <button type="button" class="preset-chip tabular" data-preset="25000">25k</button>
+          </div>
+          <div id="orderFormError" class="form-error">Vui lòng nhập tiền ship hợp lệ.</div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="orderTipInput">Tip khách (tùy chọn)</label>
+          <input id="orderTipInput" class="input-box tabular" type="text" inputmode="numeric" autocomplete="off" placeholder="">
+        </div>
+
+        <div class="dt-grid">
+          <div class="field">
+            <span class="field-label">Ngày</span>
+            <div class="picker-box">
+              <span id="orderDateDisplay" class="picker-display tabular">24/12/2026</span>
+              <input id="orderDateInput" class="picker-native" type="date" aria-label="Chọn ngày">
+            </div>
+          </div>
+          <div class="field">
+            <span class="field-label">Giờ</span>
+            <div class="picker-box">
+              <span id="orderTimeDisplay" class="picker-display tabular">00:00</span>
+              <input id="orderTimeInput" class="picker-native" type="time" aria-label="Chọn giờ">
+            </div>
+          </div>
+        </div>
+
+        <div class="sheet-actions">
+          <button type="submit" class="btn-full primary">Lưu đơn</button>
+          <button type="button" id="btnDeleteOrder" class="btn-full danger-outline" style="display:none;">Xóa đơn</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Expense Bottom Sheet -->
+  <div id="expenseSheetBackdrop" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="expenseSheetTitle">
+    <div class="sheet">
+      <div class="sheet-grabber"></div>
+      <div class="sheet-head">
+        <h3 id="expenseSheetTitle" class="sheet-title">Ghi chi phí</h3>
+        <button type="button" class="sheet-close" data-close-sheet="expenseSheetBackdrop" aria-label="Đóng">&times;</button>
+      </div>
+      <form id="expenseForm" novalidate>
+        <div class="field">
+          <span class="field-label">Loại chi phí</span>
+          <div class="cat-grid" id="expenseCatGrid">
+            <button type="button" class="cat-btn active" data-cat="Xăng xe">Xăng xe</button>
+            <button type="button" class="cat-btn" data-cat="Gửi xe">Gửi xe</button>
+            <button type="button" class="cat-btn" data-cat="Ăn uống">Ăn uống</button>
+            <button type="button" class="cat-btn" data-cat="Khác">Khác</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="expenseAmountInput">Số tiền (VNĐ)</label>
+          <input id="expenseAmountInput" class="input-box tabular" type="text" inputmode="numeric" autocomplete="off" placeholder="">
+          <div id="expenseFormError" class="form-error">Vui lòng nhập số tiền hợp lệ.</div>
+        </div>
+
+        <div class="dt-grid">
+          <div class="field">
+            <span class="field-label">Ngày</span>
+            <div class="picker-box">
+              <span id="expenseDateDisplay" class="picker-display tabular">24/12/2026</span>
+              <input id="expenseDateInput" class="picker-native" type="date" aria-label="Chọn ngày">
+            </div>
+          </div>
+          <div class="field">
+            <span class="field-label">Giờ</span>
+            <div class="picker-box">
+              <span id="expenseTimeDisplay" class="picker-display tabular">00:00</span>
+              <input id="expenseTimeInput" class="picker-native" type="time" aria-label="Chọn giờ">
+            </div>
+          </div>
+        </div>
+
+        <div class="sheet-actions">
+          <button type="submit" class="btn-full dark">Lưu chi phí</button>
+          <button type="button" id="btnDeleteExpense" class="btn-full danger-outline" style="display:none;">Xóa chi phí</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Settings Bottom Sheet -->
+  <div id="settingsSheetBackdrop" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="settingsSheetTitle">
+    <div class="sheet">
+      <div class="sheet-grabber"></div>
+      <div class="sheet-head">
+        <h3 id="settingsSheetTitle" class="sheet-title">Cài đặt</h3>
+        <button type="button" class="sheet-close" data-close-sheet="settingsSheetBackdrop" aria-label="Đóng">&times;</button>
+      </div>
+      <form id="settingsForm" novalidate>
+        <div class="field">
+          <label class="field-label" for="settingDailyGoal">Mục tiêu ngày (VNĐ)</label>
+          <input id="settingDailyGoal" class="input-box tabular" type="text" inputmode="numeric" autocomplete="off" placeholder="">
+        </div>
+        <div class="field">
+          <label class="field-label" for="settingJpyRate">Tỷ giá ¥ Nhật (VNĐ / 1 ¥)</label>
+          <input id="settingJpyRate" class="input-box tabular" type="number" step="0.1" min="0.1" inputmode="decimal" autocomplete="off" placeholder="">
+        </div>
+        <button type="submit" class="btn-full primary">Lưu cài đặt</button>
+      </form>
+
+      <div class="settings-section">
+        <div class="settings-label">Sao lưu & Khôi phục</div>
+        <div class="backup-grid">
+          <button type="button" id="btnExportJson" class="backup-btn">Xuất JSON</button>
+          <button type="button" id="btnImportJsonTrigger" class="backup-btn">Nhập JSON</button>
+          <button type="button" id="btnExportCsv" class="backup-btn">Xuất CSV</button>
+        </div>
+        <input id="importJsonInput" type="file" accept=".json,application/json" style="display:none;">
+
+        <div id="importChoiceBox" class="import-box">
+          <div id="importChoiceText" class="import-text">Tìm thấy 0 bản ghi trong file sao lưu.</div>
+          <div class="import-btns">
+            <button type="button" id="btnImportMerge" class="mini-btn dark">Gộp dữ liệu</button>
+            <button type="button" id="btnImportOverwrite" class="mini-btn accent">Ghi đè</button>
+            <button type="button" id="btnImportCancel" class="mini-btn gray">Hủy</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <div class="settings-label">Dữ liệu</div>
+        <button type="button" id="btnClearAll" class="btn-full danger-outline">Xóa toàn bộ dữ liệu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span id="toastText">Đã lưu</span>
+    <button type="button" id="toastUndoBtn" class="toast-undo" style="display:none;">Hoàn tác</button>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      'use strict';
+
+      var STORAGE_KEY = 'shopeefood_minimal_v1';
+      var LEGACY_KEY = 'shopeefood_pro_v2';
+      var RING_CIRCUMFERENCE = 2 * Math.PI * 44; // 276.46015...
+      var SWIPE_WIDTH = 124;
+      var ANIM_MS = 520;
+      var DAY_MS = 86400000;
+
+      var DEFAULT_STATE = {
+        schemaVersion: 1,
+        orders: [],
+        expenses: [],
+        settings: {
+          dailyGoal: 300000,
+          jpyRate: 165,
+          lastBackupAt: null
+        }
+      };
+
+      var state = loadState();
+      var ui = {
+        filter: 'today',
+        selectedChartDate: getLocalDateStr(new Date()),
+        editingOrderId: null,
+        editingExpenseId: null,
+        selectedCategory: 'Xăng xe',
+        pendingImport: null,
+        bannerDismissed: false,
+        openSwipeEl: null,
+        clearAllArmed: false,
+        clearAllTimer: null,
+        deleteOrderArmed: false,
+        deleteOrderTimer: null,
+        deleteExpenseArmed: false,
+        deleteExpenseTimer: null,
+        toastTimer: null,
+        undoFn: null
+      };
+
+      var prevValues = new Map();
+      var rafIds = new Map();
+
+      // Request persistent browser storage safely
+      try {
+        if (navigator.storage && typeof navigator.storage.persist === 'function') {
+          navigator.storage.persist().catch(function () {});
+        }
+      } catch (e) {}
+
+      // ----- Formatting & Date Helpers (Local Timezone Only) -----
+      function getLocalDateStr(dObj) {
+        var d = dObj instanceof Date ? dObj : new Date(dObj);
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+
+      function getLocalTimeStr(dObj) {
+        var d = dObj instanceof Date ? dObj : new Date(dObj);
+        return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+      }
+
+      function formatAppleDateSub(dObj) {
+        var weekdays = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+        return weekdays[dObj.getDay()] + ', ' + dObj.getDate() + ' thg ' + (dObj.getMonth() + 1);
+      }
+
+      function formatDisplayDate(iso) {
+        if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return '--/--/----';
+        var p = iso.split('-');
+        return p[2] + '/' + p[1] + '/' + p[0];
+      }
+
+      function formatGroupDate(iso) {
+        var today = getLocalDateStr(new Date());
+        var y = new Date();
+        y.setDate(y.getDate() - 1);
+        if (iso === today) return 'Hôm nay';
+        if (iso === getLocalDateStr(y)) return 'Hôm qua';
+        var p = iso.split('-');
+        return p[2] + '/' + p[1];
+      }
+
+      function formatDots(num) {
+        var n = Math.round(Number(num) || 0);
+        var sign = n < 0 ? '-' : '';
+        return sign + String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      }
+
+      function formatVnd(num) {
+        return formatDots(num) + ' đ';
+      }
+
+      function formatK(num) {
+        var n = Math.round(Number(num) || 0);
+        var sign = n < 0 ? '-' : '';
+        var abs = Math.abs(n);
+        if (abs < 1000) return sign + String(abs);
+        var kVal = Math.round((abs / 1000) * 10) / 10;
+        var kStr = (kVal % 1 === 0) ? String(kVal.toFixed(0)) : String(kVal.toFixed(1));
+        return sign + kStr + 'k';
+      }
+
+      function formatYen(vnd, rate) {
+        var safeRate = (Number(rate) > 0 && isFinite(rate)) ? Number(rate) : 165;
+        var yen = Math.round((Number(vnd) || 0) / safeRate);
+        if (yen < 0) return '≈ -¥' + formatDots(Math.abs(yen));
+        return '≈ ¥' + formatDots(yen);
+      }
+
+      function parseFormattedInt(str) {
+        var d = String(str || '').replace(/\D+/g, '');
+        return d ? parseInt(d, 10) : 0;
+      }
+
+      function getOrderTotal(o) {
+        if (!o) return 0;
+        return (Number(o.base) || 0) + (Number(o.bonus) || 0) + (Number(o.tip) || 0);
+      }
+
+      function makeId(prefix) {
+        return prefix + '_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+      }
+
+      function sanitizeState(raw) {
+        var s = (raw && typeof raw === 'object') ? raw : {};
+        var rs = (s.settings && typeof s.settings === 'object') ? s.settings : {};
+        var dailyGoal = Number(rs.dailyGoal);
+        var jpyRate = Number(rs.jpyRate);
+        return {
+          schemaVersion: 1,
+          orders: Array.isArray(s.orders) ? s.orders.map(function (o) {
+            return {
+              id: (o && o.id) ? String(o.id) : makeId('o'),
+              base: Math.max(0, Math.round(Number(o && o.base) || 0)),
+              bonus: Math.max(0, Math.round(Number(o && o.bonus) || 0)),
+              tip: Math.max(0, Math.round(Number(o && o.tip) || 0)),
+              date: (o && /^\d{4}-\d{2}-\d{2}$/.test(o.date)) ? o.date : getLocalDateStr(new Date()),
+              time: (o && /^\d{2}:\d{2}$/.test(o.time)) ? o.time : getLocalTimeStr(new Date())
+            };
+          }) : [],
+          expenses: Array.isArray(s.expenses) ? s.expenses.map(function (e) {
+            return {
+              id: (e && e.id) ? String(e.id) : makeId('e'),
+              category: (e && e.category) ? String(e.category) : 'Khác',
+              amount: Math.max(0, Math.round(Number(e && e.amount) || 0)),
+              date: (e && /^\d{4}-\d{2}-\d{2}$/.test(e.date)) ? e.date : getLocalDateStr(new Date()),
+              time: (e && /^\d{2}:\d{2}$/.test(e.time)) ? e.time : getLocalTimeStr(new Date())
+            };
+          }) : [],
+          settings: {
+            dailyGoal: (dailyGoal > 0 && isFinite(dailyGoal)) ? Math.round(dailyGoal) : DEFAULT_STATE.settings.dailyGoal,
+            jpyRate: (jpyRate > 0 && isFinite(jpyRate)) ? jpyRate : DEFAULT_STATE.settings.jpyRate,
+            lastBackupAt: rs.lastBackupAt ? Number(rs.lastBackupAt) : null
+          }
+        };
+      }
+
+      function loadState() {
+        try {
+          var saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) return sanitizeState(JSON.parse(saved));
+          var legacy = localStorage.getItem(LEGACY_KEY);
+          if (legacy) {
+            var migrated = sanitizeState(JSON.parse(legacy));
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
+            return migrated;
+          }
+        } catch (err) {}
+        return sanitizeState(DEFAULT_STATE);
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {}
+      }
+
+      function prefersReducedMotion() {
+        try {
+          return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      // Synchronized Number Animation (Map tracks previous value, runs ONLY on change)
+      function animateNumber(key, el, target, formatter) {
+        if (!el) return;
+        var nextVal = Math.round(Number(target) || 0);
+        if (!prevValues.has(key)) {
+          prevValues.set(key, nextVal);
+          el.textContent = formatter(nextVal);
+          return;
+        }
+        var fromVal = prevValues.get(key);
+        if (fromVal === nextVal) return;
+
+        prevValues.set(key, nextVal);
+        if (rafIds.has(key)) {
+          cancelAnimationFrame(rafIds.get(key));
+          rafIds.delete(key);
+        }
+        if (prefersReducedMotion()) {
+          el.textContent = formatter(nextVal);
+          return;
+        }
+        var startTs = performance.now();
+        function step(now) {
+          var t = Math.min(1, (now - startTs) / ANIM_MS);
+          var eased = 1 - Math.pow(1 - t, 3);
+          var cur = Math.round(fromVal + (nextVal - fromVal) * eased);
+          el.textContent = formatter(cur);
+          if (t < 1) {
+            rafIds.set(key, requestAnimationFrame(step));
+          } else {
+            el.textContent = formatter(nextVal);
+            rafIds.delete(key);
+          }
+        }
+        rafIds.set(key, requestAnimationFrame(step));
+      }
+
+      // Live dot thousands separator with caret preservation
+      function bindMoneyInput(inputEl) {
+        if (!inputEl) return;
+        inputEl.addEventListener('input', function () {
+          var raw = inputEl.value;
+          var selStart = inputEl.selectionStart || 0;
+          var digitsBefore = raw.slice(0, selStart).replace(/\D/g, '').length;
+          var clean = raw.replace(/\D/g, '').replace(/^0+(?=\d)/, '');
+          var formatted = clean.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+          inputEl.value = formatted;
+
+          var pos = 0;
+          var seen = 0;
+          while (pos < formatted.length && seen < digitsBefore) {
+            if (/\d/.test(formatted.charAt(pos))) seen++;
+            pos++;
+          }
+          try { inputEl.setSelectionRange(pos, pos); } catch (e) {}
+        });
+      }
+
+      function showToast(msg, undoCb) {
+        var toast = document.getElementById('toast');
+        var text = document.getElementById('toastText');
+        var undoBtn = document.getElementById('toastUndoBtn');
+        text.textContent = msg;
+        ui.undoFn = typeof undoCb === 'function' ? undoCb : null;
+        undoBtn.style.display = ui.undoFn ? 'inline-block' : 'none';
+        toast.classList.add('show');
+        if (ui.toastTimer) clearTimeout(ui.toastTimer);
+        ui.toastTimer = setTimeout(function () {
+          toast.classList.remove('show');
+          ui.undoFn = null;
+        }, ui.undoFn ? 4000 : 2500);
+      }
+
+      // ----- Aggregation -----
+      function getDaySummary(isoDate) {
+        var orders = state.orders.filter(function (o) { return o.date === isoDate; });
+        var expenses = state.expenses.filter(function (e) { return e.date === isoDate; });
+        var gross = orders.reduce(function (acc, o) { return acc + getOrderTotal(o); }, 0);
+        var expTotal = expenses.reduce(function (acc, e) { return acc + (Number(e.amount) || 0); }, 0);
+
+        var catTotals = {};
+        expenses.forEach(function (e) {
+          var c = e.category || 'Khác';
+          catTotals[c] = (catTotals[c] || 0) + (Number(e.amount) || 0);
+        });
+        var topCat = '';
+        var topCatAmt = 0;
+        Object.keys(catTotals).forEach(function (c) {
+          if (catTotals[c] > topCatAmt) {
+            topCatAmt = catTotals[c];
+            topCat = c;
+          }
+        });
+
+        return {
+          orders: orders,
+          expenses: expenses,
+          orderCount: orders.length,
+          expenseCount: expenses.length,
+          gross: gross,
+          expenseTotal: expTotal,
+          net: gross - expTotal,
+          avg: orders.length > 0 ? Math.round(gross / orders.length) : 0,
+          expRatio: gross > 0 ? Math.round((expTotal / gross) * 100) : 0,
+          topCat: topCat
+        };
+      }
+
+      // ----- Render 24-Hour Hairline Tick Charts -----
+      function renderTickSvg(svgId, hourlyTotals, activeColor) {
+        var svg = document.getElementById(svgId);
+        if (!svg) return;
+        var maxVal = 0;
+        for (var h = 0; h < 24; h++) {
+          if (hourlyTotals[h] > maxVal) maxVal = hourlyTotals[h];
+        }
+        var markup = '';
+        for (var i = 0; i < 24; i++) {
+          var x = (i * (160 - 4) / 23) + 2;
+          markup += '<line x1="' + x.toFixed(1) + '" y1="4" x2="' + x.toFixed(1) + '" y2="42" stroke="#E5E5EA" stroke-width="1.5" stroke-linecap="round" />';
+          if (hourlyTotals[i] > 0 && maxVal > 0) {
+            var barH = Math.max(6, Math.round((hourlyTotals[i] / maxVal) * 38));
+            var y1 = 42 - barH;
+            markup += '<line x1="' + x.toFixed(1) + '" y1="' + y1 + '" x2="' + x.toFixed(1) + '" y2="42" stroke="' + activeColor + '" stroke-width="2.6" stroke-linecap="round" />';
+          }
+        }
+        svg.innerHTML = markup;
+      }
+
+      function renderHeaderAndBanner() {
+        document.getElementById('headerDateSub').textContent = formatAppleDateSub(new Date());
+        var hasData = state.orders.length > 0 || state.expenses.length > 0;
+        var lastB = state.settings.lastBackupAt;
+        var overdue = !lastB || (Date.now() - lastB > 7 * DAY_MS);
+        document.getElementById('backupBanner').classList.toggle('show', hasData && overdue && !ui.bannerDismissed);
+      }
+
+      function renderHeroAndMetrics() {
+        var today = getLocalDateStr(new Date());
+        var sum = getDaySummary(today);
+        var goal = Math.max(1, Number(state.settings.dailyGoal) || 300000);
+        var rate = (Number(state.settings.jpyRate) > 0 && isFinite(state.settings.jpyRate)) ? Number(state.settings.jpyRate) : 165;
+
+        var pct = Math.max(0, Math.round((Math.max(0, sum.net) / goal) * 100));
+        var visualRatio = Math.max(0, Math.min(1, Math.max(0, sum.net) / goal));
+
+        // Ring Arc + Start Arrow Dot
+        var ring = document.getElementById('ringProgress');
+        ring.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - visualRatio));
+        document.getElementById('ringStartArrow').style.opacity = sum.net > 0 ? '1' : '0.6';
+
+        animateNumber('ringPct', document.getElementById('ringPercent'), pct, function (v) { return v + '%'; });
+        animateNumber('netAmt', document.getElementById('netAmount'), sum.net, formatDots);
+        animateNumber('goalCur', document.getElementById('goalCurrent'), Math.max(0, sum.net), formatK);
+        document.getElementById('goalTarget').textContent = formatK(goal);
+        animateNumber('jpyAmt', document.getElementById('jpyBadgeBtn'), sum.net, function (v) { return formatYen(v, rate); });
+
+        // Left Metric Card (Tổng đơn)
+        document.getElementById('orderCountBadge').textContent = sum.orderCount + ' đơn';
+        animateNumber('avgOrder', document.getElementById('avgPerOrder'), sum.avg, function (v) { return 'TB ' + formatVnd(v) + ' / đơn'; });
+        animateNumber('grossAmt', document.getElementById('grossAmount'), sum.gross, formatVnd);
+
+        // Right Metric Card (Chi phí)
+        animateNumber('expRatio', document.getElementById('expenseRatioBadge'), sum.expRatio, function (v) { return v + '%'; });
+        document.getElementById('expenseSub').textContent = sum.expenseCount > 0
+          ? (sum.topCat + ' • ' + sum.expenseCount + ' khoản')
+          : 'Chưa phát sinh';
+        animateNumber('expAmt', document.getElementById('expenseAmount'), sum.expenseTotal, formatVnd);
+
+        // 24-Hour Tick Charts
+        var orderHours = new Array(24).fill(0);
+        sum.orders.forEach(function (o) {
+          var hr = parseInt(String(o.time || '00:00').split(':')[0], 10);
+          if (!isNaN(hr) && hr >= 0 && hr < 24) orderHours[hr] += getOrderTotal(o);
+        });
+        renderTickSvg('orderTickSvg', orderHours, '#FF6600');
+
+        var expHours = new Array(24).fill(0);
+        sum.expenses.forEach(function (e) {
+          var hr = parseInt(String(e.time || '00:00').split(':')[0], 10);
+          if (!isNaN(hr) && hr >= 0 && hr < 24) expHours[hr] += (Number(e.amount) || 0);
+        });
+        renderTickSvg('expenseTickSvg', expHours, '#111111');
+      }
+
+      function renderSevenDayChart() {
+        var container = document.getElementById('sevenDayBars');
+        var todayObj = new Date();
+        var todayStr = getLocalDateStr(todayObj);
+        var days = [];
+        var maxNet = 50000;
+
+        for (var i = 6; i >= 0; i--) {
+          var d = new Date(todayObj.getFullYear(), todayObj.getMonth(), todayObj.getDate() - i);
+          var iso = getLocalDateStr(d);
+          var s = getDaySummary(iso);
+          if (Math.max(0, s.net) > maxNet) maxNet = s.net;
+          days.push({
+            iso: iso,
+            label: String(d.getDate()),
+            net: s.net,
+            orderCount: s.orderCount,
+            isToday: iso === todayStr
+          });
+        }
+
+        var sel = days.find(function (d) { return d.iso === ui.selectedChartDate; });
+        if (!sel) {
+          sel = days[days.length - 1];
+          ui.selectedChartDate = sel.iso;
+        }
+
+        document.getElementById('chartSelectedVal').textContent = formatVnd(sel.net);
+        var dayName = sel.isToday ? 'Hôm nay' : formatGroupDate(sel.iso);
+        document.getElementById('chartSelectedMeta').textContent = dayName + ' • ' + sel.orderCount + ' đơn • Chạm cột xem chi tiết';
+
+        container.innerHTML = '';
+        days.forEach(function (d) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'bar-btn' + (d.iso === ui.selectedChartDate ? ' is-active' : '');
+
+          var track = document.createElement('div');
+          track.className = 'bar-track';
+
+          var fill = document.createElement('div');
+          var hPx = d.net > 0 ? Math.max(8, Math.round((d.net / maxNet) * 76)) : 4;
+          var isOrange = (d.iso === ui.selectedChartDate || d.isToday);
+          fill.className = 'bar-fill' + (d.net > 0 ? ' has-data' : '') + (isOrange ? ' active' : '');
+          fill.style.height = hPx + 'px';
+          track.appendChild(fill);
+
+          var label = document.createElement('span');
+          label.className = 'bar-day tabular';
+          label.textContent = d.label;
+
+          btn.appendChild(track);
+          btn.appendChild(label);
+          btn.addEventListener('click', function () {
+            ui.selectedChartDate = d.iso;
+            renderSevenDayChart();
+          });
+          container.appendChild(btn);
+        });
+      }
+
+      // Swipe-Left with Direction Lock
+      function closeOpenSwipe() {
+        if (ui.openSwipeEl) {
+          ui.openSwipeEl.style.transform = 'translateX(0px)';
+          ui.openSwipeEl = null;
+        }
+      }
+
+      function attachSwipe(frontEl, onTap) {
+        var sx = 0, sy = 0, base = 0, cur = 0;
+        var tracking = false, horizontal = false, moved = false;
+
+        frontEl.addEventListener('pointerdown', function (e) {
+          if (e.button !== undefined && e.button !== 0) return;
+          if (ui.openSwipeEl && ui.openSwipeEl !== frontEl) closeOpenSwipe();
+          sx = e.clientX;
+          sy = e.clientY;
+          base = (ui.openSwipeEl === frontEl) ? -SWIPE_WIDTH : 0;
+          cur = base;
+          tracking = true;
+          horizontal = false;
+          moved = false;
+        });
+
+        frontEl.addEventListener('pointermove', function (e) {
+          if (!tracking) return;
+          var dx = e.clientX - sx;
+          var dy = e.clientY - sy;
+          if (!horizontal) {
+            if (Math.abs(dx) > Math.abs(dy) * 1.25 && Math.abs(dx) > 8) {
+              horizontal = true;
+              moved = true;
+              frontEl.classList.add('dragging');
+            } else if (Math.abs(dy) > 10) {
+              tracking = false;
+              return;
+            } else {
+              return;
+            }
+          }
+          cur = Math.max(-SWIPE_WIDTH - 10, Math.min(0, base + dx));
+          frontEl.style.transform = 'translateX(' + cur + 'px)';
+        });
+
+        function finish() {
+          if (!tracking) return;
+          tracking = false;
+          frontEl.classList.remove('dragging');
+          if (horizontal) {
+            if (cur < -SWIPE_WIDTH / 2) {
+              frontEl.style.transform = 'translateX(' + (-SWIPE_WIDTH) + 'px)';
+              ui.openSwipeEl = frontEl;
+            } else {
+              frontEl.style.transform = 'translateX(0px)';
+              if (ui.openSwipeEl === frontEl) ui.openSwipeEl = null;
+            }
+          } else if (!moved) {
+            if (ui.openSwipeEl === frontEl) closeOpenSwipe();
+            else onTap();
+          }
+        }
+
+        frontEl.addEventListener('pointerup', finish);
+        frontEl.addEventListener('pointercancel', finish);
+      }
+
+      function renderHistory() {
+        var list = document.getElementById('historyList');
+        var hint = document.getElementById('swipeHint');
+        var seg = document.getElementById('segmentedFilter');
+        ui.openSwipeEl = null;
+
+        seg.setAttribute('data-filter', ui.filter);
+        document.querySelectorAll('[data-filter-btn]').forEach(function (b) {
+          var active = b.getAttribute('data-filter-btn') === ui.filter;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+
+        var today = getLocalDateStr(new Date());
+        var all = [];
+        state.orders.forEach(function (o) { all.push({ kind: 'order', data: o, date: o.date, time: o.time }); });
+        state.expenses.forEach(function (e) { all.push({ kind: 'expense', data: e, date: e.date, time: e.time }); });
+
+        var filtered = ui.filter === 'today'
+          ? all.filter(function (x) { return x.date === today; })
+          : all;
+
+        hint.classList.toggle('show', filtered.length > 0);
+        list.innerHTML = '';
+
+        if (filtered.length === 0) {
+          var empty = document.createElement('div');
+          empty.className = 'empty-state';
+          empty.textContent = ui.filter === 'today'
+            ? 'Chưa có đơn hoặc chi phí nào hôm nay.'
+            : 'Chưa có dữ liệu giao dịch nào.';
+          list.appendChild(empty);
+          return;
+        }
+
+        filtered.sort(function (a, b) {
+          if (a.date !== b.date) return b.date.localeCompare(a.date);
+          return b.time.localeCompare(a.time);
+        });
+
+        var groups = {};
+        var keys = [];
+        filtered.forEach(function (item) {
+          if (!groups[item.date]) { groups[item.date] = []; keys.push(item.date); }
+          groups[item.date].push(item);
+        });
+
+        keys.forEach(function (dateKey) {
+          if (ui.filter === 'all') {
+            var ds = getDaySummary(dateKey);
+            var gh = document.createElement('div');
+            gh.className = 'date-group-head';
+            var l = document.createElement('span');
+            l.textContent = formatGroupDate(dateKey);
+            var r = document.createElement('span');
+            r.className = 'date-group-net tabular';
+            r.textContent = formatVnd(ds.net);
+            gh.appendChild(l);
+            gh.appendChild(r);
+            list.appendChild(gh);
+          }
+
+          groups[dateKey].forEach(function (item) {
+            var wrap = document.createElement('div');
+            wrap.className = 'tx-wrap';
+
+            var acts = document.createElement('div');
+            acts.className = 'tx-actions';
+
+            var editBtn = document.createElement('button');
+            editBtn.type = 'button';
+            editBtn.className = 'tx-action-btn tx-action-edit';
+            editBtn.textContent = 'Sửa';
+            editBtn.addEventListener('click', function () {
+              closeOpenSwipe();
+              if (item.kind === 'order') openOrderSheet(item.data);
+              else openExpenseSheet(item.data);
+            });
+
+            var delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'tx-action-btn tx-action-del';
+            delBtn.textContent = 'Xóa';
+            delBtn.addEventListener('click', function () {
+              closeOpenSwipe();
+              deleteRecord(item.kind, item.data.id);
+            });
+
+            acts.appendChild(editBtn);
+            acts.appendChild(delBtn);
+
+            var front = document.createElement('div');
+            front.className = 'tx-front';
+
+            var left = document.createElement('div');
+            left.className = 'tx-left';
+
+            var icon = document.createElement('div');
+            icon.className = 'tx-icon ' + item.kind;
+            if (item.kind === 'order') {
+              icon.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" fill="none" stroke="currentColor" stroke-width="2.2"></path><line x1="3" y1="6" x2="21" y2="6" stroke="currentColor" stroke-width="2.2"></line><path d="M16 10a4 4 0 0 1-8 0" fill="none" stroke="currentColor" stroke-width="2.2"></path></svg>';
+            } else {
+              icon.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12" stroke="currentColor" stroke-width="2.4"></line></svg>';
+            }
+
+            var info = document.createElement('div');
+            info.className = 'tx-info';
+            var title = document.createElement('div');
+            title.className = 'tx-title';
+            title.textContent = item.kind === 'order' ? 'Đơn giao' : item.data.category;
+
+            var timeEl = document.createElement('div');
+            timeEl.className = 'tx-time tabular';
+            if (item.kind === 'order' && item.data.tip > 0) {
+              timeEl.textContent = item.time + ' • Tip ' + formatK(item.data.tip);
+            } else {
+              timeEl.textContent = item.time;
+            }
+            info.appendChild(title);
+            info.appendChild(timeEl);
+
+            left.appendChild(icon);
+            left.appendChild(info);
+
+            var amt = document.createElement('div');
+            amt.className = 'tx-amount tabular ' + item.kind;
+            amt.textContent = item.kind === 'order'
+              ? ('+' + formatVnd(getOrderTotal(item.data)))
+              : ('-' + formatVnd(item.data.amount));
+
+            front.appendChild(left);
+            front.appendChild(amt);
+
+            attachSwipe(front, function () {
+              if (item.kind === 'order') openOrderSheet(item.data);
+              else openExpenseSheet(item.data);
+            });
+
+            wrap.appendChild(acts);
+            wrap.appendChild(front);
+            list.appendChild(wrap);
+          });
+        });
+      }
+
+      function renderAll() {
+        renderHeaderAndBanner();
+        renderHeroAndMetrics();
+        renderSevenDayChart();
+        renderHistory();
+      }
+
+      // ----- Sheet Controls -----
+      function openSheet(id) {
+        closeOpenSwipe();
+        document.getElementById(id).classList.add('open');
+      }
+
+      function closeSheet(id) {
+        document.getElementById(id).classList.remove('open');
+      }
+
+      function resetArm(btn, label, flagKey, timerKey) {
+        ui[flagKey] = false;
+        if (ui[timerKey]) { clearTimeout(ui[timerKey]); ui[timerKey] = null; }
+        btn.textContent = label;
+        btn.classList.remove('danger-solid');
+        btn.classList.add('danger-outline');
+      }
+
+      function openOrderSheet(order) {
+        ui.editingOrderId = order ? order.id : null;
+        document.getElementById('orderSheetTitle').textContent = order ? 'Sửa đơn' : 'Thêm đơn';
+        document.getElementById('orderFormError').classList.remove('show');
+        var delBtn = document.getElementById('btnDeleteOrder');
+        resetArm(delBtn, 'Xóa đơn', 'deleteOrderArmed', 'deleteOrderTimer');
+
+        var baseIn = document.getElementById('orderBaseInput');
+        var tipIn = document.getElementById('orderTipInput');
+        var dIn = document.getElementById('orderDateInput');
+        var tIn = document.getElementById('orderTimeInput');
+        var now = new Date();
+
+        if (order) {
+          baseIn.value = order.base > 0 ? formatDots(order.base) : '';
+          tipIn.value = order.tip > 0 ? formatDots(order.tip) : '';
+          dIn.value = order.date;
+          tIn.value = order.time;
+          delBtn.style.display = 'flex';
+        } else {
+          baseIn.value = '';
+          tipIn.value = '';
+          dIn.value = getLocalDateStr(now);
+          tIn.value = getLocalTimeStr(now);
+          delBtn.style.display = 'none';
+        }
+        document.getElementById('orderDateDisplay').textContent = formatDisplayDate(dIn.value);
+        document.getElementById('orderTimeDisplay').textContent = tIn.value || '00:00';
+        openSheet('orderSheetBackdrop');
+      }
+
+      function openExpenseSheet(expense) {
+        ui.editingExpenseId = expense ? expense.id : null;
+        document.getElementById('expenseSheetTitle').textContent = expense ? 'Sửa chi phí' : 'Ghi chi phí';
+        document.getElementById('expenseFormError').classList.remove('show');
+        var delBtn = document.getElementById('btnDeleteExpense');
+        resetArm(delBtn, 'Xóa chi phí', 'deleteExpenseArmed', 'deleteExpenseTimer');
+
+        ui.selectedCategory = expense ? expense.category : 'Xăng xe';
+        document.querySelectorAll('#expenseCatGrid .cat-btn').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-cat') === ui.selectedCategory);
+        });
+
+        var amtIn = document.getElementById('expenseAmountInput');
+        var dIn = document.getElementById('expenseDateInput');
+        var tIn = document.getElementById('expenseTimeInput');
+        var now = new Date();
+
+        if (expense) {
+          amtIn.value = expense.amount > 0 ? formatDots(expense.amount) : '';
+          dIn.value = expense.date;
+          tIn.value = expense.time;
+          delBtn.style.display = 'flex';
+        } else {
+          amtIn.value = '';
+          dIn.value = getLocalDateStr(now);
+          tIn.value = getLocalTimeStr(now);
+          delBtn.style.display = 'none';
+        }
+        document.getElementById('expenseDateDisplay').textContent = formatDisplayDate(dIn.value);
+        document.getElementById('expenseTimeDisplay').textContent = tIn.value || '00:00';
+        openSheet('expenseSheetBackdrop');
+      }
+
+      function openSettingsSheet(focusYen) {
+        document.getElementById('settingDailyGoal').value = formatDots(state.settings.dailyGoal);
+        document.getElementById('settingJpyRate').value = String(state.settings.jpyRate);
+        document.getElementById('importChoiceBox').classList.remove('show');
+        ui.pendingImport = null;
+        resetArm(document.getElementById('btnClearAll'), 'Xóa toàn bộ dữ liệu', 'clearAllArmed', 'clearAllTimer');
+        openSheet('settingsSheetBackdrop');
+        if (focusYen) {
+          setTimeout(function () {
+            try {
+              var rIn = document.getElementById('settingJpyRate');
+              rIn.focus();
+              rIn.select();
+            } catch (e) {}
+          }, 260);
+        }
+      }
+
+      function deleteRecord(kind, id) {
+        var removed = null;
+        if (kind === 'order') {
+          var i = state.orders.findIndex(function (o) { return o.id === id; });
+          if (i === -1) return;
+          removed = state.orders.splice(i, 1)[0];
+        } else {
+          var j = state.expenses.findIndex(function (e) { return e.id === id; });
+          if (j === -1) return;
+          removed = state.expenses.splice(j, 1)[0];
+        }
+        saveState();
+        renderAll();
+        showToast(kind === 'order' ? 'Đã xóa đơn' : 'Đã xóa chi phí', function () {
+          if (kind === 'order') state.orders.push(removed);
+          else state.expenses.push(removed);
+          saveState();
+          renderAll();
+        });
+      }
+
+      function downloadFile(name, content, mime) {
+        var blob = new Blob([content], { type: mime });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      }
+
+      function exportJson() {
+        state.settings.lastBackupAt = Date.now();
+        saveState();
+        renderHeaderAndBanner();
+        downloadFile('shopeefood-backup-' + getLocalDateStr(new Date()) + '.json', JSON.stringify(state, null, 2), 'application/json;charset=utf-8');
+        showToast('Đã xuất JSON');
+      }
+
+      function exportCsv() {
+        var rate = (Number(state.settings.jpyRate) > 0 && isFinite(state.settings.jpyRate)) ? Number(state.settings.jpyRate) : 165;
+        var rows = [['Ngày', 'Giờ', 'Loại', 'Chi tiết', 'Tiền gốc', 'Thưởng', 'Tip', 'Tổng (VNĐ)', 'Quy đổi ¥']];
+        state.orders.forEach(function (o) {
+          var total = getOrderTotal(o);
+          rows.push([o.date, o.time, 'Đơn giao', '', o.base, o.bonus || 0, o.tip || 0, total, Math.round(total / rate)]);
+        });
+        state.expenses.forEach(function (e) {
+          rows.push([e.date, e.time, 'Chi phí', e.category, 0, 0, 0, -e.amount, Math.round(-e.amount / rate)]);
+        });
+        var csv = '\uFEFF' + rows.map(function (r) {
+          return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(',');
+        }).join('\r\n');
+        downloadFile('shopeefood-report-' + getLocalDateStr(new Date()) + '.csv', csv, 'text/csv;charset=utf-8');
+        showToast('Đã xuất CSV');
+      }
+
+      // ----- Events -----
+      bindMoneyInput(document.getElementById('orderBaseInput'));
+      bindMoneyInput(document.getElementById('orderTipInput'));
+      bindMoneyInput(document.getElementById('expenseAmountInput'));
+      bindMoneyInput(document.getElementById('settingDailyGoal'));
+
+      document.getElementById('orderDateInput').addEventListener('change', function () {
+        document.getElementById('orderDateDisplay').textContent = formatDisplayDate(this.value);
+      });
+      document.getElementById('orderTimeInput').addEventListener('change', function () {
+        document.getElementById('orderTimeDisplay').textContent = this.value || '00:00';
+      });
+      document.getElementById('expenseDateInput').addEventListener('change', function () {
+        document.getElementById('expenseDateDisplay').textContent = formatDisplayDate(this.value);
+      });
+      document.getElementById('expenseTimeInput').addEventListener('change', function () {
+        document.getElementById('expenseTimeDisplay').textContent = this.value || '00:00';
+      });
+
+      document.getElementById('btnOpenSettings').addEventListener('click', function () { openSettingsSheet(false); });
+      document.getElementById('jpyBadgeBtn').addEventListener('click', function () { openSettingsSheet(true); });
+      document.getElementById('btnAddOrder').addEventListener('click', function () { openOrderSheet(null); });
+      document.getElementById('btnAddExpense').addEventListener('click', function () { openExpenseSheet(null); });
+
+      document.querySelectorAll('[data-close-sheet]').forEach(function (b) {
+        b.addEventListener('click', function () { closeSheet(b.getAttribute('data-close-sheet')); });
+      });
+      document.querySelectorAll('.sheet-backdrop').forEach(function (bd) {
+        bd.addEventListener('click', function (e) { if (e.target === bd) closeSheet(bd.id); });
+      });
+
+      document.querySelectorAll('[data-quick]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var amt = parseInt(b.getAttribute('data-quick'), 10);
+          var now = new Date();
+          var ord = { id: makeId('o'), base: amt, bonus: 0, tip: 0, date: getLocalDateStr(now), time: getLocalTimeStr(now) };
+          state.orders.push(ord);
+          ui.selectedChartDate = ord.date;
+          saveState();
+          renderAll();
+          showToast('Đã thêm +' + formatVnd(amt), function () {
+            state.orders = state.orders.filter(function (o) { return o.id !== ord.id; });
+            saveState();
+            renderAll();
+          });
+        });
+      });
+
+      document.querySelectorAll('[data-preset]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          document.getElementById('orderBaseInput').value = formatDots(parseInt(b.getAttribute('data-preset'), 10));
+          document.getElementById('orderFormError').classList.remove('show');
+        });
+      });
+
+      document.querySelectorAll('#expenseCatGrid .cat-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          ui.selectedCategory = b.getAttribute('data-cat');
+          document.querySelectorAll('#expenseCatGrid .cat-btn').forEach(function (x) { x.classList.toggle('active', x === b); });
+        });
+      });
+
+      document.getElementById('orderForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var base = parseFormattedInt(document.getElementById('orderBaseInput').value);
+        var tip = parseFormattedInt(document.getElementById('orderTipInput').value);
+        var date = document.getElementById('orderDateInput').value || getLocalDateStr(new Date());
+        var time = document.getElementById('orderTimeInput').value || getLocalTimeStr(new Date());
+        if (base <= 0) {
+          document.getElementById('orderFormError').classList.add('show');
+          return;
+        }
+        document.getElementById('orderFormError').classList.remove('show');
+
+        if (ui.editingOrderId) {
+          var target = state.orders.find(function (o) { return o.id === ui.editingOrderId; });
+          if (target) {
+            target.base = base;
+            target.tip = tip;
+            target.date = date;
+            target.time = time;
+            // Invisibly preserve legacy target.bonus
+          }
+          saveState();
+          closeSheet('orderSheetBackdrop');
+          renderAll();
+          showToast('Đã cập nhật đơn');
+        } else {
+          var created = { id: makeId('o'), base: base, bonus: 0, tip: tip, date: date, time: time };
+          state.orders.push(created);
+          ui.selectedChartDate = created.date;
+          saveState();
+          closeSheet('orderSheetBackdrop');
+          renderAll();
+          showToast('Đã thêm +' + formatVnd(getOrderTotal(created)), function () {
+            state.orders = state.orders.filter(function (o) { return o.id !== created.id; });
+            saveState();
+            renderAll();
+          });
+        }
+      });
+
+      document.getElementById('btnDeleteOrder').addEventListener('click', function () {
+        var btn = this;
+        if (!ui.editingOrderId) return;
+        if (!ui.deleteOrderArmed) {
+          ui.deleteOrderArmed = true;
+          btn.textContent = 'Bấm lần nữa để xóa';
+          btn.classList.remove('danger-outline');
+          btn.classList.add('danger-solid');
+          ui.deleteOrderTimer = setTimeout(function () { resetArm(btn, 'Xóa đơn', 'deleteOrderArmed', 'deleteOrderTimer'); }, 4000);
+          return;
+        }
+        var id = ui.editingOrderId;
+        closeSheet('orderSheetBackdrop');
+        deleteRecord('order', id);
+      });
+
+      document.getElementById('expenseForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var amt = parseFormattedInt(document.getElementById('expenseAmountInput').value);
+        var date = document.getElementById('expenseDateInput').value || getLocalDateStr(new Date());
+        var time = document.getElementById('expenseTimeInput').value || getLocalTimeStr(new Date());
+        if (amt <= 0) {
+          document.getElementById('expenseFormError').classList.add('show');
+          return;
+        }
+        document.getElementById('expenseFormError').classList.remove('show');
+
+        if (ui.editingExpenseId) {
+          var target = state.expenses.find(function (x) { return x.id === ui.editingExpenseId; });
+          if (target) {
+            target.category = ui.selectedCategory;
+            target.amount = amt;
+            target.date = date;
+            target.time = time;
+          }
+          saveState();
+          closeSheet('expenseSheetBackdrop');
+          renderAll();
+          showToast('Đã cập nhật chi phí');
+        } else {
+          var created = { id: makeId('e'), category: ui.selectedCategory, amount: amt, date: date, time: time };
+          state.expenses.push(created);
+          ui.selectedChartDate = created.date;
+          saveState();
+          closeSheet('expenseSheetBackdrop');
+          renderAll();
+          showToast('Đã ghi −' + formatVnd(amt), function () {
+            state.expenses = state.expenses.filter(function (x) { return x.id !== created.id; });
+            saveState();
+            renderAll();
+          });
+        }
+      });
+
+      document.getElementById('btnDeleteExpense').addEventListener('click', function () {
+        var btn = this;
+        if (!ui.editingExpenseId) return;
+        if (!ui.deleteExpenseArmed) {
+          ui.deleteExpenseArmed = true;
+          btn.textContent = 'Bấm lần nữa để xóa';
+          btn.classList.remove('danger-outline');
+          btn.classList.add('danger-solid');
+          ui.deleteExpenseTimer = setTimeout(function () { resetArm(btn, 'Xóa chi phí', 'deleteExpenseArmed', 'deleteExpenseTimer'); }, 4000);
+          return;
+        }
+        var id = ui.editingExpenseId;
+        closeSheet('expenseSheetBackdrop');
+        deleteRecord('expense', id);
+      });
+
+      document.getElementById('settingsForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var goal = parseFormattedInt(document.getElementById('settingDailyGoal').value);
+        var rate = parseFloat(String(document.getElementById('settingJpyRate').value).replace(',', '.'));
+        state.settings.dailyGoal = goal > 0 ? goal : 300000;
+        state.settings.jpyRate = (rate > 0 && isFinite(rate)) ? rate : 165;
+        saveState();
+        closeSheet('settingsSheetBackdrop');
+        renderAll();
+        showToast('Đã lưu cài đặt');
+      });
+
+      document.querySelectorAll('[data-filter-btn]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          ui.filter = b.getAttribute('data-filter-btn');
+          renderHistory();
+        });
+      });
+
+      document.getElementById('toastUndoBtn').addEventListener('click', function () {
+        if (typeof ui.undoFn === 'function') {
+          var fn = ui.undoFn;
+          ui.undoFn = null;
+          fn();
+        }
+        document.getElementById('toast').classList.remove('show');
+        if (ui.toastTimer) clearTimeout(ui.toastTimer);
+      });
+
+      document.getElementById('bannerExportBtn').addEventListener('click', exportJson);
+      document.getElementById('bannerDismissBtn').addEventListener('click', function () {
+        ui.bannerDismissed = true;
+        renderHeaderAndBanner();
+      });
+
+      document.getElementById('btnExportJson').addEventListener('click', exportJson);
+      document.getElementById('btnExportCsv').addEventListener('click', exportCsv);
+      document.getElementById('btnImportJsonTrigger').addEventListener('click', function () {
+        document.getElementById('importJsonInput').click();
+      });
+
+      document.getElementById('importJsonInput').addEventListener('change', function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          try {
+            var parsed = JSON.parse(String(ev.target.result));
+            if (!parsed || (!Array.isArray(parsed.orders) && !Array.isArray(parsed.expenses))) {
+              showToast('File JSON không đúng định dạng');
+              return;
+            }
+            var clean = sanitizeState(parsed);
+            ui.pendingImport = clean;
+            document.getElementById('importChoiceText').textContent = 'Tìm thấy ' + (clean.orders.length + clean.expenses.length) + ' bản ghi. Chọn gộp hay ghi đè?';
+            document.getElementById('importChoiceBox').classList.add('show');
+          } catch (err) {
+            showToast('Không thể đọc file JSON');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      document.getElementById('btnImportMerge').addEventListener('click', function () {
+        if (!ui.pendingImport) return;
+        var oIds = new Set(state.orders.map(function (o) { return o.id; }));
+        var eIds = new Set(state.expenses.map(function (e) { return e.id; }));
+        ui.pendingImport.orders.forEach(function (o) { if (!oIds.has(o.id)) state.orders.push(o); });
+        ui.pendingImport.expenses.forEach(function (e) { if (!eIds.has(e.id)) state.expenses.push(e); });
+        ui.pendingImport = null;
+        document.getElementById('importChoiceBox').classList.remove('show');
+        saveState();
+        closeSheet('settingsSheetBackdrop');
+        renderAll();
+        showToast('Đã gộp dữ liệu');
+      });
+
+      document.getElementById('btnImportOverwrite').addEventListener('click', function () {
+        if (!ui.pendingImport) return;
+        state = sanitizeState(ui.pendingImport);
+        ui.pendingImport = null;
+        document.getElementById('importChoiceBox').classList.remove('show');
+        saveState();
+        closeSheet('settingsSheetBackdrop');
+        renderAll();
+        showToast('Đã khôi phục dữ liệu');
+      });
+
+      document.getElementById('btnImportCancel').addEventListener('click', function () {
+        ui.pendingImport = null;
+        document.getElementById('importChoiceBox').classList.remove('show');
+      });
+
+      document.getElementById('btnClearAll').addEventListener('click', function () {
+        var btn = this;
+        if (!ui.clearAllArmed) {
+          ui.clearAllArmed = true;
+          btn.textContent = 'Bấm lần nữa để xóa';
+          btn.classList.remove('danger-outline');
+          btn.classList.add('danger-solid');
+          ui.clearAllTimer = setTimeout(function () { resetArm(btn, 'Xóa toàn bộ dữ liệu', 'clearAllArmed', 'clearAllTimer'); }, 4000);
+          return;
+        }
+        state = sanitizeState(DEFAULT_STATE);
+        saveState();
+        resetArm(btn, 'Xóa toàn bộ dữ liệu', 'clearAllArmed', 'clearAllTimer');
+        closeSheet('settingsSheetBackdrop');
+        renderAll();
+        showToast('Đã xóa toàn bộ dữ liệu');
+      });
+
+      renderAll();
+    });
+  </script>
+</body>
+</html>
