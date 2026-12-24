@@ -28,6 +28,7 @@ description: Quy tắc bảo trì và phát triển ứng dụng theo dõi thu n
 - **Sao lưu & Import**: Luôn xử lý ký tự BOM (`\uFEFF`), JSON bị bọc chuỗi (double-encoded) và các wrapper phổ biến (`data`, `backup`, `state`, `payload`, `content`, hoặc dump theo key `STORAGE_KEY`/`LEGACY_KEY`) trước khi báo lỗi định dạng; chỉ ghi đè `localStorage` sau khi người dùng xác nhận (**Gộp dữ liệu** hoặc **Ghi đè**).
 
 ## 4. Quy trình làm việc & kiểm thử bắt buộc
+- **Tiết kiệm ngữ cảnh (Token)**: Chỉ tìm kiếm từ khóa và đọc đúng các hàm/khối HTML/CSS/JS liên quan trong `index.html`, tránh đọc lặp lại toàn bộ file nếu không cần thiết.
 - Trước khi sửa code chính (`index.html`), luôn đọc toàn bộ phần code liên quan và liệt kê ngắn gọn:
   1. Nguyên nhân / phần code liên quan.
   2. Những chỗ dự kiến sẽ sửa (tên hàm, khối HTML/JS).
