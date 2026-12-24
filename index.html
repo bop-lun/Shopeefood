@@ -225,9 +225,14 @@
       transition: stroke-dashoffset var(--dur-sync) var(--ease-out);
     }
 
-    .ring-arrow-group {
-      transform-box: view-box;
-      transform-origin: 56px 56px;
+    .ring-arrow-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      transform-origin: 50% 50%;
+      will-change: transform;
       transform: rotate(0deg);
       opacity: 0;
       transition: transform var(--dur-sync) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
@@ -1163,9 +1168,9 @@
             <circle cx="56" cy="56" r="44" fill="none" stroke="rgba(255,102,0,0.14)" stroke-width="15"></circle>
             <circle id="ringProgress" class="ring-progress-arc" cx="56" cy="56" r="44" fill="none" stroke="#FF6600" stroke-width="15" stroke-linecap="round" transform="rotate(-90 56 56)" stroke-dasharray="276.46" stroke-dashoffset="276.46"></circle>
             <circle id="ringStartDot" cx="56" cy="12" r="6" fill="#FF6600" stroke="none"></circle>
-            <g id="ringArrowGroup" class="ring-arrow-group">
-              <path id="ringStartArrow" d="M54 9.5L57.5 12L54 14.5" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-            </g>
+          </svg>
+          <svg id="ringArrowOverlay" class="ring-arrow-overlay" width="108" height="108" viewBox="0 0 112 112" fill="none" aria-hidden="true">
+            <path id="ringStartArrow" d="M54 9.5L57.5 12L54 14.5" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
           </svg>
           <div class="ring-center">
             <span id="ringPercent" class="ring-pct tabular">0%</span>
@@ -1781,11 +1786,11 @@
         // Ring Arc + Moving Tip Arrow
         var ring = document.getElementById('ringProgress');
         ring.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - visualRatio));
-        var arrowGroup = document.getElementById('ringArrowGroup');
-        if (arrowGroup) {
+        var arrowOverlay = document.getElementById('ringArrowOverlay');
+        if (arrowOverlay) {
           var arrowDeg = visualRatio * 360;
-          arrowGroup.style.transform = 'rotate(' + arrowDeg.toFixed(2) + 'deg)';
-          arrowGroup.style.opacity = visualRatio > 0 ? '1' : '0';
+          arrowOverlay.style.transform = 'rotate(' + arrowDeg.toFixed(2) + 'deg)';
+          arrowOverlay.style.opacity = visualRatio > 0 ? '1' : '0';
         }
 
         animateNumber('ringPct', document.getElementById('ringPercent'), pct, function (v) { return v + '%'; });
