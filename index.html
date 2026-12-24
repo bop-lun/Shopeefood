@@ -225,6 +225,14 @@
       transition: stroke-dashoffset var(--dur-sync) var(--ease-out);
     }
 
+    .ring-arrow-group {
+      transform-box: view-box;
+      transform-origin: 56px 56px;
+      transform: rotate(0deg);
+      opacity: 0;
+      transition: transform var(--dur-sync) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
+    }
+
     .ring-center {
       position: absolute;
       inset: 0;
@@ -1155,7 +1163,9 @@
             <circle cx="56" cy="56" r="44" fill="none" stroke="rgba(255,102,0,0.14)" stroke-width="15"></circle>
             <circle id="ringProgress" class="ring-progress-arc" cx="56" cy="56" r="44" fill="none" stroke="#FF6600" stroke-width="15" stroke-linecap="round" transform="rotate(-90 56 56)" stroke-dasharray="276.46" stroke-dashoffset="276.46"></circle>
             <circle id="ringStartDot" cx="56" cy="12" r="6" fill="#FF6600" stroke="none"></circle>
-            <path id="ringStartArrow" d="M54 9.5L57.5 12L54 14.5" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <g id="ringArrowGroup" class="ring-arrow-group">
+              <path id="ringStartArrow" d="M54 9.5L57.5 12L54 14.5" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </g>
           </svg>
           <div class="ring-center">
             <span id="ringPercent" class="ring-pct tabular">0%</span>
@@ -1768,10 +1778,15 @@
         var pct = Math.max(0, Math.round((Math.max(0, sum.net) / goal) * 100));
         var visualRatio = Math.max(0, Math.min(1, Math.max(0, sum.net) / goal));
 
-        // Ring Arc + Start Arrow Dot
+        // Ring Arc + Moving Tip Arrow
         var ring = document.getElementById('ringProgress');
         ring.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - visualRatio));
-        document.getElementById('ringStartArrow').style.opacity = sum.net > 0 ? '1' : '0.6';
+        var arrowGroup = document.getElementById('ringArrowGroup');
+        if (arrowGroup) {
+          var arrowDeg = visualRatio * 360;
+          arrowGroup.style.transform = 'rotate(' + arrowDeg.toFixed(2) + 'deg)';
+          arrowGroup.style.opacity = visualRatio > 0 ? '1' : '0';
+        }
 
         animateNumber('ringPct', document.getElementById('ringPercent'), pct, function (v) { return v + '%'; });
         animateNumber('netAmt', document.getElementById('netAmount'), sum.net, formatDots);
