@@ -1557,6 +1557,46 @@
         };
       }
 
+      function extractImportPayload(parsed) {
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return null;
+
+        function isStateLike(obj) {
+          return !!(obj && typeof obj === 'object' && !Array.isArray(obj) && (Array.isArray(obj.orders) || Array.isArray(obj.expenses)));
+        }
+
+        function tryParseJsonStr(val) {
+          if (typeof val !== 'string') return val;
+          try {
+            return JSON.parse(val.replace(/^\uFEFF/, '').trim());
+          } catch (e) {
+            return null;
+          }
+        }
+
+        var cur = parsed;
+        for (var depth = 0; depth < 3; depth++) {
+          if (isStateLike(cur)) return cur;
+
+          var keyedRaw = cur[STORAGE_KEY] || cur[LEGACY_KEY];
+          if (keyedRaw) {
+            var keyedParsed = tryParseJsonStr(keyedRaw);
+            if (isStateLike(keyedParsed)) return keyedParsed;
+          }
+
+          var wrapped = cur.data || cur.backup || cur.state || cur.payload || cur.content;
+          if (wrapped) {
+            var wrappedParsed = tryParseJsonStr(wrapped);
+            if (wrappedParsed && typeof wrappedParsed === 'object' && !Array.isArray(wrappedParsed)) {
+              cur = wrappedParsed;
+              continue;
+            }
+          }
+          break;
+        }
+
+        return null;
+      }
+
       function loadState() {
         try {
           var saved = localStorage.getItem(STORAGE_KEY);
@@ -2426,12 +2466,21 @@
         var reader = new FileReader();
         reader.onload = function (ev) {
           try {
-            var parsed = JSON.parse(String(ev.target.result));
-            if (!parsed || (!Array.isArray(parsed.orders) && !Array.isArray(parsed.expenses))) {
+            var rawText = String(ev.target.result || '').replace(/^\uFEFF/, '').trim();
+            if (!rawText) {
+              showToast('Không thể đọc file JSON');
+              return;
+            }
+            var parsed = JSON.parse(rawText);
+            if (typeof parsed === 'string') {
+              parsed = JSON.parse(parsed.replace(/^\uFEFF/, '').trim());
+            }
+            var payload = extractImportPayload(parsed);
+            if (!payload) {
               showToast('File JSON không đúng định dạng');
               return;
             }
-            var clean = sanitizeState(parsed);
+            var clean = sanitizeState(payload);
             ui.pendingImport = clean;
             document.getElementById('importChoiceText').textContent = 'Tìm thấy ' + (clean.orders.length + clean.expenses.length) + ' bản ghi. Chọn gộp hay ghi đè?';
             document.getElementById('importChoiceBox').classList.add('show');
