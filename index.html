@@ -1208,12 +1208,9 @@
         <button type="button" id="btnAddOrder" class="btn-primary">+ Thêm đơn</button>
         <button type="button" id="btnAddExpense" class="btn-secondary">− Chi phí</button>
       </div>
-      <div class="chips-grid">
+      <div id="quickChipsGrid" class="chips-grid">
         <button type="button" class="chip-btn tabular" data-quick="13500">13.5k</button>
-        <button type="button" class="chip-btn tabular" data-quick="15000">15k</button>
-        <button type="button" class="chip-btn tabular" data-quick="18000">18k</button>
-        <button type="button" class="chip-btn tabular" data-quick="22000">22k</button>
-        <button type="button" class="chip-btn tabular" data-quick="25000">25k</button>
+        <button type="button" class="chip-btn tabular" data-quick="20500">20.5k</button>
       </div>
     </section>
 
@@ -2082,9 +2079,52 @@
         });
       }
 
+      function getQuickChipValues() {
+        var fixed = [13500, 20500];
+        var seen = new Set(fixed);
+        var values = fixed.slice();
+        var indexed = state.orders.map(function (o, idx) {
+          return { order: o, idx: idx };
+        });
+        indexed.sort(function (a, b) {
+          var da = String(a.order && a.order.date || '');
+          var db = String(b.order && b.order.date || '');
+          if (da !== db) return db.localeCompare(da);
+          var ta = String(a.order && a.order.time || '');
+          var tb = String(b.order && b.order.time || '');
+          if (ta !== tb) return tb.localeCompare(ta);
+          return b.idx - a.idx;
+        });
+        for (var i = 0; i < indexed.length && values.length < 5; i++) {
+          var baseAmt = Math.round(Number(indexed[i].order && indexed[i].order.base) || 0);
+          if (baseAmt > 0 && !seen.has(baseAmt)) {
+            seen.add(baseAmt);
+            values.push(baseAmt);
+          }
+        }
+        return values;
+      }
+
+      function renderQuickChips() {
+        var grid = document.getElementById('quickChipsGrid');
+        if (!grid) return;
+        var values = getQuickChipValues();
+        grid.style.gridTemplateColumns = 'repeat(' + values.length + ', minmax(0, 1fr))';
+        grid.innerHTML = '';
+        values.forEach(function (amt) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'chip-btn tabular';
+          btn.setAttribute('data-quick', String(amt));
+          btn.textContent = formatK(amt);
+          grid.appendChild(btn);
+        });
+      }
+
       function renderAll() {
         renderHeaderAndBanner();
         renderHeroAndMetrics();
+        renderQuickChips();
         renderSevenDayChart();
         renderHistory();
       }
@@ -2278,20 +2318,21 @@
         bd.addEventListener('click', function (e) { if (e.target === bd) closeSheet(bd.id); });
       });
 
-      document.querySelectorAll('[data-quick]').forEach(function (b) {
-        b.addEventListener('click', function () {
-          var amt = parseInt(b.getAttribute('data-quick'), 10);
-          var now = new Date();
-          var ord = { id: makeId('o'), base: amt, bonus: 0, tip: 0, date: getLocalDateStr(now), time: getLocalTimeStr(now) };
-          state.orders.push(ord);
-          ui.selectedChartDate = ord.date;
+      document.getElementById('quickChipsGrid').addEventListener('click', function (e) {
+        var b = e.target && e.target.closest ? e.target.closest('[data-quick]') : null;
+        if (!b || !this.contains(b)) return;
+        var amt = parseInt(b.getAttribute('data-quick'), 10);
+        if (!amt || amt <= 0) return;
+        var now = new Date();
+        var ord = { id: makeId('o'), base: amt, bonus: 0, tip: 0, date: getLocalDateStr(now), time: getLocalTimeStr(now) };
+        state.orders.push(ord);
+        ui.selectedChartDate = ord.date;
+        saveState();
+        renderAll();
+        showToast('Đã thêm +' + formatVnd(amt), function () {
+          state.orders = state.orders.filter(function (o) { return o.id !== ord.id; });
           saveState();
           renderAll();
-          showToast('Đã thêm +' + formatVnd(amt), function () {
-            state.orders = state.orders.filter(function (o) { return o.id !== ord.id; });
-            saveState();
-            renderAll();
-          });
         });
       });
 
