@@ -27,10 +27,6 @@
     :root {
       --bg: #F2F2F7;
       --surface: #FFFFFF;
-      --surface-glass: rgba(255, 255, 255, 0.78);
-      --surface-glass-strong: rgba(255, 255, 255, 0.88);
-      --glass-border: rgba(255, 255, 255, 0.65);
-      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.75);
       --surface-secondary: #EFEFF4;
       --text: #111111;
       --text-secondary: #6C6C70;
@@ -43,177 +39,12 @@
       --radius-card: 22px;
       --radius-btn: 16px;
       --radius-chip: 12px;
-      --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.03);
+      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04);
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
       --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
       --dur-fast: 160ms;
-      --dur-med: 260ms;
-      --dur-sync: 620ms;
-    }
-
-    :root[data-theme="dark"] {
-      --bg: #000000;
-      --surface: #1C1C1E;
-      --surface-glass: rgba(28, 28, 30, 0.78);
-      --surface-glass-strong: rgba(38, 38, 40, 0.86);
-      --glass-border: rgba(255, 255, 255, 0.12);
-      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.09);
-      --surface-secondary: #2C2C2E;
-      --text: #F5F5F7;
-      --text-secondary: #98989F;
-      --text-tertiary: #636366;
-      --accent: #FF6600;
-      --accent-soft: rgba(255, 102, 0, 0.20);
-      --accent-text: #FF8533;
-      --divider: rgba(255, 255, 255, 0.10);
-      --shadow-card: 0 6px 24px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.3);
-    }
-
-    html[data-theme="dark"],
-    html[data-theme="dark"] body {
-      background-color: #000000;
-      background-image:
-        radial-gradient(120% 55% at 10% 0%, rgba(255, 102, 0, 0.08) 0%, rgba(0, 0, 0, 0) 55%),
-        radial-gradient(100% 50% at 95% 8%, rgba(255, 255, 255, 0.03) 0%, rgba(0, 0, 0, 0) 60%);
-    }
-
-    :root[data-theme="dark"] .settings-btn,
-    :root[data-theme="dark"] .backup-banner {
-      background: var(--surface-glass);
-      border-color: var(--glass-border);
-    }
-
-    :root[data-theme="dark"] .btn-dark {
-      background: #242426;
-      border: 0.5px solid rgba(255, 255, 255, 0.14);
-    }
-
-    :root[data-theme="dark"] .rev-box,
-    :root[data-theme="dark"] .stat-subcard {
-      background: rgba(44, 44, 46, 0.62);
-      border-color: rgba(255, 255, 255, 0.10);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-    }
-
-    :root[data-theme="dark"] .bar-fill {
-      background: #2C2C2E;
-    }
-
-    :root[data-theme="dark"] .bar-fill.has-data {
-      background: #48484A;
-    }
-
-    :root[data-theme="dark"] .bar-fill.active {
-      background: var(--accent);
-    }
-
-    :root[data-theme="dark"] .date-group-head {
-      background: rgba(28, 28, 30, 0.92);
-    }
-
-    :root[data-theme="dark"] .tx-front {
-      background: #18181A;
-    }
-
-    :root[data-theme="dark"] .sheet,
-    :root[data-theme="dark"] .recap-card {
-      background: rgba(24, 24, 26, 0.90);
-      border-top-color: rgba(255, 255, 255, 0.14);
-      border-color: rgba(255, 255, 255, 0.14);
-    }
-
-    :root[data-theme="dark"] .sheet-grabber {
-      background: #48484A;
-    }
-
-    :root[data-theme="dark"] .input-box,
-    :root[data-theme="dark"] .picker-box,
-    :root[data-theme="dark"] .import-box {
-      background: #1C1C1E;
-      border-color: rgba(255, 255, 255, 0.12);
-      color: var(--text);
-    }
-
-    :root[data-theme="dark"] .input-box:focus {
-      background: #242426;
-      border-color: var(--accent);
-    }
-
-    :root[data-theme="dark"] .cat-btn.active,
-    :root[data-theme="dark"] .btn-full.dark,
-    :root[data-theme="dark"] .mini-btn.dark,
-    :root[data-theme="dark"] .theme-btn.active,
-    :root[data-theme="dark"] .kind-pill.active {
-      background: #F5F5F7;
-      color: #111111;
-    }
-
-    :root[data-theme="dark"] .goal-target-btn {
-      background: rgba(255, 255, 255, 0.09);
-    }
-
-    :root[data-theme="dark"] .streak-dot.is-rest {
-      background: rgba(255, 255, 255, 0.22);
-    }
-
-    :root[data-theme="dark"] .streak-dot.is-future {
-      background: rgba(255, 255, 255, 0.08);
-    }
-
-    :root[data-theme="dark"] .ring-tick {
-      stroke: rgba(255, 255, 255, 0.18);
-    }
-
-    :root[data-theme="dark"] .rev-exp-fill {
-      background: #E5E5EA;
-    }
-
-    :root[data-theme="dark"] .btn-full.danger-outline {
-      background: transparent;
-      border-color: rgba(217, 48, 37, 0.45);
-    }
-
-    :root[data-theme="dark"] .hm-cell.hm-lvl-0 {
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text-secondary);
-    }
-
-    :root[data-theme="dark"] .hm-cell.hm-lvl-1 {
-      background: rgba(255, 102, 0, 0.22);
-      color: #FFB07A;
-    }
-
-    :root[data-theme="dark"] .hm-cell.hm-lvl-2 {
-      background: rgba(255, 102, 0, 0.48);
-      color: #FFFFFF;
-    }
-
-    /* Privacy Blur */
-    .hero-amount, #goalCurrent, #jpyBadgeBtn, #heroInsight, #grossAmount, #avgPerOrder,
-    #expenseAmount, #chartSelectedVal, #revMonthVal, #revDayVal, .date-group-net,
-    .tx-amount, #bigGoalValues, .pb-blur, .recap-blur {
-      transition: filter var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
-    }
-
-    body.is-privacy .hero-amount,
-    body.is-privacy #goalCurrent,
-    body.is-privacy #jpyBadgeBtn,
-    body.is-privacy #heroInsight,
-    body.is-privacy #grossAmount,
-    body.is-privacy #avgPerOrder,
-    body.is-privacy #expenseAmount,
-    body.is-privacy #chartSelectedVal,
-    body.is-privacy #revMonthVal,
-    body.is-privacy #revDayVal,
-    body.is-privacy .date-group-net,
-    body.is-privacy .tx-amount,
-    body.is-privacy #bigGoalValues,
-    body.is-privacy .pb-blur,
-    body.is-privacy .recap-blur {
-      filter: blur(8px);
-      opacity: 0.72;
-      -webkit-user-select: none;
-      user-select: none;
+      --dur-med: 240ms;
+      --dur-sync: 520ms;
     }
 
     *, *::before, *::after {
@@ -225,10 +56,6 @@
       margin: 0;
       padding: 0;
       background-color: var(--bg);
-      background-image:
-        radial-gradient(120% 55% at 10% 0%, rgba(255, 102, 0, 0.06) 0%, rgba(255, 255, 255, 0) 55%),
-        radial-gradient(100% 50% at 95% 8%, rgba(255, 255, 255, 0.72) 0%, rgba(242, 242, 247, 0) 60%);
-      background-attachment: fixed;
       color: var(--text);
       font-family: "Coolvetica", -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif;
       font-size: 15px;
@@ -236,6 +63,7 @@
       -webkit-font-smoothing: antialiased;
       font-synthesis: none;
       min-height: 100dvh;
+      overflow-x: clip;
     }
 
     .tabular {
@@ -250,14 +78,11 @@
       color: inherit;
       padding: 0;
       margin: 0;
-      -webkit-backface-visibility: hidden;
-      backface-visibility: hidden;
-      transform: translateZ(0);
-      transition: transform var(--dur-med) var(--ease-spring), background-color var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+      transition: transform var(--dur-med) var(--ease-spring), background-color var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
     }
 
     button:active {
-      transform: scale(0.95) translateZ(0);
+      transform: scale(0.96);
       opacity: 0.9;
     }
 
@@ -270,19 +95,17 @@
       max-width: 460px;
       margin: 0 auto;
       min-height: 100dvh;
-      padding: max(16px, env(safe-area-inset-top, 16px)) 16px max(28px, env(safe-area-inset-bottom, 28px));
+      padding: max(14px, env(safe-area-inset-top, 14px)) 16px max(28px, env(safe-area-inset-bottom, 28px));
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
 
     .card {
-      background: var(--surface-glass);
-      -webkit-backdrop-filter: blur(18px) saturate(160%);
-      backdrop-filter: blur(18px) saturate(160%);
+      background: var(--surface);
       border-radius: var(--radius-card);
-      border: 0.5px solid var(--glass-border);
-      box-shadow: var(--glass-highlight), var(--shadow-card);
+      border: 0.5px solid rgba(0, 0, 0, 0.05);
+      box-shadow: var(--shadow-card);
       padding: 16px;
     }
 
@@ -315,35 +138,20 @@
       color: var(--text-secondary);
     }
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-
     .settings-btn {
       position: relative;
       width: 38px;
       height: 38px;
       border-radius: 50%;
-      background: var(--surface-glass-strong);
-      -webkit-backdrop-filter: blur(14px) saturate(150%);
-      backdrop-filter: blur(14px) saturate(150%);
-      border: 0.5px solid var(--glass-border);
-      box-shadow: var(--glass-highlight), var(--shadow-card);
+      background: var(--surface);
+      border: 0.5px solid rgba(0, 0, 0, 0.06);
+      box-shadow: var(--shadow-card);
       display: flex;
       align-items: center;
       justify-content: center;
       color: var(--text);
       flex-shrink: 0;
-    }
-
-    .settings-btn.is-active {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border-color: rgba(255, 102, 0, 0.32);
+      margin-top: 2px;
     }
 
     .backup-dot {
@@ -418,29 +226,9 @@
       line-height: 1;
     }
 
-    /* 2. Hero Card — Apple Watch / Swiss Minimalism + Liquid Glass */
+    /* 2. Hero Card — Apple Minimalist Progress Ring */
     .hero-card {
-      position: relative;
-      overflow: hidden;
-      padding: 16px 18px 14px;
-      --hero-glow: 0;
-    }
-
-    .hero-card::before {
-      content: "";
-      position: absolute;
-      inset: -25% -15% auto -20%;
-      height: 185px;
-      background: radial-gradient(circle at 24% 45%, rgba(255, 102, 0, 0.20) 0%, rgba(255, 136, 51, 0.08) 44%, rgba(255, 102, 0, 0) 74%);
-      opacity: var(--hero-glow, 0);
-      pointer-events: none;
-      z-index: 0;
-      transition: opacity var(--dur-sync) var(--ease-out);
-    }
-
-    .hero-card > * {
-      position: relative;
-      z-index: 1;
+      padding: 16px 18px 18px;
     }
 
     .card-title {
@@ -454,112 +242,40 @@
     .hero-row {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 16px;
     }
 
     .ring-wrap {
       position: relative;
-      width: 108px;
-      height: 108px;
+      width: 104px;
+      height: 104px;
       flex-shrink: 0;
-      border-radius: 50%;
-      display: block;
-    }
-
-    @keyframes ringGoalPulse {
-      0% { transform: scale(1) translateZ(0); filter: drop-shadow(0 0 0 rgba(255, 102, 0, 0)); }
-      45% { transform: scale(1.045) translateZ(0); filter: drop-shadow(0 0 10px rgba(255, 102, 0, 0.38)); }
-      100% { transform: scale(1) translateZ(0); filter: drop-shadow(0 0 0 rgba(255, 102, 0, 0)); }
-    }
-
-    .ring-wrap.is-pulsing {
-      animation: ringGoalPulse 620ms var(--ease-out) 1;
     }
 
     .ring-svg {
-      width: 108px;
-      height: 108px;
+      width: 104px;
+      height: 104px;
       display: block;
     }
 
-    .ring-tick {
-      stroke: rgba(60, 60, 67, 0.16);
-      stroke-width: 1.25;
-      stroke-linecap: round;
-    }
-
     .ring-progress-arc {
-      filter: drop-shadow(0 1px 4px rgba(255, 102, 0, 0.28));
-      transition: stroke-dashoffset var(--dur-sync) var(--ease-out);
-    }
-
-    .ring-overdrive-arc {
-      filter: drop-shadow(-2px 0 3px rgba(0, 0, 0, 0.28));
-      opacity: 0;
       transition: stroke-dashoffset var(--dur-sync) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
-    }
-
-    .ring-arrow-overlay {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      transform-origin: 50% 50%;
-      will-change: transform;
-      transform: rotate(0deg);
-      opacity: 0;
-      transition: transform var(--dur-sync) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
     }
 
     .ring-center {
       position: absolute;
       inset: 0;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
       pointer-events: none;
-      padding: 0 16px;
-      text-align: center;
-      transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
-    }
-
-    .ring-center.is-switching {
-      opacity: 0.35;
-      transform: scale(0.92);
     }
 
     .ring-pct {
       font-size: 19px;
       font-weight: 800;
       letter-spacing: -0.4px;
-      line-height: 1.08;
       color: var(--text);
-      white-space: nowrap;
-    }
-
-    .ring-pct.is-compact {
-      font-size: 16px;
-      letter-spacing: -0.45px;
-    }
-
-    .ring-pct.is-over {
-      color: var(--accent);
-    }
-
-    .ring-sub {
-      display: none;
-      margin-top: 1px;
-      font-size: 9.5px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      line-height: 1.1;
-      white-space: nowrap;
-    }
-
-    .ring-sub.show {
-      display: block;
     }
 
     .hero-stack {
@@ -577,9 +293,9 @@
     }
 
     .hero-amount {
-      font-size: clamp(26px, 7.6vw, 32px);
+      font-size: clamp(24px, 7vw, 30px);
       font-weight: 800;
-      letter-spacing: -0.8px;
+      letter-spacing: -0.7px;
       line-height: 1.1;
       color: var(--text);
       white-space: nowrap;
@@ -588,7 +304,7 @@
     }
 
     .hero-unit {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 700;
       color: var(--text-secondary);
       margin-left: 2px;
@@ -636,77 +352,16 @@
     }
 
     .hero-insight {
-      margin-top: 3px;
-      font-size: 12px;
+      margin-top: 4px;
+      font-size: 12.5px;
       font-weight: 600;
       color: var(--text-secondary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      line-height: 1.35;
     }
 
     .hero-insight-over {
       color: var(--accent);
       font-weight: 700;
-    }
-
-    .hero-streak {
-      margin-top: 13px;
-      padding-top: 10px;
-      border-top: 0.5px solid var(--divider);
-      display: grid;
-      grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 4px;
-    }
-
-    .streak-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .streak-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: rgba(60, 60, 67, 0.22);
-      transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
-    }
-
-    .streak-dot.is-hit {
-      background: var(--accent);
-      box-shadow: 0 1px 4px rgba(255, 102, 0, 0.35);
-    }
-
-    .streak-dot.is-partial {
-      background: transparent;
-      border: 1.6px solid rgba(255, 102, 0, 0.72);
-    }
-
-    .streak-dot.is-rest {
-      background: rgba(60, 60, 67, 0.20);
-    }
-
-    .streak-dot.is-future {
-      background: rgba(60, 60, 67, 0.07);
-    }
-
-    .streak-day {
-      font-size: 10px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      line-height: 1;
-    }
-
-    .streak-item.is-future .streak-day {
-      color: var(--text-tertiary);
-      opacity: 0.55;
-    }
-
-    .streak-item.is-today .streak-day {
-      color: var(--accent);
-      font-weight: 800;
     }
 
     /* 3. Symmetric 2-Column Metric Cards */
@@ -804,30 +459,17 @@
 
     .action-row {
       display: grid;
-      grid-template-columns: 1.1fr 1.2fr 0.95fr;
+      grid-template-columns: 1.08fr 1.24fr 0.95fr;
       gap: 8px;
     }
 
-    .btn-primary {
+    .btn-primary,
+    .btn-dark,
+    .btn-secondary {
+      min-width: 0;
       height: 48px;
+      padding: 0 6px;
       border-radius: var(--radius-btn);
-      background: var(--accent);
-      color: #FFFFFF;
-      font-size: 13.5px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      white-space: nowrap;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 12px rgba(255, 102, 0, 0.22);
-    }
-
-    .btn-dark {
-      height: 48px;
-      border-radius: var(--radius-btn);
-      background: #111111;
-      color: #FFFFFF;
       font-size: 13px;
       font-weight: 700;
       display: flex;
@@ -835,25 +477,23 @@
       justify-content: center;
       gap: 4px;
       white-space: nowrap;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-dark {
+      background: #111111;
+      color: #FFFFFF;
     }
 
     .btn-secondary {
-      height: 48px;
-      border-radius: var(--radius-btn);
-      background: var(--surface-glass-strong);
-      -webkit-backdrop-filter: blur(16px) saturate(160%);
-      backdrop-filter: blur(16px) saturate(160%);
+      background: var(--surface);
       color: var(--text);
-      border: 0.5px solid var(--glass-border);
-      box-shadow: var(--glass-highlight), var(--shadow-card);
-      font-size: 13.5px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      white-space: nowrap;
+      border: 0.5px solid rgba(0, 0, 0, 0.06);
+      box-shadow: var(--shadow-card);
     }
 
     .quick-chips-group {
@@ -862,25 +502,12 @@
       gap: 6px;
     }
 
-    .quick-chips-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 2px;
-      gap: 8px;
-    }
-
     .quick-chips-label {
       font-size: 11.5px;
       font-weight: 600;
       color: var(--text-secondary);
+      padding-left: 2px;
       letter-spacing: 0.01em;
-    }
-
-    .quick-chips-hint {
-      font-size: 10.5px;
-      font-weight: 500;
-      color: var(--text-tertiary);
     }
 
     .chips-grid {
@@ -890,40 +517,19 @@
     }
 
     .chip-btn {
-      position: relative;
       min-width: 0;
-      height: 34px;
+      height: 36px;
       padding: 0 4px;
       border-radius: 10px;
-      background: var(--surface-glass-strong);
-      -webkit-backdrop-filter: blur(14px) saturate(150%);
-      backdrop-filter: blur(14px) saturate(150%);
+      background: var(--surface);
       color: var(--text);
-      border: 0.5px solid var(--glass-border);
-      box-shadow: var(--glass-highlight), 0 2px 8px rgba(0, 0, 0, 0.035);
-      font-size: 12px;
+      border: 0.5px solid rgba(0, 0, 0, 0.06);
+      box-shadow: var(--shadow-card);
+      font-size: 12.5px;
       font-weight: 700;
       white-space: nowrap;
       text-align: center;
       overflow: hidden;
-      -webkit-user-select: none;
-      user-select: none;
-      -webkit-touch-callout: none;
-    }
-
-    .chip-btn.is-pinned {
-      border-color: rgba(255, 102, 0, 0.36);
-    }
-
-    .chip-btn.is-pinned::after {
-      content: "";
-      position: absolute;
-      top: 4px;
-      right: 5px;
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: var(--accent);
     }
 
     /* 5. Compact 7-Day Card + Split Month/Day Summary */
@@ -935,31 +541,10 @@
     }
 
     .rev-box {
-      background: rgba(239, 239, 244, 0.72);
-      border: 0.5px solid rgba(255, 255, 255, 0.7);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      background: var(--surface-secondary);
       border-radius: 14px;
-      padding: 9px 11px;
+      padding: 10px 12px;
       min-width: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .rev-box.is-month {
-      cursor: pointer;
-      transition: transform var(--dur-med) var(--ease-spring), border-color var(--dur-fast) var(--ease-out);
-    }
-
-    .rev-box.is-month:active {
-      transform: scale(0.97);
-    }
-
-    .rev-label-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 4px;
     }
 
     .rev-label {
@@ -971,24 +556,9 @@
       text-overflow: ellipsis;
     }
 
-    .rev-chev {
-      font-size: 13px;
-      font-weight: 700;
-      line-height: 1;
-      color: var(--text-tertiary);
-    }
-
-    .rev-val-row {
-      margin-top: 2px;
-      display: flex;
-      align-items: baseline;
-      gap: 5px;
-      min-width: 0;
-    }
-
     .rev-val {
       margin-top: 2px;
-      font-size: 16.5px;
+      font-size: clamp(15px, 4.3vw, 17px);
       font-weight: 700;
       letter-spacing: -0.35px;
       color: var(--text);
@@ -997,219 +567,13 @@
       text-overflow: ellipsis;
     }
 
-    .rev-val-row .rev-val {
-      margin-top: 0;
-    }
-
     .rev-box.is-day .rev-val {
       color: var(--accent);
-    }
-
-    .rev-trend {
-      display: none;
-      font-size: 10px;
-      font-weight: 700;
-      padding: 1.5px 5px;
-      border-radius: 999px;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .rev-trend.show {
-      display: inline-flex;
-      align-items: center;
-    }
-
-    .rev-trend.is-up {
-      background: var(--accent-soft);
-      color: var(--accent-text);
-    }
-
-    .rev-trend.is-down {
-      background: rgba(108, 108, 112, 0.14);
-      color: var(--text-secondary);
     }
 
     .rev-sub {
       margin-top: 1px;
       font-size: 10.5px;
-      font-weight: 500;
-      color: var(--text-secondary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .rev-ratio-bar {
-      margin-top: 6px;
-      height: 3.5px;
-      border-radius: 999px;
-      background: rgba(60, 60, 67, 0.12);
-      display: flex;
-      overflow: hidden;
-    }
-
-    .rev-net-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--accent);
-      transition: width var(--dur-sync) var(--ease-out);
-    }
-
-    .rev-exp-fill {
-      height: 100%;
-      width: 0%;
-      background: #111111;
-      transition: width var(--dur-sync) var(--ease-out);
-    }
-
-    .stats-divider {
-      border-top: 0.5px solid var(--divider);
-      margin-top: 12px;
-      padding-top: 11px;
-    }
-
-    .stats-mini-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 8px;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-secondary);
-    }
-
-    .peak-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 6px;
-    }
-
-    .peak-slot {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      min-width: 0;
-    }
-
-    .peak-track {
-      height: 5px;
-      border-radius: 999px;
-      background: rgba(60, 60, 67, 0.10);
-      overflow: hidden;
-    }
-
-    .peak-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: var(--text-tertiary);
-      transition: width var(--dur-sync) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
-    }
-
-    .peak-slot.is-peak .peak-fill {
-      background: var(--accent);
-    }
-
-    .peak-label {
-      font-size: 10.5px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .peak-slot.is-peak .peak-label {
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    .pb-strip {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 6px;
-    }
-
-    .stat-subcard {
-      background: rgba(239, 239, 244, 0.66);
-      border: 0.5px solid rgba(255, 255, 255, 0.65);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
-      border-radius: 12px;
-      padding: 7px 8px;
-      min-width: 0;
-    }
-
-    .pb-lbl {
-      font-size: 10px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .pb-val {
-      margin-top: 2px;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .big-goal-box {
-      display: none;
-    }
-
-    .big-goal-box.show {
-      display: block;
-    }
-
-    .big-goal-top {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .big-goal-title {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .big-goal-pct {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--accent);
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .big-goal-track {
-      margin-top: 6px;
-      height: 6px;
-      border-radius: 999px;
-      background: rgba(255, 102, 0, 0.14);
-      overflow: hidden;
-    }
-
-    .big-goal-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: var(--accent);
-      transition: width var(--dur-sync) var(--ease-out);
-    }
-
-    .big-goal-meta {
-      margin-top: 5px;
-      font-size: 11px;
       font-weight: 500;
       color: var(--text-secondary);
       white-space: nowrap;
@@ -1402,24 +766,6 @@
       background: var(--text);
       color: #FFFFFF;
       font-weight: 700;
-    }
-
-    .date-reset-pill {
-      display: none;
-      margin-left: auto;
-      height: 26px;
-      padding: 0 9px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent-text);
-      font-size: 11px;
-      font-weight: 700;
-      white-space: nowrap;
-      align-items: center;
-    }
-
-    .date-reset-pill.show {
-      display: inline-flex;
     }
 
     .history-list {
@@ -1634,11 +980,8 @@
       max-width: 460px;
       max-height: 92dvh;
       overflow-y: auto;
-      background: rgba(255, 255, 255, 0.88);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
-      backdrop-filter: blur(24px) saturate(180%);
-      border-top: 0.5px solid rgba(255, 255, 255, 0.8);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 -10px 30px rgba(0, 0, 0, 0.12);
+      background: var(--surface);
+      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.10);
       border-radius: 26px 26px 0 0;
       padding: 8px 18px max(24px, env(safe-area-inset-bottom, 24px));
       transform: translateY(100%);
@@ -1751,28 +1094,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-    }
-
-    .theme-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 6px;
-    }
-
-    .theme-btn {
-      height: 36px;
-      border-radius: 10px;
-      background: var(--surface-secondary);
-      color: var(--text-secondary);
-      font-size: 12.5px;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    .theme-btn.active {
-      background: var(--text);
-      color: #FFFFFF;
-      font-weight: 700;
     }
 
     .cat-grid {
@@ -1964,10 +1285,7 @@
       left: 50%;
       bottom: max(20px, env(safe-area-inset-bottom, 20px));
       transform: translate(-50%, 14px);
-      background: rgba(28, 28, 30, 0.82);
-      -webkit-backdrop-filter: blur(20px) saturate(160%);
-      backdrop-filter: blur(20px) saturate(160%);
-      border: 0.5px solid rgba(255, 255, 255, 0.16);
+      background: #1C1C1E;
       color: #FFFFFF;
       padding: 10px 16px;
       border-radius: 999px;
@@ -1976,7 +1294,7 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 8px 24px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
       z-index: 200;
       opacity: 0;
       pointer-events: none;
@@ -1997,276 +1315,6 @@
       font-size: 13px;
     }
 
-    .toast.is-record {
-      border: 1px solid rgba(255, 102, 0, 0.85);
-      box-shadow: 0 0 18px rgba(255, 102, 0, 0.28), 0 8px 24px rgba(0, 0, 0, 0.28);
-    }
-
-    :root[data-theme="dark"] .backup-dot {
-      border-color: #1C1C1E;
-    }
-
-    /* Month Heatmap Bottom Sheet */
-    .hm-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 6px;
-    }
-
-    .hm-nav-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: var(--surface-secondary);
-      color: var(--text);
-      font-size: 18px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .hm-month-label {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    .hm-sub {
-      text-align: center;
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--text-secondary);
-      margin-bottom: 14px;
-    }
-
-    .hm-weekdays {
-      display: grid;
-      grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 6px;
-      margin-bottom: 6px;
-    }
-
-    .hm-weekday {
-      text-align: center;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-tertiary);
-    }
-
-    .hm-grid {
-      display: grid;
-      grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 6px;
-    }
-
-    .hm-cell {
-      aspect-ratio: 1 / 1;
-      border-radius: 10px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--text-secondary);
-      background: rgba(60, 60, 67, 0.06);
-      position: relative;
-    }
-
-    .hm-cell.is-empty {
-      background: transparent;
-      pointer-events: none;
-    }
-
-    .hm-cell.hm-lvl-0 {
-      background: rgba(60, 60, 67, 0.06);
-      color: var(--text-secondary);
-    }
-
-    .hm-cell.hm-lvl-1 {
-      background: rgba(255, 102, 0, 0.16);
-      color: #C44E00;
-    }
-
-    .hm-cell.hm-lvl-2 {
-      background: rgba(255, 102, 0, 0.44);
-      color: #111111;
-    }
-
-    .hm-cell.hm-lvl-3 {
-      background: var(--accent);
-      color: #FFFFFF;
-    }
-
-    .hm-cell.is-selected {
-      box-shadow: 0 0 0 2px var(--text);
-    }
-
-    .hm-cell.is-today {
-      outline: 1.5px solid var(--accent);
-      outline-offset: -1.5px;
-    }
-
-    .hm-legend {
-      margin-top: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      font-size: 10.5px;
-      font-weight: 600;
-      color: var(--text-secondary);
-    }
-
-    .hm-swatch {
-      width: 12px;
-      height: 12px;
-      border-radius: 4px;
-      display: inline-block;
-    }
-
-    /* Daily Recap Centered Modal */
-    .modal-backdrop {
-      align-items: center;
-      padding: 20px;
-    }
-
-    .recap-card {
-      width: 100%;
-      max-width: 360px;
-      background: rgba(255, 255, 255, 0.90);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
-      backdrop-filter: blur(24px) saturate(180%);
-      border: 0.5px solid rgba(255, 255, 255, 0.78);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 18px 42px rgba(0, 0, 0, 0.18);
-      border-radius: 26px;
-      padding: 20px;
-      transform: scale(0.94);
-      transition: transform var(--dur-med) var(--ease-spring);
-    }
-
-    .modal-backdrop.open .recap-card {
-      transform: scale(1);
-    }
-
-    .recap-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .recap-title {
-      margin: 0;
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    .recap-date {
-      margin-top: 2px;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--text-secondary);
-    }
-
-    .recap-hero {
-      margin-top: 16px;
-      text-align: center;
-      padding: 16px 12px;
-      border-radius: 18px;
-      background: linear-gradient(155deg, rgba(255, 102, 0, 0.12) 0%, rgba(255, 102, 0, 0.03) 100%);
-      border: 0.5px solid rgba(255, 102, 0, 0.18);
-    }
-
-    .recap-net-lbl {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-secondary);
-    }
-
-    .recap-net-val {
-      margin-top: 4px;
-      font-size: 32px;
-      font-weight: 800;
-      letter-spacing: -0.8px;
-      color: var(--text);
-      line-height: 1.1;
-    }
-
-    .recap-jpy {
-      margin-top: 6px;
-      display: inline-flex;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: var(--surface-secondary);
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .recap-kpi-wrap {
-      margin-top: 14px;
-    }
-
-    .recap-kpi-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-secondary);
-    }
-
-    .recap-kpi-pct {
-      color: var(--accent);
-    }
-
-    .recap-kpi-track {
-      margin-top: 6px;
-      height: 7px;
-      border-radius: 999px;
-      background: rgba(255, 102, 0, 0.14);
-      overflow: hidden;
-    }
-
-    .recap-kpi-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: var(--accent);
-    }
-
-    .recap-grid {
-      margin-top: 14px;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-    }
-
-    .recap-item {
-      padding: 10px 12px;
-      border-radius: 14px;
-      background: var(--surface-secondary);
-    }
-
-    .recap-item-lbl {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-secondary);
-    }
-
-    .recap-item-val {
-      margin-top: 2px;
-      font-size: 15.5px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         transition-duration: 0.01ms !important;
@@ -2283,29 +1331,13 @@
         <h1 class="large-title">Hôm nay</h1>
         <div id="headerDateSub" class="header-sub">Thứ Năm, 24 thg 12</div>
       </div>
-      <div class="header-actions">
-        <button type="button" id="btnDailyRecap" class="settings-btn" aria-label="Chốt ca cuối ngày">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="4" y="3" width="16" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.9"></rect>
-            <line x1="8" y1="8.5" x2="16" y2="8.5"></line>
-            <line x1="8" y1="12.5" x2="16" y2="12.5"></line>
-            <line x1="8" y1="16.5" x2="12.5" y2="16.5"></line>
-          </svg>
-        </button>
-        <button type="button" id="btnPrivacyToggle" class="settings-btn" aria-label="Ẩn hoặc hiện số tiền" aria-pressed="false">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z" fill="none" stroke="currentColor" stroke-width="1.9"></path>
-            <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.9"></circle>
-          </svg>
-        </button>
-        <button type="button" id="btnOpenSettings" class="settings-btn" aria-label="Cài đặt">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
-          </svg>
-          <span id="settingsBackupDot" class="backup-dot" aria-hidden="true"></span>
-        </button>
-      </div>
+      <button type="button" id="btnOpenSettings" class="settings-btn" aria-label="Cài đặt">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span id="settingsBackupDot" class="backup-dot" aria-hidden="true"></span>
+      </button>
     </header>
 
     <!-- Optional Backup Reminder Banner -->
@@ -2317,44 +1349,23 @@
       </div>
     </div>
 
-    <!-- 2. Hero Card — Tiến độ ngày (Apple Watch / Swiss Minimalism) -->
+    <!-- 2. Hero Card — Tiến độ ngày -->
     <section id="heroCard" class="card hero-card" aria-label="Tiến độ ngày">
       <h2 class="card-title">Tiến độ ngày</h2>
       <div class="hero-row">
-        <button type="button" id="ringCycleBtn" class="ring-wrap" aria-label="Vòng tiến độ mục tiêu — chạm để đổi chế độ hiển thị">
-          <svg class="ring-svg" width="108" height="108" viewBox="0 0 112 112" fill="none">
-            <defs>
-              <linearGradient id="ringGradMain" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#FF8833"></stop>
-                <stop offset="55%" stop-color="#FF6600"></stop>
-                <stop offset="100%" stop-color="#EA5500"></stop>
-              </linearGradient>
-              <linearGradient id="ringGradOver" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#E04E00"></stop>
-                <stop offset="100%" stop-color="#B53000"></stop>
-              </linearGradient>
-            </defs>
+        <div class="ring-wrap" aria-label="Vòng tiến độ mục tiêu">
+          <svg class="ring-svg" width="104" height="104" viewBox="0 0 112 112" fill="none">
             <circle cx="56" cy="56" r="44" fill="none" stroke="rgba(255,102,0,0.14)" stroke-width="15"></circle>
-            <line class="ring-tick" x1="56" y1="7.5" x2="56" y2="16.5"></line>
-            <line class="ring-tick" x1="95.5" y1="56" x2="104.5" y2="56"></line>
-            <line class="ring-tick" x1="56" y1="95.5" x2="56" y2="104.5"></line>
-            <line class="ring-tick" x1="7.5" y1="56" x2="16.5" y2="56"></line>
-            <circle id="ringProgress" class="ring-progress-arc" cx="56" cy="56" r="44" fill="none" stroke="url(#ringGradMain)" stroke-width="15" stroke-linecap="round" transform="rotate(-90 56 56)" stroke-dasharray="276.46" stroke-dashoffset="276.46"></circle>
-            <circle id="ringStartDot" cx="56" cy="12" r="6" fill="#FF6600" stroke="none"></circle>
-            <circle id="ringOverdrive" class="ring-overdrive-arc" cx="56" cy="56" r="44" fill="none" stroke="url(#ringGradOver)" stroke-width="15" stroke-linecap="round" transform="rotate(-90 56 56)" stroke-dasharray="276.46" stroke-dashoffset="276.46"></circle>
+            <circle id="ringProgress" class="ring-progress-arc" cx="56" cy="56" r="44" fill="none" stroke="#FF6600" stroke-width="15" stroke-linecap="round" transform="rotate(-90 56 56)" stroke-dasharray="276.46" stroke-dashoffset="276.46" style="opacity:0"></circle>
           </svg>
-          <svg id="ringArrowOverlay" class="ring-arrow-overlay" width="108" height="108" viewBox="0 0 112 112" fill="none" aria-hidden="true">
-            <path id="ringStartArrow" d="M54 9.5L57.5 12L54 14.5" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-          </svg>
-          <div id="ringCenter" class="ring-center">
+          <div class="ring-center">
             <span id="ringPercent" class="ring-pct tabular">0%</span>
-            <span id="ringSubLabel" class="ring-sub"></span>
           </div>
-        </button>
+        </div>
 
         <div class="hero-stack">
           <span class="hero-label">Thực nhận</span>
-          <div id="heroAmountBox" class="hero-amount tabular" title="Chạm đúp để ẩn/hiện số tiền"><span id="netAmount">0</span><span class="hero-unit">đ</span></div>
+          <div class="hero-amount tabular"><span id="netAmount">0</span><span class="hero-unit">đ</span></div>
           <div class="hero-goal-row">
             <span class="hero-goal-text tabular">
               <span id="goalCurrent" style="color:#FF6600;font-weight:700">0</span>
@@ -2365,7 +1376,6 @@
           <div id="heroInsight" class="hero-insight tabular">Còn 300.000 đ</div>
         </div>
       </div>
-      <div id="heroStreakRow" class="hero-streak" aria-label="Chuỗi tiến độ 7 ngày trong tuần"></div>
     </section>
 
     <!-- 3. 2-Column Symmetric Apple Fitness Metric Cards -->
@@ -2397,7 +1407,7 @@
       </div>
     </section>
 
-    <!-- 4. Primary Action Row + 5 Non-Clipping Preset Chips -->
+    <!-- 4. Primary Action Row + 5 Dynamic Quick Chips -->
     <section class="actions-wrap" aria-label="Thao tác nhanh">
       <div class="action-row">
         <button type="button" id="btnAddOrder" class="btn-primary">+ Thêm đơn</button>
@@ -2405,86 +1415,34 @@
         <button type="button" id="btnAddExpense" class="btn-secondary">− Chi phí</button>
       </div>
       <div class="quick-chips-group">
-        <div class="quick-chips-head">
-          <span class="quick-chips-label">Nhập đơn nhanh</span>
-          <span class="quick-chips-hint">Nhấn giữ để ghim</span>
-        </div>
+        <div class="quick-chips-label">Nhập đơn nhanh</div>
         <div id="quickChipsGrid" class="chips-grid">
-          <button type="button" class="chip-btn tabular is-pinned" data-quick="13500" data-pinned="1">13.5k</button>
-          <button type="button" class="chip-btn tabular is-pinned" data-quick="20500" data-pinned="1">20.5k</button>
+          <button type="button" class="chip-btn tabular" data-quick="13500">13.5k</button>
+          <button type="button" class="chip-btn tabular" data-quick="20500">20.5k</button>
         </div>
       </div>
     </section>
 
-    <!-- 5. Compact 7-Day Card + Split Month/Day Summary + Visual Stats -->
+    <!-- 5. Compact 7-Day Card + Split Month/Day Summary -->
     <section class="card" aria-label="7 ngày gần nhất">
       <div class="chart-head">
         <h2 class="card-title">7 ngày gần nhất</h2>
         <span id="chartSelectedVal" class="chart-pill tabular">0 đ</span>
       </div>
       <div class="revenue-split">
-        <div id="revMonthBox" class="rev-box is-month" role="button" tabindex="0" aria-label="Mở lịch tháng heatmap">
-          <div class="rev-label-row">
-            <div id="revMonthLabel" class="rev-label">Tháng này</div>
-            <span class="rev-chev" aria-hidden="true">›</span>
-          </div>
+        <div class="rev-box">
+          <div id="revMonthLabel" class="rev-label">Tháng này</div>
           <div id="revMonthVal" class="rev-val tabular">0 đ</div>
           <div id="revMonthSub" class="rev-sub tabular">0 đơn</div>
-          <div id="revMonthRatioBar" class="rev-ratio-bar" aria-hidden="true">
-            <div id="revMonthNetFill" class="rev-net-fill"></div>
-            <div id="revMonthExpFill" class="rev-exp-fill"></div>
-          </div>
         </div>
         <div class="rev-box is-day">
           <div id="revDayLabel" class="rev-label">Hôm nay</div>
-          <div class="rev-val-row">
-            <div id="revDayVal" class="rev-val tabular">0 đ</div>
-            <span id="revDayTrend" class="rev-trend tabular"></span>
-          </div>
+          <div id="revDayVal" class="rev-val tabular">0 đ</div>
           <div id="revDaySub" class="rev-sub tabular">0 đơn</div>
         </div>
       </div>
       <div id="chartSelectedMeta" class="chart-meta tabular">Hôm nay • 0 đơn • Chạm cột xem chi tiết</div>
       <div id="sevenDayBars" class="bars-grid"></div>
-
-      <div id="peakHoursStrip" class="stats-divider">
-        <div class="stats-mini-head">
-          <span>Khung giờ vàng</span>
-          <span id="peakHoursMeta" style="font-weight:500;">7 ngày qua</span>
-        </div>
-        <div id="peakHoursGrid" class="peak-grid"></div>
-      </div>
-
-      <div id="personalBestStrip" class="stats-divider">
-        <div class="stats-mini-head">
-          <span>Kỷ lục cá nhân</span>
-        </div>
-        <div class="pb-strip">
-          <div class="stat-subcard">
-            <div class="pb-lbl">Ngày đỉnh</div>
-            <div id="pbBestDay" class="pb-val pb-blur tabular">0 đ</div>
-          </div>
-          <div class="stat-subcard">
-            <div class="pb-lbl">Đơn đỉnh</div>
-            <div id="pbBestOrder" class="pb-val pb-blur tabular">0 đ</div>
-          </div>
-          <div class="stat-subcard">
-            <div class="pb-lbl">Chuỗi KPI</div>
-            <div id="pbBestStreak" class="pb-val tabular">0 ngày</div>
-          </div>
-        </div>
-      </div>
-
-      <div id="bigGoalBox" class="stats-divider big-goal-box">
-        <div class="big-goal-top">
-          <span id="bigGoalTitleEl" class="big-goal-title">Quỹ tích luỹ</span>
-          <span id="bigGoalPctEl" class="big-goal-pct tabular">0%</span>
-        </div>
-        <div class="big-goal-track">
-          <div id="bigGoalFillEl" class="big-goal-fill"></div>
-        </div>
-        <div id="bigGoalValues" class="big-goal-meta tabular">0 đ / 0 đ</div>
-      </div>
     </section>
 
     <!-- 6. History Section (iOS Inset Grouped List) -->
@@ -2504,7 +1462,6 @@
         <button type="button" class="kind-pill active" data-kind-btn="all">Tất cả</button>
         <button type="button" class="kind-pill" data-kind-btn="order">Đơn hàng</button>
         <button type="button" class="kind-pill" data-kind-btn="expense">Chi phí</button>
-        <button type="button" id="historyDateResetBtn" class="date-reset-pill tabular" aria-label="Bỏ lọc ngày"></button>
       </div>
       <div id="historyList" class="history-list"></div>
     </section>
@@ -2632,37 +1589,12 @@
       </div>
       <form id="settingsForm" novalidate>
         <div class="field">
-          <span class="field-label">Giao diện</span>
-          <div id="themeModeGrid" class="theme-grid">
-            <button type="button" class="theme-btn active" data-theme-btn="system">Theo iOS</button>
-            <button type="button" class="theme-btn" data-theme-btn="light">Sáng</button>
-            <button type="button" class="theme-btn" data-theme-btn="dark">Tối OLED</button>
-          </div>
-        </div>
-        <div class="field">
           <label class="field-label" for="settingDailyGoal">Mục tiêu ngày (VNĐ)</label>
           <input id="settingDailyGoal" class="input-box tabular" type="text" inputmode="numeric" autocomplete="off" placeholder="">
         </div>
         <div class="field">
           <label class="field-label" for="settingJpyRate">Tỷ giá ¥ Nhật (VNĐ / 1 ¥)</label>
           <input id="settingJpyRate" class="input-box tabular" type="number" step="0.1" min="0.1" inputmode="decimal" autocomplete="off" placeholder="">
-        </div>
-        <div class="settings-section" style="margin-top: 12px; padding-top: 12px;">
-          <div class="settings-label">Quỹ tích luỹ dài hạn</div>
-          <div class="field">
-            <label class="field-label" for="settingBigGoalTitle">Tên mục tiêu</label>
-            <input id="settingBigGoalTitle" class="input-box" type="text" maxlength="48" autocomplete="off" placeholder="Ví dụ: Đổi xe, Du lịch Nhật...">
-          </div>
-          <div class="dt-grid">
-            <div class="field">
-              <label class="field-label" for="settingBigGoalTarget">Số tiền đích (VNĐ)</label>
-              <input id="settingBigGoalTarget" class="input-box tabular" type="text" inputmode="numeric" autocomplete="off" placeholder="">
-            </div>
-            <div class="field">
-              <label class="field-label" for="settingBigGoalInit">Số dư ban đầu</label>
-              <input id="settingBigGoalInit" class="input-box tabular" type="text" inputmode="numeric" autocomplete="off" placeholder="">
-            </div>
-          </div>
         </div>
         <button type="submit" class="btn-full primary">Lưu cài đặt</button>
       </form>
@@ -2693,86 +1625,6 @@
     </div>
   </div>
 
-  <!-- Month Heatmap Bottom Sheet -->
-  <div id="heatmapSheetBackdrop" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="heatmapSheetTitle">
-    <div class="sheet">
-      <div class="sheet-grabber"></div>
-      <div class="sheet-head">
-        <h3 id="heatmapSheetTitle" class="sheet-title">Lịch doanh thu tháng</h3>
-        <button type="button" class="sheet-close" data-close-sheet="heatmapSheetBackdrop" aria-label="Đóng">&times;</button>
-      </div>
-      <div class="hm-head">
-        <button type="button" id="btnHeatmapPrev" class="hm-nav-btn" aria-label="Tháng trước">‹</button>
-        <div id="heatmapTitle" class="hm-month-label tabular">Tháng 12/2026</div>
-        <button type="button" id="btnHeatmapNext" class="hm-nav-btn" aria-label="Tháng sau">›</button>
-      </div>
-      <div id="heatmapSub" class="hm-sub tabular">0 đ • 0 đơn</div>
-      <div class="hm-weekdays" aria-hidden="true">
-        <div class="hm-weekday">T2</div>
-        <div class="hm-weekday">T3</div>
-        <div class="hm-weekday">T4</div>
-        <div class="hm-weekday">T5</div>
-        <div class="hm-weekday">T6</div>
-        <div class="hm-weekday">T7</div>
-        <div class="hm-weekday">CN</div>
-      </div>
-      <div id="heatmapGrid" class="hm-grid"></div>
-      <div class="hm-legend" aria-hidden="true">
-        <span>Nghỉ</span>
-        <span class="hm-swatch" style="background: rgba(60,60,67,0.08);"></span>
-        <span class="hm-swatch" style="background: rgba(255,102,0,0.16);"></span>
-        <span class="hm-swatch" style="background: rgba(255,102,0,0.44);"></span>
-        <span class="hm-swatch" style="background: #FF6600;"></span>
-        <span>Cao</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Daily Recap Centered Modal -->
-  <div id="recapSheetBackdrop" class="sheet-backdrop modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="recapSheetTitle">
-    <div class="recap-card">
-      <div class="recap-head">
-        <div>
-          <h3 id="recapSheetTitle" class="recap-title">Chốt ca cuối ngày</h3>
-          <div id="recapDateLabel" class="recap-date tabular">24/12/2026</div>
-        </div>
-        <button type="button" class="sheet-close" data-close-sheet="recapSheetBackdrop" aria-label="Đóng">&times;</button>
-      </div>
-      <div class="recap-hero">
-        <div class="recap-net-lbl">Thực nhận</div>
-        <div id="recapNetVal" class="recap-net-val recap-blur tabular">0 đ</div>
-        <div id="recapJpyVal" class="recap-jpy recap-blur tabular">≈ ¥0</div>
-      </div>
-      <div class="recap-kpi-wrap">
-        <div class="recap-kpi-top">
-          <span id="recapKpiText">KPI ngày</span>
-          <span id="recapKpiPct" class="recap-kpi-pct tabular">0%</span>
-        </div>
-        <div class="recap-kpi-track">
-          <div id="recapKpiFill" class="recap-kpi-fill"></div>
-        </div>
-      </div>
-      <div class="recap-grid">
-        <div class="recap-item">
-          <div class="recap-item-lbl">Số đơn</div>
-          <div id="recapOrdersVal" class="recap-item-val tabular">0 đơn</div>
-        </div>
-        <div class="recap-item">
-          <div class="recap-item-lbl">TB / đơn</div>
-          <div id="recapAvgVal" class="recap-item-val recap-blur tabular">0 đ</div>
-        </div>
-        <div class="recap-item">
-          <div class="recap-item-lbl">Tổng thu</div>
-          <div id="recapGrossVal" class="recap-item-val recap-blur tabular">0 đ</div>
-        </div>
-        <div class="recap-item">
-          <div class="recap-item-lbl">Chi phí</div>
-          <div id="recapExpVal" class="recap-item-val recap-blur tabular">0 đ</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite">
     <span id="toastText">Đã lưu</span>
@@ -2787,7 +1639,7 @@
       var LEGACY_KEY = 'shopeefood_pro_v2';
       var RING_CIRCUMFERENCE = 2 * Math.PI * 44; // 276.46015...
       var SWIPE_WIDTH = 124;
-      var ANIM_MS = 620;
+      var ANIM_MS = 520;
       var DAY_MS = 86400000;
       var GOAL_PRESETS = [
         { label: 'Nhẹ', value: 200000 },
@@ -2803,30 +1655,15 @@
           dailyGoal: 300000,
           jpyRate: 165,
           lastBackupAt: null,
-          lastBackupOrderCount: 0,
-          themeMode: 'system',
-          privacyMode: false,
-          pinnedChips: [13500, 20500],
-          bigGoal: {
-            title: '',
-            target: 0,
-            initialSaved: 0
-          }
+          lastBackupOrderCount: 0
         }
       };
 
       var state = loadState();
       var ui = {
         filter: 'today',
-        filterDate: null,
         kindFilter: 'all',
         selectedChartDate: getLocalDateStr(new Date()),
-        heatmapMonth: getLocalDateStr(new Date()).slice(0, 7),
-        lastHeroTapTs: 0,
-        ringMode: 0,
-        wasGoalReached: false,
-        ringPulseTimer: null,
-        ringSwitchTimer: null,
         editingOrderId: null,
         editingExpenseId: null,
         selectedCategory: 'Xăng xe',
@@ -2951,21 +1788,6 @@
           };
         }) : [];
 
-        var pinnedRaw = Array.isArray(rs.pinnedChips) ? rs.pinnedChips : [13500, 20500];
-        var pinnedSeen = new Set();
-        var pinnedChips = [];
-        for (var pi = 0; pi < pinnedRaw.length && pinnedChips.length < 3; pi++) {
-          var pv = Math.round(Number(pinnedRaw[pi]) || 0);
-          if (pv > 0 && !pinnedSeen.has(pv)) {
-            pinnedSeen.add(pv);
-            pinnedChips.push(pv);
-          }
-        }
-
-        var themeMode = (rs.themeMode === 'light' || rs.themeMode === 'dark' || rs.themeMode === 'system')
-          ? rs.themeMode
-          : 'system';
-
         var lastBackupAt = rs.lastBackupAt ? Number(rs.lastBackupAt) : null;
         if (lastBackupAt !== null && !isFinite(lastBackupAt)) lastBackupAt = null;
         var lastBackupOrderCount = 0;
@@ -2975,13 +1797,6 @@
           lastBackupOrderCount = cleanOrders.length;
         }
 
-        var bg = (rs.bigGoal && typeof rs.bigGoal === 'object') ? rs.bigGoal : {};
-        var bigGoal = {
-          title: bg.title ? String(bg.title).trim().slice(0, 48) : '',
-          target: Math.max(0, Math.round(Number(bg.target) || 0)),
-          initialSaved: Math.max(0, Math.round(Number(bg.initialSaved) || 0))
-        };
-
         return {
           schemaVersion: 1,
           orders: cleanOrders,
@@ -2990,11 +1805,7 @@
             dailyGoal: (dailyGoal > 0 && isFinite(dailyGoal)) ? Math.round(dailyGoal) : DEFAULT_STATE.settings.dailyGoal,
             jpyRate: (jpyRate > 0 && isFinite(jpyRate)) ? jpyRate : DEFAULT_STATE.settings.jpyRate,
             lastBackupAt: lastBackupAt,
-            lastBackupOrderCount: lastBackupOrderCount,
-            themeMode: themeMode,
-            privacyMode: Boolean(rs.privacyMode),
-            pinnedChips: pinnedChips,
-            bigGoal: bigGoal
+            lastBackupOrderCount: lastBackupOrderCount
           }
         };
       }
@@ -3059,44 +1870,6 @@
         } catch (err) {
           showToast('Không thể lưu dữ liệu vào bộ nhớ');
         }
-      }
-
-      function resolveEffectiveTheme(mode) {
-        if (mode === 'dark' || mode === 'light') return mode;
-        try {
-          if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-            return 'dark';
-          }
-        } catch (e) {}
-        return 'light';
-      }
-
-      function applyTheme() {
-        var mode = (state.settings && state.settings.themeMode) ? state.settings.themeMode : 'system';
-        var effective = resolveEffectiveTheme(mode);
-        document.documentElement.setAttribute('data-theme', effective);
-        var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', effective === 'dark' ? '#000000' : '#F2F2F7');
-        document.querySelectorAll('[data-theme-btn]').forEach(function (b) {
-          b.classList.toggle('active', b.getAttribute('data-theme-btn') === mode);
-        });
-      }
-
-      function applyPrivacy() {
-        var on = Boolean(state.settings && state.settings.privacyMode);
-        document.body.classList.toggle('is-privacy', on);
-        var btn = document.getElementById('btnPrivacyToggle');
-        if (btn) {
-          btn.classList.toggle('is-active', on);
-          btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-        }
-      }
-
-      function togglePrivacyMode() {
-        state.settings.privacyMode = !state.settings.privacyMode;
-        saveState();
-        applyPrivacy();
-        showToast(state.settings.privacyMode ? 'Đã ẩn số tiền' : 'Đã hiện số tiền');
       }
 
       function prefersReducedMotion() {
@@ -3165,19 +1938,17 @@
         });
       }
 
-      function showToast(msg, undoCb, isRecord) {
+      function showToast(msg, undoCb) {
         var toast = document.getElementById('toast');
         var text = document.getElementById('toastText');
         var undoBtn = document.getElementById('toastUndoBtn');
         text.textContent = msg;
         ui.undoFn = typeof undoCb === 'function' ? undoCb : null;
         undoBtn.style.display = ui.undoFn ? 'inline-block' : 'none';
-        toast.classList.toggle('is-record', Boolean(isRecord));
         toast.classList.add('show');
         if (ui.toastTimer) clearTimeout(ui.toastTimer);
         ui.toastTimer = setTimeout(function () {
           toast.classList.remove('show');
-          toast.classList.remove('is-record');
           ui.undoFn = null;
         }, ui.undoFn ? 5000 : 2500);
       }
@@ -3221,8 +1992,7 @@
       function renderTickSvg(svgId, hourlyTotals, activeColor) {
         var svg = document.getElementById(svgId);
         if (!svg) return;
-        var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-        var trackColor = isDark ? '#2C2C2E' : '#E5E5EA';
+        var trackColor = '#E5E5EA';
         var maxVal = 0;
         for (var h = 0; h < 24; h++) {
           if (hourlyTotals[h] > maxVal) maxVal = hourlyTotals[h];
@@ -3262,71 +2032,6 @@
         document.getElementById('backupBanner').classList.toggle('show', needsBackup && !ui.bannerDismissed);
       }
 
-      function calcHourlyPace(orders, net) {
-        if (!Array.isArray(orders) || orders.length < 2 || net <= 0) return '';
-        var minM = Infinity;
-        var maxM = -Infinity;
-        orders.forEach(function (o) {
-          var parts = String(o && o.time || '').split(':');
-          if (parts.length >= 2) {
-            var h = parseInt(parts[0], 10);
-            var m = parseInt(parts[1], 10);
-            if (!isNaN(h) && !isNaN(m)) {
-              var totalM = h * 60 + m;
-              if (totalM < minM) minM = totalM;
-              if (totalM > maxM) maxM = totalM;
-            }
-          }
-        });
-        var spanMin = maxM - minM;
-        if (!isFinite(spanMin) || spanMin < 15) return '';
-        var perHour = Math.round(net / (spanMin / 60));
-        return perHour > 0 ? ('~' + formatK(perHour) + '/giờ') : '';
-      }
-
-      function renderRingCenter(sum, goal, isModeSwitch) {
-        var ringEl = document.getElementById('ringPercent');
-        var subEl = document.getElementById('ringSubLabel');
-        if (!ringEl || !subEl) return;
-        var pct = Math.max(0, Math.round((Math.max(0, sum.net) / goal) * 100));
-
-        if (ui.ringMode === 0) {
-          ringEl.className = 'ring-pct tabular';
-          subEl.className = 'ring-sub';
-          subEl.textContent = '';
-          if (isModeSwitch) {
-            if (rafIds.has('ringPct')) {
-              cancelAnimationFrame(rafIds.get('ringPct'));
-              rafIds.delete('ringPct');
-            }
-            prevValues.set('ringPct', pct);
-            ringEl.textContent = pct + '%';
-          } else {
-            animateNumber('ringPct', ringEl, pct, function (v) { return v + '%'; });
-          }
-          return;
-        }
-
-        if (rafIds.has('ringPct')) {
-          cancelAnimationFrame(rafIds.get('ringPct'));
-          rafIds.delete('ringPct');
-        }
-        prevValues.set('ringPct', pct);
-
-        if (ui.ringMode === 1) {
-          var diff = sum.net - goal;
-          ringEl.className = 'ring-pct tabular is-compact' + (diff >= 0 ? ' is-over' : '');
-          ringEl.textContent = diff >= 0 ? ('+' + formatK(diff)) : formatK(diff);
-          subEl.className = 'ring-sub show';
-          subEl.textContent = diff >= 0 ? 'vượt mốc' : 'còn thiếu';
-        } else {
-          ringEl.className = 'ring-pct tabular is-compact';
-          ringEl.textContent = formatK(sum.avg);
-          subEl.className = 'ring-sub show';
-          subEl.textContent = '/đơn';
-        }
-      }
-
       function renderHeroInsight(sum, goal) {
         var insightEl = document.getElementById('heroInsight');
         if (!insightEl) return;
@@ -3336,81 +2041,15 @@
           overSpan.className = 'hero-insight-over';
           overSpan.textContent = 'Vượt +' + formatVnd(sum.net - goal);
           insightEl.appendChild(overSpan);
-        } else {
-          var remain = Math.max(0, goal - sum.net);
-          var txt = 'Còn ' + formatVnd(remain);
-          if (sum.orderCount > 0 && sum.avg > 0) {
-            var estOrders = Math.max(1, Math.ceil(remain / sum.avg));
-            txt += ' · ~' + estOrders + ' đơn nữa';
-          }
-          insightEl.appendChild(document.createTextNode(txt));
+          return;
         }
-        var pace = calcHourlyPace(sum.orders, sum.net);
-        if (pace) {
-          insightEl.appendChild(document.createTextNode(' · ' + pace));
+        var remain = Math.max(0, goal - sum.net);
+        var txt = 'Còn ' + formatVnd(remain);
+        if (sum.orderCount > 0 && sum.avg > 0) {
+          var estOrders = Math.max(1, Math.ceil(remain / sum.avg));
+          txt += ' · ~' + estOrders + ' đơn';
         }
-      }
-
-      function renderHeroStreak(goal) {
-        var row = document.getElementById('heroStreakRow');
-        if (!row) return;
-        var now = new Date();
-        var todayIso = getLocalDateStr(now);
-        var monOffset = (now.getDay() + 6) % 7;
-        var mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - monOffset);
-        var labels = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
-        row.innerHTML = '';
-        for (var i = 0; i < 7; i++) {
-          var d = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i);
-          var iso = getLocalDateStr(d);
-          var isToday = iso === todayIso;
-          var isFuture = iso > todayIso;
-          var dotState = 'is-rest';
-          if (isFuture) {
-            dotState = 'is-future';
-          } else {
-            var ds = getDaySummary(iso);
-            if (ds.net >= goal && (ds.orderCount > 0 || ds.net > 0)) {
-              dotState = 'is-hit';
-            } else if (ds.orderCount > 0) {
-              dotState = 'is-partial';
-            }
-          }
-          var item = document.createElement('div');
-          item.className = 'streak-item' + (isToday ? ' is-today' : '') + (isFuture ? ' is-future' : '');
-          item.setAttribute('data-streak-date', iso);
-          item.setAttribute('data-streak-state', dotState.replace('is-', ''));
-
-          var dot = document.createElement('span');
-          dot.className = 'streak-dot ' + dotState;
-
-          var lbl = document.createElement('span');
-          lbl.className = 'streak-day tabular';
-          lbl.textContent = labels[i];
-
-          item.appendChild(dot);
-          item.appendChild(lbl);
-          row.appendChild(item);
-        }
-      }
-
-      function cycleRingMode() {
-        ui.ringMode = (ui.ringMode + 1) % 3;
-        var center = document.getElementById('ringCenter');
-        var today = getLocalDateStr(new Date());
-        var sum = getDaySummary(today);
-        var goal = Math.max(1, Number(state.settings.dailyGoal) || 300000);
-        if (center && !prefersReducedMotion()) {
-          center.classList.add('is-switching');
-          if (ui.ringSwitchTimer) clearTimeout(ui.ringSwitchTimer);
-          ui.ringSwitchTimer = setTimeout(function () {
-            renderRingCenter(sum, goal, true);
-            center.classList.remove('is-switching');
-            ui.ringSwitchTimer = null;
-          }, 95);
-        } else {
-          renderRingCenter(sum, goal, true);
-        }
+        insightEl.textContent = txt;
       }
 
       function cycleDailyGoalPreset() {
@@ -3431,57 +2070,19 @@
         var goal = Math.max(1, Number(state.settings.dailyGoal) || 300000);
         var rate = (Number(state.settings.jpyRate) > 0 && isFinite(state.settings.jpyRate)) ? Number(state.settings.jpyRate) : 165;
 
-        var rawRatio = Math.max(0, sum.net) / goal;
-        var baseRatio = Math.max(0, Math.min(1, rawRatio));
-        var overRatio = rawRatio > 1 ? Math.min(1, rawRatio - 1) : 0;
+        var pct = Math.max(0, Math.round((Math.max(0, sum.net) / goal) * 100));
+        var visualRatio = Math.max(0, Math.min(1, Math.max(0, sum.net) / goal));
 
-        // Ambient Liquid Glow (0% = monochrome, scales up smoothly towards 100%)
-        var heroCard = document.getElementById('heroCard');
-        if (heroCard) {
-          heroCard.style.setProperty('--hero-glow', (rawRatio <= 0 ? 0 : Math.min(1, rawRatio)).toFixed(3));
-        }
-
-        // Ring Arc + Overdrive Lap + Moving Tip Arrow
         var ring = document.getElementById('ringProgress');
-        ring.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - baseRatio));
+        ring.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - visualRatio));
+        ring.style.opacity = visualRatio > 0 ? '1' : '0';
 
-        var overRing = document.getElementById('ringOverdrive');
-        if (overRing) {
-          overRing.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - overRatio));
-          overRing.style.opacity = overRatio > 0 ? '1' : '0';
-        }
-
-        var arrowOverlay = document.getElementById('ringArrowOverlay');
-        if (arrowOverlay) {
-          var arrowDeg = Math.min(720, rawRatio * 360);
-          arrowOverlay.style.transform = 'rotate(' + arrowDeg.toFixed(2) + 'deg)';
-          arrowOverlay.style.opacity = rawRatio > 0 ? '1' : '0';
-        }
-
-        // Single-beat celebratory pulse only when crossing into >= 100%
-        var reached = rawRatio >= 1;
-        var ringWrap = document.getElementById('ringCycleBtn');
-        if (reached && !ui.wasGoalReached && ringWrap) {
-          ringWrap.classList.remove('is-pulsing');
-          void ringWrap.offsetWidth;
-          ringWrap.classList.add('is-pulsing');
-          if (ui.ringPulseTimer) clearTimeout(ui.ringPulseTimer);
-          ui.ringPulseTimer = setTimeout(function () {
-            ringWrap.classList.remove('is-pulsing');
-            ui.ringPulseTimer = null;
-          }, 650);
-        } else if (!reached && ringWrap) {
-          ringWrap.classList.remove('is-pulsing');
-        }
-        ui.wasGoalReached = reached;
-
-        renderRingCenter(sum, goal, false);
+        animateNumber('ringPct', document.getElementById('ringPercent'), pct, function (v) { return v + '%'; });
         animateNumber('netAmt', document.getElementById('netAmount'), sum.net, formatDots);
         animateNumber('goalCur', document.getElementById('goalCurrent'), Math.max(0, sum.net), formatK);
         document.getElementById('goalTarget').textContent = formatK(goal);
         animateNumber('jpyAmt', document.getElementById('jpyBadgeBtn'), sum.net, function (v) { return formatYen(v, rate); });
         renderHeroInsight(sum, goal);
-        renderHeroStreak(goal);
 
         // Left Metric Card (Tổng đơn)
         document.getElementById('orderCountBadge').textContent = sum.orderCount + ' đơn';
@@ -3508,8 +2109,7 @@
           var hr = parseInt(String(e.time || '00:00').split(':')[0], 10);
           if (!isNaN(hr) && hr >= 0 && hr < 24) expHours[hr] += (Number(e.amount) || 0);
         });
-        var expActiveColor = document.documentElement.getAttribute('data-theme') === 'dark' ? '#F5F5F7' : '#111111';
-        renderTickSvg('expenseTickSvg', expHours, expActiveColor);
+        renderTickSvg('expenseTickSvg', expHours, '#111111');
       }
 
       function getMonthSummary(yearMonth) {
@@ -3536,245 +2136,6 @@
         return latest;
       }
 
-      function renderPeakHours(days) {
-        var grid = document.getElementById('peakHoursGrid');
-        if (!grid) return;
-        var dateSet = new Set(days.map(function (d) { return d.iso; }));
-        var slots = [
-          { key: 'morning', label: 'Sáng', total: 0 },
-          { key: 'noon', label: 'Trưa', total: 0 },
-          { key: 'afternoon', label: 'Chiều', total: 0 },
-          { key: 'evening', label: 'Tối', total: 0 }
-        ];
-        state.orders.forEach(function (o) {
-          if (!dateSet.has(o.date)) return;
-          var hr = parseInt(String(o.time || '00:00').split(':')[0], 10);
-          if (isNaN(hr) || hr < 0 || hr > 23) return;
-          var amt = getOrderTotal(o);
-          if (hr >= 5 && hr <= 10) slots[0].total += amt;
-          else if (hr >= 11 && hr <= 13) slots[1].total += amt;
-          else if (hr >= 14 && hr <= 17) slots[2].total += amt;
-          else slots[3].total += amt;
-        });
-
-        var maxVal = 0;
-        var peakIdx = -1;
-        slots.forEach(function (s, idx) {
-          if (s.total > maxVal) {
-            maxVal = s.total;
-            peakIdx = idx;
-          }
-        });
-
-        var meta = document.getElementById('peakHoursMeta');
-        if (meta) {
-          meta.textContent = peakIdx !== -1
-            ? (slots[peakIdx].label + ' cao nhất (' + formatK(slots[peakIdx].total) + ')')
-            : '7 ngày qua';
-        }
-
-        grid.innerHTML = '';
-        slots.forEach(function (s, idx) {
-          var isPeak = (idx === peakIdx && maxVal > 0);
-          var pct = maxVal > 0 ? Math.max(s.total > 0 ? 12 : 0, Math.round((s.total / maxVal) * 100)) : 0;
-          var slot = document.createElement('div');
-          slot.className = 'peak-slot' + (isPeak ? ' is-peak' : '');
-          slot.setAttribute('data-peak-key', s.key);
-          slot.setAttribute('data-peak-total', String(s.total));
-
-          var track = document.createElement('div');
-          track.className = 'peak-track';
-          var fill = document.createElement('div');
-          fill.className = 'peak-fill';
-          fill.style.width = pct + '%';
-          track.appendChild(fill);
-
-          var lbl = document.createElement('div');
-          lbl.className = 'peak-label tabular';
-          lbl.textContent = s.label;
-
-          slot.appendChild(track);
-          slot.appendChild(lbl);
-          grid.appendChild(slot);
-        });
-      }
-
-      function getDailyNetMap() {
-        var map = {};
-        state.orders.forEach(function (o) {
-          if (!o || !o.date) return;
-          map[o.date] = (map[o.date] || 0) + getOrderTotal(o);
-        });
-        state.expenses.forEach(function (e) {
-          if (!e || !e.date) return;
-          map[e.date] = (map[e.date] || 0) - (Number(e.amount) || 0);
-        });
-        return map;
-      }
-
-      function getBestDayNetExcluding(excludeIso) {
-        var map = getDailyNetMap();
-        var best = 0;
-        Object.keys(map).forEach(function (d) {
-          if (d !== excludeIso && map[d] > best) best = map[d];
-        });
-        return best;
-      }
-
-      function calcPersonalBests() {
-        var goal = Math.max(1, Number(state.settings.dailyGoal) || 300000);
-        var map = getDailyNetMap();
-        var bestDayNet = 0;
-        var hitDates = [];
-        Object.keys(map).forEach(function (d) {
-          if (map[d] > bestDayNet) bestDayNet = map[d];
-          if (map[d] >= goal && /^\d{4}-\d{2}-\d{2}$/.test(d)) hitDates.push(d);
-        });
-
-        var bestOrderAmt = 0;
-        state.orders.forEach(function (o) {
-          var t = getOrderTotal(o);
-          if (t > bestOrderAmt) bestOrderAmt = t;
-        });
-
-        hitDates.sort();
-        var bestStreak = 0;
-        var curStreak = 0;
-        var prevMs = null;
-        hitDates.forEach(function (iso) {
-          var p = iso.split('-');
-          var ms = Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
-          if (prevMs !== null && Math.round((ms - prevMs) / DAY_MS) === 1) {
-            curStreak++;
-          } else {
-            curStreak = 1;
-          }
-          if (curStreak > bestStreak) bestStreak = curStreak;
-          prevMs = ms;
-        });
-
-        return {
-          bestDayNet: bestDayNet,
-          bestOrderAmt: bestOrderAmt,
-          bestStreak: bestStreak
-        };
-      }
-
-      function renderPersonalBests() {
-        var pb = calcPersonalBests();
-        var dayEl = document.getElementById('pbBestDay');
-        var ordEl = document.getElementById('pbBestOrder');
-        var strEl = document.getElementById('pbBestStreak');
-        if (dayEl) dayEl.textContent = formatVnd(pb.bestDayNet);
-        if (ordEl) ordEl.textContent = formatVnd(pb.bestOrderAmt);
-        if (strEl) strEl.textContent = pb.bestStreak + ' ngày';
-      }
-
-      function renderBigGoal() {
-        var box = document.getElementById('bigGoalBox');
-        if (!box) return;
-        var bg = (state.settings && state.settings.bigGoal) ? state.settings.bigGoal : { title: '', target: 0, initialSaved: 0 };
-        var target = Math.max(0, Math.round(Number(bg.target) || 0));
-        if (target <= 0) {
-          box.classList.remove('show');
-          return;
-        }
-        box.classList.add('show');
-        var totalGross = state.orders.reduce(function (acc, o) { return acc + getOrderTotal(o); }, 0);
-        var totalExp = state.expenses.reduce(function (acc, e) { return acc + (Number(e.amount) || 0); }, 0);
-        var saved = Math.max(0, (totalGross - totalExp) + (Number(bg.initialSaved) || 0));
-        var pct = Math.max(0, Math.round((saved / target) * 100));
-        var fillPct = Math.max(0, Math.min(100, (saved / target) * 100));
-        var rate = (Number(state.settings.jpyRate) > 0 && isFinite(state.settings.jpyRate)) ? Number(state.settings.jpyRate) : 165;
-
-        document.getElementById('bigGoalTitleEl').textContent = bg.title || 'Quỹ tích luỹ';
-        document.getElementById('bigGoalPctEl').textContent = pct + '%';
-        document.getElementById('bigGoalFillEl').style.width = fillPct.toFixed(1) + '%';
-        document.getElementById('bigGoalValues').textContent = formatVnd(saved) + ' / ' + formatVnd(target) + ' · ' + formatYen(saved, rate);
-      }
-
-      function renderHeatmap() {
-        var grid = document.getElementById('heatmapGrid');
-        if (!grid) return;
-        var ym = /^\d{4}-\d{2}$/.test(ui.heatmapMonth) ? ui.heatmapMonth : getLocalDateStr(new Date()).slice(0, 7);
-        ui.heatmapMonth = ym;
-        var parts = ym.split('-');
-        var year = Number(parts[0]);
-        var month = Number(parts[1]); // 1..12
-
-        document.getElementById('heatmapTitle').textContent = 'Tháng ' + month + '/' + year;
-        var mSum = getMonthSummary(ym);
-        document.getElementById('heatmapSub').textContent = formatVnd(mSum.net) + ' • ' + mSum.orderCount + ' đơn';
-
-        var goal = Math.max(1, Number(state.settings.dailyGoal) || 300000);
-        var firstDay = new Date(year, month - 1, 1);
-        var daysInMonth = new Date(year, month, 0).getDate();
-        var startOffset = (firstDay.getDay() + 6) % 7; // Mon = 0 .. Sun = 6
-        var todayIso = getLocalDateStr(new Date());
-
-        grid.innerHTML = '';
-        for (var blank = 0; blank < startOffset; blank++) {
-          var emptyCell = document.createElement('div');
-          emptyCell.className = 'hm-cell is-empty';
-          grid.appendChild(emptyCell);
-        }
-
-        for (var day = 1; day <= daysInMonth; day++) {
-          var iso = year + '-' + String(month).padStart(2, '0') + '-' + String(day).padStart(2, '0');
-          var ds = getDaySummary(iso);
-          var lvl = 0;
-          if (ds.net > 0) {
-            var ratio = ds.net / goal;
-            if (ratio >= 1) lvl = 3;
-            else if (ratio >= 0.5) lvl = 2;
-            else lvl = 1;
-          }
-          var cell = document.createElement('button');
-          cell.type = 'button';
-          cell.className = 'hm-cell tabular hm-lvl-' + lvl + (iso === ui.selectedChartDate ? ' is-selected' : '') + (iso === todayIso ? ' is-today' : '');
-          cell.setAttribute('data-hm-date', iso);
-          cell.setAttribute('data-hm-net', String(ds.net));
-          cell.setAttribute('aria-label', formatDisplayDate(iso) + ': ' + formatVnd(ds.net));
-          cell.textContent = String(day);
-          grid.appendChild(cell);
-        }
-      }
-
-      function openHeatmapSheet() {
-        var baseIso = ui.selectedChartDate || getLocalDateStr(new Date());
-        ui.heatmapMonth = baseIso.slice(0, 7);
-        renderHeatmap();
-        openSheet('heatmapSheetBackdrop');
-      }
-
-      function shiftHeatmapMonth(delta) {
-        var parts = String(ui.heatmapMonth || getLocalDateStr(new Date()).slice(0, 7)).split('-');
-        var d = new Date(Number(parts[0]), Number(parts[1]) - 1 + delta, 1);
-        ui.heatmapMonth = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
-        renderHeatmap();
-      }
-
-      function openRecapSheet() {
-        var targetIso = (ui.filter === 'date' && ui.filterDate) ? ui.filterDate : getLocalDateStr(new Date());
-        var sum = getDaySummary(targetIso);
-        var goal = Math.max(1, Number(state.settings.dailyGoal) || 300000);
-        var rate = (Number(state.settings.jpyRate) > 0 && isFinite(state.settings.jpyRate)) ? Number(state.settings.jpyRate) : 165;
-        var pct = Math.max(0, Math.round((Math.max(0, sum.net) / goal) * 100));
-        var fillPct = Math.max(0, Math.min(100, (Math.max(0, sum.net) / goal) * 100));
-
-        document.getElementById('recapDateLabel').textContent = formatDisplayDate(targetIso);
-        document.getElementById('recapNetVal').textContent = formatVnd(sum.net);
-        document.getElementById('recapJpyVal').textContent = formatYen(sum.net, rate);
-        document.getElementById('recapKpiText').textContent = 'KPI ' + formatK(goal);
-        document.getElementById('recapKpiPct').textContent = pct + '%';
-        document.getElementById('recapKpiFill').style.width = fillPct.toFixed(1) + '%';
-        document.getElementById('recapOrdersVal').textContent = sum.orderCount + ' đơn';
-        document.getElementById('recapAvgVal').textContent = formatVnd(sum.avg);
-        document.getElementById('recapGrossVal').textContent = formatVnd(sum.gross);
-        document.getElementById('recapExpVal').textContent = formatVnd(sum.expenseTotal);
-        openSheet('recapSheetBackdrop');
-      }
-
       function renderSevenDayChart() {
         var container = document.getElementById('sevenDayBars');
         var todayObj = new Date();
@@ -3798,19 +2159,8 @@
 
         var sel = days.find(function (d) { return d.iso === ui.selectedChartDate; });
         if (!sel) {
-          if (ui.selectedChartDate && /^\d{4}-\d{2}-\d{2}$/.test(ui.selectedChartDate)) {
-            var cs = getDaySummary(ui.selectedChartDate);
-            sel = {
-              iso: ui.selectedChartDate,
-              label: String(Number(ui.selectedChartDate.split('-')[2])),
-              net: cs.net,
-              orderCount: cs.orderCount,
-              isToday: ui.selectedChartDate === todayStr
-            };
-          } else {
-            sel = days[days.length - 1];
-            ui.selectedChartDate = sel.iso;
-          }
+          sel = days[days.length - 1];
+          ui.selectedChartDate = sel.iso;
         }
 
         document.getElementById('chartSelectedVal').textContent = formatVnd(sel.net);
@@ -3826,39 +2176,9 @@
         animateNumber('revMonth', document.getElementById('revMonthVal'), mSum.net, formatVnd);
         document.getElementById('revMonthSub').textContent = mSum.orderCount + ' đơn';
 
-        // 2-color ratio bar at bottom of Month box (net vs expense)
-        var posNet = Math.max(0, mSum.net);
-        var posExp = Math.max(0, mSum.expenseTotal);
-        var ratioTotal = posNet + posExp;
-        var netFill = document.getElementById('revMonthNetFill');
-        var expFill = document.getElementById('revMonthExpFill');
-        if (netFill && expFill) {
-          if (ratioTotal > 0) {
-            netFill.style.width = ((posNet / ratioTotal) * 100).toFixed(1) + '%';
-            expFill.style.width = ((posExp / ratioTotal) * 100).toFixed(1) + '%';
-          } else {
-            netFill.style.width = '0%';
-            expFill.style.width = '0%';
-          }
-        }
-
         document.getElementById('revDayLabel').textContent = sel.isToday ? 'Hôm nay' : ('Ngày ' + formatDisplayDate(sel.iso).slice(0, 5));
         animateNumber('revDay', document.getElementById('revDayVal'), sel.net, formatVnd);
         document.getElementById('revDaySub').textContent = sel.orderCount + ' đơn';
-
-        // Trend badge beside Day total vs 7-day average
-        var avg7 = days.reduce(function (acc, x) { return acc + Math.max(0, x.net); }, 0) / 7;
-        var trendEl = document.getElementById('revDayTrend');
-        if (trendEl) {
-          if (avg7 > 0) {
-            var diffPct = Math.round(((sel.net - avg7) / avg7) * 100);
-            trendEl.className = 'rev-trend tabular show ' + (diffPct >= 0 ? 'is-up' : 'is-down');
-            trendEl.textContent = diffPct >= 0 ? ('▲ +' + diffPct + '%') : ('▼ ' + diffPct + '%');
-          } else {
-            trendEl.className = 'rev-trend tabular';
-            trendEl.textContent = '';
-          }
-        }
 
         container.innerHTML = '';
         days.forEach(function (d) {
@@ -3888,42 +2208,29 @@
           });
           container.appendChild(btn);
         });
-
-        renderPeakHours(days);
-        renderPersonalBests();
-        renderBigGoal();
       }
 
       function duplicateOrder(id) {
         var src = state.orders.find(function (o) { return o.id === id; });
         if (!src) return;
         var now = new Date();
-        var todayIso = getLocalDateStr(now);
-        var netBefore = getDaySummary(todayIso).net;
-        var prevBest = getBestDayNetExcluding(todayIso);
         var dup = {
           id: makeId('o'),
           base: src.base,
           bonus: src.bonus || 0,
           tip: src.tip || 0,
-          date: todayIso,
+          date: getLocalDateStr(now),
           time: getLocalTimeStr(now)
         };
         state.orders.push(dup);
-        var netAfter = getDaySummary(todayIso).net;
         ui.selectedChartDate = dup.date;
         saveState();
         renderAll();
-        var brokeRecord = (prevBest > 0 && netBefore <= prevBest && netAfter > prevBest);
-        showToast(
-          brokeRecord ? ('Phá kỷ lục ngày: ' + formatVnd(netAfter) + '!') : ('Đã nhân đôi +' + formatVnd(getOrderTotal(dup))),
-          function () {
-            state.orders = state.orders.filter(function (o) { return o.id !== dup.id; });
-            saveState();
-            renderAll();
-          },
-          brokeRecord
-        );
+        showToast('Đã nhân đôi +' + formatVnd(getOrderTotal(dup)), function () {
+          state.orders = state.orders.filter(function (o) { return o.id !== dup.id; });
+          saveState();
+          renderAll();
+        });
       }
 
       // Swipe-Left (Delete) & Swipe-Right (Duplicate Order) via Event Delegation
@@ -4061,7 +2368,6 @@
         var list = document.getElementById('historyList');
         var hint = document.getElementById('swipeHint');
         var seg = document.getElementById('segmentedFilter');
-        var resetBtn = document.getElementById('historyDateResetBtn');
         ui.openSwipeEl = null;
 
         seg.setAttribute('data-filter', ui.filter === 'all' ? 'all' : 'today');
@@ -4073,11 +2379,6 @@
         document.querySelectorAll('[data-kind-btn]').forEach(function (b) {
           b.classList.toggle('active', b.getAttribute('data-kind-btn') === ui.kindFilter);
         });
-        if (resetBtn) {
-          var showReset = (ui.filter === 'date' && Boolean(ui.filterDate));
-          resetBtn.classList.toggle('show', showReset);
-          if (showReset) resetBtn.textContent = formatDisplayDate(ui.filterDate).slice(0, 5) + ' ×';
-        }
 
         var today = getLocalDateStr(new Date());
         var all = [];
@@ -4086,7 +2387,6 @@
 
         var filtered = all.filter(function (x) {
           if (ui.filter === 'today' && x.date !== today) return false;
-          if (ui.filter === 'date' && ui.filterDate && x.date !== ui.filterDate) return false;
           if (ui.kindFilter !== 'all' && x.kind !== ui.kindFilter) return false;
           return true;
         });
@@ -4097,9 +2397,7 @@
         if (filtered.length === 0) {
           var empty = document.createElement('div');
           empty.className = 'empty-state';
-          if (ui.filter === 'date' && ui.filterDate) {
-            empty.textContent = 'Không có giao dịch ngày ' + formatDisplayDate(ui.filterDate) + '.';
-          } else if (ui.kindFilter === 'order') {
+          if (ui.kindFilter === 'order') {
             empty.textContent = 'Chưa có đơn hàng phù hợp.';
           } else if (ui.kindFilter === 'expense') {
             empty.textContent = 'Chưa có chi phí phù hợp.';
@@ -4125,7 +2423,7 @@
         });
 
         keys.forEach(function (dateKey) {
-          if (ui.filter === 'all' || ui.filter === 'date') {
+          if (ui.filter === 'all') {
             var ds = getDaySummary(dateKey);
             var gh = document.createElement('div');
             gh.className = 'date-group-head';
@@ -4220,19 +2518,9 @@
         });
       }
 
-      function getQuickChipItems() {
-        var pinnedRaw = Array.isArray(state.settings && state.settings.pinnedChips)
-          ? state.settings.pinnedChips.slice(0, 3)
-          : [13500, 20500];
-        var seen = new Set();
-        var items = [];
-        pinnedRaw.forEach(function (v) {
-          var amt = Math.round(Number(v) || 0);
-          if (amt > 0 && !seen.has(amt)) {
-            seen.add(amt);
-            items.push({ amt: amt, pinned: true });
-          }
-        });
+      function getQuickChipValues() {
+        var values = [13500, 20500];
+        var seen = new Set(values);
         var indexed = state.orders.map(function (o, idx) {
           return { order: o, idx: idx };
         });
@@ -4245,64 +2533,33 @@
           if (ta !== tb) return tb.localeCompare(ta);
           return b.idx - a.idx;
         });
-        for (var i = 0; i < indexed.length && items.length < 5; i++) {
+        for (var i = 0; i < indexed.length && values.length < 5; i++) {
           var baseAmt = Math.round(Number(indexed[i].order && indexed[i].order.base) || 0);
           if (baseAmt > 0 && !seen.has(baseAmt)) {
             seen.add(baseAmt);
-            items.push({ amt: baseAmt, pinned: false });
+            values.push(baseAmt);
           }
         }
-        if (items.length === 0) {
-          return [
-            { amt: 13500, pinned: false },
-            { amt: 20500, pinned: false }
-          ];
-        }
-        return items;
-      }
-
-      function togglePinQuickChip(amt) {
-        var cleanAmt = Math.round(Number(amt) || 0);
-        if (cleanAmt <= 0) return;
-        if (!Array.isArray(state.settings.pinnedChips)) state.settings.pinnedChips = [];
-        var idx = state.settings.pinnedChips.indexOf(cleanAmt);
-        if (idx !== -1) {
-          state.settings.pinnedChips.splice(idx, 1);
-          saveState();
-          renderQuickChips();
-          showToast('Đã bỏ ghim ' + formatK(cleanAmt));
-          return;
-        }
-        if (state.settings.pinnedChips.length >= 3) {
-          showToast('Tối đa ghim 3 mức cước');
-          return;
-        }
-        state.settings.pinnedChips.push(cleanAmt);
-        saveState();
-        renderQuickChips();
-        showToast('Đã ghim ' + formatK(cleanAmt));
+        return values;
       }
 
       function renderQuickChips() {
         var grid = document.getElementById('quickChipsGrid');
         if (!grid) return;
-        var items = getQuickChipItems();
-        grid.style.gridTemplateColumns = 'repeat(' + items.length + ', minmax(0, 1fr))';
+        var values = getQuickChipValues();
+        grid.style.gridTemplateColumns = 'repeat(' + values.length + ', minmax(0, 1fr))';
         grid.innerHTML = '';
-        items.forEach(function (item) {
+        values.forEach(function (amt) {
           var btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'chip-btn tabular' + (item.pinned ? ' is-pinned' : '');
-          btn.setAttribute('data-quick', String(item.amt));
-          btn.setAttribute('data-pinned', item.pinned ? '1' : '0');
-          btn.textContent = formatK(item.amt);
+          btn.className = 'chip-btn tabular';
+          btn.setAttribute('data-quick', String(amt));
+          btn.textContent = formatK(amt);
           grid.appendChild(btn);
         });
       }
 
       function renderAll() {
-        applyTheme();
-        applyPrivacy();
         renderHeaderAndBanner();
         renderHeroAndMetrics();
         renderQuickChips();
@@ -4395,11 +2652,6 @@
       function openSettingsSheet(focusYen) {
         document.getElementById('settingDailyGoal').value = formatDots(state.settings.dailyGoal);
         document.getElementById('settingJpyRate').value = String(state.settings.jpyRate);
-        var bg = (state.settings && state.settings.bigGoal) ? state.settings.bigGoal : { title: '', target: 0, initialSaved: 0 };
-        document.getElementById('settingBigGoalTitle').value = bg.title || '';
-        document.getElementById('settingBigGoalTarget').value = bg.target > 0 ? formatDots(bg.target) : '';
-        document.getElementById('settingBigGoalInit').value = bg.initialSaved > 0 ? formatDots(bg.initialSaved) : '';
-        applyTheme();
         document.getElementById('importChoiceBox').classList.remove('show');
         ui.pendingImport = null;
         resetArm(document.getElementById('btnClearAll'), 'Xóa toàn bộ dữ liệu', 'clearAllArmed', 'clearAllTimer');
@@ -4487,8 +2739,6 @@
       bindMoneyInput(document.getElementById('orderTipInput'));
       bindMoneyInput(document.getElementById('expenseAmountInput'));
       bindMoneyInput(document.getElementById('settingDailyGoal'));
-      bindMoneyInput(document.getElementById('settingBigGoalTarget'));
-      bindMoneyInput(document.getElementById('settingBigGoalInit'));
 
       document.getElementById('orderDateInput').addEventListener('change', function () {
         document.getElementById('orderDateDisplay').textContent = formatDisplayDate(this.value);
@@ -4504,81 +2754,7 @@
       });
 
       document.getElementById('btnOpenSettings').addEventListener('click', function () { openSettingsSheet(false); });
-      document.getElementById('btnDailyRecap').addEventListener('click', openRecapSheet);
-      document.getElementById('btnPrivacyToggle').addEventListener('click', togglePrivacyMode);
-      (function bindHeroPrivacyDoubleTap() {
-        var box = document.getElementById('heroAmountBox');
-        if (!box) return;
-        var lastTouchToggleTs = 0;
-        box.addEventListener('pointerup', function (e) {
-          if (e.pointerType !== 'touch') return;
-          var nowTs = Date.now();
-          if (ui.lastHeroTapTs && (nowTs - ui.lastHeroTapTs) < 320) {
-            ui.lastHeroTapTs = 0;
-            lastTouchToggleTs = nowTs;
-            togglePrivacyMode();
-          } else {
-            ui.lastHeroTapTs = nowTs;
-          }
-        });
-        box.addEventListener('dblclick', function () {
-          if (Date.now() - lastTouchToggleTs < 450) return;
-          togglePrivacyMode();
-        });
-      })();
-
-      try {
-        if (window.matchMedia) {
-          var darkMq = window.matchMedia('(prefers-color-scheme: dark)');
-          var onSystemThemeChange = function () {
-            if (state.settings.themeMode === 'system') {
-              applyTheme();
-              renderHeroAndMetrics();
-            }
-          };
-          if (darkMq && typeof darkMq.addEventListener === 'function') {
-            darkMq.addEventListener('change', onSystemThemeChange);
-          } else if (darkMq && typeof darkMq.addListener === 'function') {
-            darkMq.addListener(onSystemThemeChange);
-          }
-        }
-      } catch (e) {}
-
-      document.getElementById('themeModeGrid').addEventListener('click', function (e) {
-        var btn = e.target && e.target.closest ? e.target.closest('[data-theme-btn]') : null;
-        if (!btn || !this.contains(btn)) return;
-        var mode = btn.getAttribute('data-theme-btn');
-        if (mode !== 'system' && mode !== 'light' && mode !== 'dark') return;
-        state.settings.themeMode = mode;
-        saveState();
-        applyTheme();
-        renderHeroAndMetrics();
-      });
-
-      document.getElementById('revMonthBox').addEventListener('click', openHeatmapSheet);
-      document.getElementById('revMonthBox').addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          openHeatmapSheet();
-        }
-      });
-      document.getElementById('btnHeatmapPrev').addEventListener('click', function () { shiftHeatmapMonth(-1); });
-      document.getElementById('btnHeatmapNext').addEventListener('click', function () { shiftHeatmapMonth(1); });
-      document.getElementById('heatmapGrid').addEventListener('click', function (e) {
-        var cell = e.target && e.target.closest ? e.target.closest('[data-hm-date]') : null;
-        if (!cell || !this.contains(cell)) return;
-        var iso = cell.getAttribute('data-hm-date');
-        if (!iso) return;
-        ui.selectedChartDate = iso;
-        ui.filter = 'date';
-        ui.filterDate = iso;
-        closeSheet('heatmapSheetBackdrop');
-        renderSevenDayChart();
-        renderHistory();
-      });
-
       document.getElementById('jpyBadgeBtn').addEventListener('click', function () { openSettingsSheet(true); });
-      document.getElementById('ringCycleBtn').addEventListener('click', cycleRingMode);
       document.getElementById('goalTargetBtn').addEventListener('click', cycleDailyGoalPreset);
       document.getElementById('btnAddOrder').addEventListener('click', function () { openOrderSheet(null); });
       document.getElementById('btnAddExpense').addEventListener('click', function () { openExpenseSheet(null); });
@@ -4598,100 +2774,23 @@
         bd.addEventListener('click', function (e) { if (e.target === bd) closeSheet(bd.id); });
       });
 
-      (function bindQuickChips() {
-        var grid = document.getElementById('quickChipsGrid');
-        if (!grid) return;
-        var lpTimer = null;
-        var lpJustFired = false;
-        var lpBtn = null;
-        var lpX = 0, lpY = 0;
-
-        function clearLp() {
-          if (lpTimer) {
-            clearTimeout(lpTimer);
-            lpTimer = null;
-          }
-        }
-
-        grid.addEventListener('pointerdown', function (e) {
-          var b = e.target && e.target.closest ? e.target.closest('[data-quick]') : null;
-          if (!b || !grid.contains(b)) return;
-          if (e.button !== undefined && e.button !== 0) return;
-          lpJustFired = false;
-          lpBtn = null;
-          lpX = e.clientX || 0;
-          lpY = e.clientY || 0;
-          var amt = parseInt(b.getAttribute('data-quick'), 10);
-          clearLp();
-          lpTimer = setTimeout(function () {
-            lpTimer = null;
-            lpJustFired = true;
-            lpBtn = b;
-            togglePinQuickChip(amt);
-          }, 450);
-        });
-
-        grid.addEventListener('pointermove', function (e) {
-          if (!lpTimer) return;
-          if (Math.abs((e.clientX || 0) - lpX) > 10 || Math.abs((e.clientY || 0) - lpY) > 10) {
-            clearLp();
-          }
-        });
-        grid.addEventListener('pointerup', clearLp);
-        grid.addEventListener('pointercancel', clearLp);
-        grid.addEventListener('pointerleave', clearLp);
-
-        grid.addEventListener('contextmenu', function (e) {
-          var b = e.target && e.target.closest ? e.target.closest('[data-quick]') : null;
-          if (!b || !grid.contains(b)) return;
-          e.preventDefault();
-          if (lpJustFired && lpBtn === b) return;
-          clearLp();
-          lpJustFired = true;
-          lpBtn = b;
-          togglePinQuickChip(parseInt(b.getAttribute('data-quick'), 10));
-          setTimeout(function () {
-            if (lpBtn === b) {
-              lpJustFired = false;
-              lpBtn = null;
-            }
-          }, 120);
-        });
-
-        grid.addEventListener('click', function (e) {
-          var b = e.target && e.target.closest ? e.target.closest('[data-quick]') : null;
-          if (!b || !grid.contains(b)) return;
-          if (lpJustFired && lpBtn === b) {
-            lpJustFired = false;
-            lpBtn = null;
-            return;
-          }
-          lpJustFired = false;
-          lpBtn = null;
-          var amt = parseInt(b.getAttribute('data-quick'), 10);
-          if (!amt || amt <= 0) return;
-          var now = new Date();
-          var todayIso = getLocalDateStr(now);
-          var netBefore = getDaySummary(todayIso).net;
-          var prevBest = getBestDayNetExcluding(todayIso);
-          var ord = { id: makeId('o'), base: amt, bonus: 0, tip: 0, date: todayIso, time: getLocalTimeStr(now) };
-          state.orders.push(ord);
-          var netAfter = getDaySummary(todayIso).net;
-          ui.selectedChartDate = ord.date;
+      document.getElementById('quickChipsGrid').addEventListener('click', function (e) {
+        var b = e.target && e.target.closest ? e.target.closest('[data-quick]') : null;
+        if (!b || !this.contains(b)) return;
+        var amt = parseInt(b.getAttribute('data-quick'), 10);
+        if (!amt || amt <= 0) return;
+        var now = new Date();
+        var ord = { id: makeId('o'), base: amt, bonus: 0, tip: 0, date: getLocalDateStr(now), time: getLocalTimeStr(now) };
+        state.orders.push(ord);
+        ui.selectedChartDate = ord.date;
+        saveState();
+        renderAll();
+        showToast('Đã thêm +' + formatVnd(amt), function () {
+          state.orders = state.orders.filter(function (o) { return o.id !== ord.id; });
           saveState();
           renderAll();
-          var brokeRecord = (prevBest > 0 && netBefore <= prevBest && netAfter > prevBest);
-          showToast(
-            brokeRecord ? ('Phá kỷ lục ngày: ' + formatVnd(netAfter) + '!') : ('Đã thêm +' + formatVnd(amt)),
-            function () {
-              state.orders = state.orders.filter(function (o) { return o.id !== ord.id; });
-              saveState();
-              renderAll();
-            },
-            brokeRecord
-          );
         });
-      })();
+      });
 
       document.getElementById('quickExpenseChips').addEventListener('click', function (e) {
         var b = e.target && e.target.closest ? e.target.closest('[data-qexp-cat]') : null;
@@ -4779,25 +2878,17 @@
           renderAll();
           showToast('Đã cập nhật đơn');
         } else {
-          var netBefore = getDaySummary(date).net;
-          var prevBest = getBestDayNetExcluding(date);
           var created = { id: makeId('o'), base: base, bonus: 0, tip: tip, date: date, time: time };
           state.orders.push(created);
-          var netAfter = getDaySummary(date).net;
           ui.selectedChartDate = created.date;
           saveState();
           closeSheet('orderSheetBackdrop');
           renderAll();
-          var brokeRecord = (prevBest > 0 && netBefore <= prevBest && netAfter > prevBest);
-          showToast(
-            brokeRecord ? ('Phá kỷ lục ngày: ' + formatVnd(netAfter) + '!') : ('Đã thêm +' + formatVnd(getOrderTotal(created))),
-            function () {
-              state.orders = state.orders.filter(function (o) { return o.id !== created.id; });
-              saveState();
-              renderAll();
-            },
-            brokeRecord
-          );
+          showToast('Đã thêm +' + formatVnd(getOrderTotal(created)), function () {
+            state.orders = state.orders.filter(function (o) { return o.id !== created.id; });
+            saveState();
+            renderAll();
+          });
         }
       });
 
@@ -4875,16 +2966,8 @@
         e.preventDefault();
         var goal = parseFormattedInt(document.getElementById('settingDailyGoal').value);
         var rate = parseFloat(String(document.getElementById('settingJpyRate').value).replace(',', '.'));
-        var bgTitle = String(document.getElementById('settingBigGoalTitle').value || '').trim().slice(0, 48);
-        var bgTarget = parseFormattedInt(document.getElementById('settingBigGoalTarget').value);
-        var bgInit = parseFormattedInt(document.getElementById('settingBigGoalInit').value);
         state.settings.dailyGoal = goal > 0 ? goal : 300000;
         state.settings.jpyRate = (rate > 0 && isFinite(rate)) ? rate : 165;
-        state.settings.bigGoal = {
-          title: bgTitle,
-          target: bgTarget > 0 ? bgTarget : 0,
-          initialSaved: bgInit > 0 ? bgInit : 0
-        };
         saveState();
         closeSheet('settingsSheetBackdrop');
         renderAll();
@@ -4894,7 +2977,6 @@
       document.querySelectorAll('[data-filter-btn]').forEach(function (b) {
         b.addEventListener('click', function () {
           ui.filter = b.getAttribute('data-filter-btn');
-          ui.filterDate = null;
           renderHistory();
         });
       });
@@ -4903,13 +2985,6 @@
         var kb = e.target && e.target.closest ? e.target.closest('[data-kind-btn]') : null;
         if (kb && this.contains(kb)) {
           ui.kindFilter = kb.getAttribute('data-kind-btn') || 'all';
-          renderHistory();
-          return;
-        }
-        var rb = e.target && e.target.closest ? e.target.closest('#historyDateResetBtn') : null;
-        if (rb && this.contains(rb)) {
-          ui.filter = 'today';
-          ui.filterDate = null;
           renderHistory();
         }
       });
@@ -4922,7 +2997,6 @@
         }
         var tEl = document.getElementById('toast');
         tEl.classList.remove('show');
-        tEl.classList.remove('is-record');
         if (ui.toastTimer) clearTimeout(ui.toastTimer);
       });
 
