@@ -44,7 +44,7 @@
       --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
       --dur-fast: 160ms;
       --dur-med: 240ms;
-      --dur-sync: 520ms;
+      --dur-sync: 620ms;
     }
 
     *, *::before, *::after {
@@ -250,32 +250,145 @@
       width: 104px;
       height: 104px;
       flex-shrink: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.58);
+      -webkit-backdrop-filter: blur(16px) saturate(170%);
+      backdrop-filter: blur(16px) saturate(170%);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.75), inset 0 1px 1.5px rgba(255, 255, 255, 0.88), 0 6px 18px rgba(17, 17, 17, 0.08);
+      transform: translateZ(0);
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      transition: box-shadow 500ms ease;
+    }
+
+    .ring-wrap.is-over-goal {
+      box-shadow: inset 0 0 0 1px rgba(255, 160, 92, 0.45), inset 0 1px 1.5px rgba(255, 255, 255, 0.6), 0 8px 24px rgba(255, 102, 0, 0.32);
+    }
+
+    .ring-wrap.is-goal-locking {
+      animation: ringSpringSnap 520ms var(--ease-spring) 1;
+    }
+
+    .ring-ripple {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 102, 0, 0.65);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 0;
+      transform: translateZ(0) scale(1);
+    }
+
+    .ring-wrap.is-goal-locking .ring-ripple {
+      animation: ringLiquidRipple 760ms var(--ease-out) 1;
     }
 
     .ring-svg {
-      width: 104px;
-      height: 104px;
+      width: 100%;
+      height: 100%;
       display: block;
+      position: relative;
+      z-index: 1;
     }
 
     .ring-progress-arc {
       transition: stroke-dashoffset var(--dur-sync) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
     }
 
+    .ring-overdrive-arc {
+      transition: stroke-dashoffset var(--dur-sync) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
+      filter: drop-shadow(0 1px 3px rgba(112, 28, 0, 0.42));
+    }
+
     .ring-center {
       position: absolute;
-      inset: 0;
+      inset: 19px;
+      z-index: 2;
+      border-radius: 50%;
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
       pointer-events: none;
+      background: rgba(255, 255, 255, 0.58);
+      -webkit-backdrop-filter: blur(16px) saturate(170%);
+      backdrop-filter: blur(16px) saturate(170%);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.78), inset 0 1px 1.5px rgba(255, 255, 255, 0.88), 0 4px 12px rgba(17, 17, 17, 0.07);
+      transform: translateZ(0);
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      transition: box-shadow 500ms ease;
+    }
+
+    .ring-center::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: linear-gradient(145deg, rgba(255, 128, 38, 0.92), rgba(255, 102, 0, 0.86));
+      box-shadow: inset 0 1px 1.5px rgba(255, 255, 255, 0.55);
+      opacity: 0;
+      transition: opacity 500ms ease;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .ring-wrap.is-over-goal .ring-center {
+      box-shadow: inset 0 1px 1.5px rgba(255, 255, 255, 0.55), 0 8px 24px rgba(255, 102, 0, 0.32);
+    }
+
+    .ring-wrap.is-over-goal .ring-center::before {
+      opacity: 1;
+    }
+
+    .ring-sheen {
+      position: absolute;
+      top: -35%;
+      left: -75%;
+      width: 48%;
+      height: 170%;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.72) 50%, rgba(255, 255, 255, 0) 100%);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 3;
+      transform: translate3d(-120%, 0, 0) rotate(26deg);
+    }
+
+    .ring-wrap.is-goal-locking .ring-sheen {
+      animation: ringSpecularSheen 720ms var(--ease-out) 1;
     }
 
     .ring-pct {
+      position: relative;
+      z-index: 2;
       font-size: 19px;
       font-weight: 800;
       letter-spacing: -0.4px;
       color: var(--text);
+      transition: color 500ms ease;
+    }
+
+    .ring-wrap.is-over-goal .ring-pct {
+      color: #FFFFFF;
+    }
+
+    @keyframes ringSpringSnap {
+      0% { transform: translateZ(0) scale(1); }
+      42% { transform: translateZ(0) scale(1.04); }
+      100% { transform: translateZ(0) scale(1); }
+    }
+
+    @keyframes ringLiquidRipple {
+      0% { transform: translateZ(0) scale(1); opacity: 0.72; }
+      100% { transform: translateZ(0) scale(1.27); opacity: 0; }
+    }
+
+    @keyframes ringSpecularSheen {
+      0% { transform: translate3d(-120%, 0, 0) rotate(26deg); opacity: 0; }
+      22% { opacity: 0.92; }
+      82% { opacity: 0.55; }
+      100% { transform: translate3d(380%, 0, 0) rotate(26deg); opacity: 0; }
     }
 
     .hero-stack {
@@ -960,14 +1073,16 @@
     .sheet-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.36);
+      background: rgba(0, 0, 0, 0.28);
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
       z-index: 100;
       display: flex;
       align-items: flex-end;
       justify-content: center;
       opacity: 0;
       pointer-events: none;
-      transition: opacity var(--dur-med) var(--ease-out);
+      transition: opacity 320ms cubic-bezier(0.32, 0.72, 0, 1);
     }
 
     .sheet-backdrop.open {
@@ -980,23 +1095,29 @@
       max-width: 460px;
       max-height: 92dvh;
       overflow-y: auto;
-      background: var(--surface);
-      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.10);
-      border-radius: 26px 26px 0 0;
-      padding: 8px 18px max(24px, env(safe-area-inset-bottom, 24px));
-      transform: translateY(100%);
-      transition: transform var(--dur-med) var(--ease-out);
+      background: rgba(255, 255, 255, 0.84);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      backdrop-filter: blur(28px) saturate(180%);
+      border-top: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82), 0 -16px 44px rgba(0, 0, 0, 0.14);
+      border-radius: 28px 28px 0 0;
+      padding: 10px 18px max(26px, env(safe-area-inset-bottom, 26px));
+      transform: translate3d(0, 104%, 0);
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      will-change: transform;
+      transition: transform 380ms cubic-bezier(0.32, 0.72, 0, 1);
     }
 
     .sheet-backdrop.open .sheet {
-      transform: translateY(0);
+      transform: translate3d(0, 0, 0);
     }
 
     .sheet-grabber {
-      width: 36px;
-      height: 5px;
+      width: 38px;
+      height: 4.5px;
       border-radius: 999px;
-      background: #D1D1D6;
+      background: rgba(60, 60, 67, 0.22);
       margin: 0 auto 14px;
     }
 
@@ -1004,7 +1125,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
     .sheet-title {
@@ -1016,10 +1137,12 @@
     }
 
     .sheet-close {
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
-      background: var(--surface-secondary);
+      background: rgba(255, 255, 255, 0.66);
+      border: 0.5px solid rgba(255, 255, 255, 0.86);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88), 0 2px 6px rgba(0, 0, 0, 0.05);
       color: var(--text-secondary);
       font-size: 19px;
       display: flex;
@@ -1029,50 +1152,65 @@
     }
 
     .field {
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .field-label {
       display: block;
       font-size: 12.5px;
       font-weight: 600;
+      letter-spacing: -0.05px;
       color: var(--text-secondary);
-      margin-bottom: 6px;
+      margin-bottom: 7px;
     }
 
     .input-box {
       width: 100%;
-      height: 48px;
+      height: 50px;
       border-radius: 14px;
-      border: 1px solid #E5E5EA;
-      background: #F9F9FB;
-      padding: 0 14px;
-      font-size: 16px;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      background: rgba(118, 118, 128, 0.08);
+      box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.02);
+      padding: 0 15px;
+      font-size: 17.5px;
       font-weight: 700;
+      letter-spacing: -0.2px;
+      font-variant-numeric: tabular-nums;
       outline: none;
-      transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+      transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
     }
 
     .input-box:focus {
       border-color: var(--accent);
-      background: #FFFFFF;
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 0 0 3px rgba(255, 102, 0, 0.14);
     }
 
     .preset-row {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 6px;
-      margin-top: 8px;
+      margin-top: 9px;
     }
 
     .preset-chip {
       height: 36px;
-      border-radius: 10px;
-      background: var(--surface-secondary);
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.68);
+      border: 0.5px solid rgba(255, 255, 255, 0.86);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88), 0 1px 3px rgba(0, 0, 0, 0.05);
       color: var(--text);
       font-size: 12.5px;
       font-weight: 700;
       white-space: nowrap;
+      transition: transform var(--dur-med) var(--ease-spring), background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
+    }
+
+    .preset-chip.active {
+      background: #111111;
+      border-color: #111111;
+      color: #FFFFFF;
+      box-shadow: 0 3px 8px rgba(17, 17, 17, 0.18);
     }
 
     .quick-exp-grid {
@@ -1085,15 +1223,24 @@
       height: 38px;
       padding: 0 10px;
       border-radius: 11px;
-      background: var(--surface-secondary);
+      background: rgba(255, 255, 255, 0.68);
+      border: 0.5px solid rgba(255, 255, 255, 0.86);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88), 0 1px 3px rgba(0, 0, 0, 0.05);
       color: var(--text);
-      border: 0.5px solid var(--divider);
       font-size: 12.5px;
       font-weight: 700;
       white-space: nowrap;
       display: flex;
       align-items: center;
       justify-content: center;
+      transition: transform var(--dur-med) var(--ease-spring), background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
+    }
+
+    .quick-exp-chip.active {
+      background: #111111;
+      border-color: #111111;
+      color: #FFFFFF;
+      box-shadow: 0 3px 8px rgba(17, 17, 17, 0.18);
     }
 
     .cat-grid {
@@ -1105,17 +1252,22 @@
     .cat-btn {
       height: 38px;
       border-radius: 11px;
-      background: var(--surface-secondary);
+      background: rgba(255, 255, 255, 0.68);
+      border: 0.5px solid rgba(255, 255, 255, 0.86);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88), 0 1px 3px rgba(0, 0, 0, 0.05);
       color: var(--text-secondary);
       font-size: 13px;
       font-weight: 600;
       white-space: nowrap;
+      transition: transform var(--dur-med) var(--ease-spring), background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
     }
 
     .cat-btn.active {
-      background: var(--text);
+      background: #111111;
+      border-color: #111111;
       color: #FFFFFF;
       font-weight: 700;
+      box-shadow: 0 3px 8px rgba(17, 17, 17, 0.18);
     }
 
     /* Custom iOS-Safe Date & Time Pickers */
@@ -1127,20 +1279,29 @@
 
     .picker-box {
       position: relative;
-      height: 48px;
+      height: 50px;
       border-radius: 14px;
-      border: 1px solid #E5E5EA;
-      background: #F9F9FB;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      background: rgba(118, 118, 128, 0.08);
+      box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.02);
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
+      transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+    }
+
+    .picker-box:focus-within {
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 0 0 3px rgba(255, 102, 0, 0.14);
     }
 
     .picker-display {
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 700;
       color: var(--text);
+      font-variant-numeric: tabular-nums;
       pointer-events: none;
     }
 
@@ -1173,14 +1334,14 @@
     .sheet-actions {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      margin-top: 16px;
+      gap: 9px;
+      margin-top: 18px;
     }
 
     .btn-full {
       width: 100%;
-      height: 48px;
-      border-radius: 14px;
+      height: 50px;
+      border-radius: 15px;
       font-size: 15.5px;
       font-weight: 700;
       display: flex;
@@ -1191,27 +1352,30 @@
     .btn-full.primary {
       background: var(--accent);
       color: #FFFFFF;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 6px 18px rgba(255, 102, 0, 0.28);
     }
 
     .btn-full.dark {
       background: var(--text);
       color: #FFFFFF;
+      box-shadow: 0 6px 18px rgba(17, 17, 17, 0.18);
     }
 
     .btn-full.danger-outline {
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.64);
       color: var(--danger);
-      border: 1px solid rgba(217, 48, 37, 0.28);
+      border: 1px solid rgba(217, 48, 37, 0.26);
     }
 
     .btn-full.danger-solid {
       background: var(--danger);
       color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(217, 48, 37, 0.24);
     }
 
     .settings-section {
-      border-top: 0.5px solid var(--divider);
-      margin-top: 16px;
+      border-top: 0.5px solid rgba(60, 60, 67, 0.12);
+      margin-top: 18px;
       padding-top: 16px;
     }
 
@@ -1233,7 +1397,9 @@
     .backup-btn {
       height: 40px;
       border-radius: 11px;
-      background: var(--surface-secondary);
+      background: rgba(255, 255, 255, 0.68);
+      border: 0.5px solid rgba(255, 255, 255, 0.86);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88), 0 1px 3px rgba(0, 0, 0, 0.05);
       color: var(--text);
       font-size: 12.5px;
       font-weight: 700;
@@ -1245,8 +1411,9 @@
       margin-top: 10px;
       padding: 12px;
       border-radius: 14px;
-      background: #F9F9FB;
-      border: 1px solid #E5E5EA;
+      background: rgba(255, 255, 255, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.86);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88), 0 2px 8px rgba(0, 0, 0, 0.04);
       flex-direction: column;
       gap: 8px;
     }
@@ -1276,8 +1443,8 @@
     }
 
     .mini-btn.dark { background: var(--text); color: #FFFFFF; }
-    .mini-btn.accent { background: var(--accent); color: #FFFFFF; }
-    .mini-btn.gray { background: var(--surface-secondary); color: var(--text-secondary); }
+    .mini-btn.accent { background: var(--accent); color: #FFFFFF; box-shadow: 0 3px 10px rgba(255, 102, 0, 0.24); }
+    .mini-btn.gray { background: rgba(118, 118, 128, 0.12); color: var(--text-secondary); }
 
     /* Toast */
     .toast {
@@ -1320,6 +1487,11 @@
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
       }
+      .ring-wrap.is-goal-locking,
+      .ring-ripple,
+      .ring-sheen {
+        animation: none !important;
+      }
     }
   </style>
 </head>
@@ -1353,12 +1525,21 @@
     <section id="heroCard" class="card hero-card" aria-label="Tiến độ ngày">
       <h2 class="card-title">Tiến độ ngày</h2>
       <div class="hero-row">
-        <div class="ring-wrap" aria-label="Vòng tiến độ mục tiêu">
+        <div id="ringWrap" class="ring-wrap" aria-label="Vòng tiến độ mục tiêu">
+          <span class="ring-ripple" aria-hidden="true"></span>
           <svg class="ring-svg" width="104" height="104" viewBox="0 0 112 112" fill="none">
+            <defs>
+              <linearGradient id="ringOverdriveGrad" gradientUnits="userSpaceOnUse" x1="12" y1="12" x2="100" y2="100">
+                <stop offset="0%" stop-color="#E04E00"></stop>
+                <stop offset="100%" stop-color="#B83200"></stop>
+              </linearGradient>
+            </defs>
             <circle cx="56" cy="56" r="44" fill="none" stroke="rgba(255,102,0,0.14)" stroke-width="15"></circle>
             <circle id="ringProgress" class="ring-progress-arc" cx="56" cy="56" r="44" fill="none" stroke="#FF6600" stroke-width="15" stroke-linecap="round" transform="rotate(-90 56 56)" stroke-dasharray="276.46" stroke-dashoffset="276.46" style="opacity:0"></circle>
+            <circle id="ringOverdrive" class="ring-overdrive-arc" cx="56" cy="56" r="44" fill="none" stroke="url(#ringOverdriveGrad)" stroke-width="15" stroke-linecap="round" transform="rotate(-90 56 56)" stroke-dasharray="276.46" stroke-dashoffset="276.46" style="opacity:0"></circle>
           </svg>
           <div class="ring-center">
+            <span class="ring-sheen" aria-hidden="true"></span>
             <span id="ringPercent" class="ring-pct tabular">0%</span>
           </div>
         </div>
@@ -1572,7 +1753,7 @@
         </div>
 
         <div class="sheet-actions">
-          <button type="submit" class="btn-full dark">Lưu chi phí</button>
+          <button type="submit" class="btn-full primary">Lưu chi phí</button>
           <button type="button" id="btnDeleteExpense" class="btn-full danger-outline" style="display:none;">Xóa chi phí</button>
         </div>
       </form>
@@ -1639,7 +1820,7 @@
       var LEGACY_KEY = 'shopeefood_pro_v2';
       var RING_CIRCUMFERENCE = 2 * Math.PI * 44; // 276.46015...
       var SWIPE_WIDTH = 124;
-      var ANIM_MS = 520;
+      var ANIM_MS = 620;
       var DAY_MS = 86400000;
       var GOAL_PRESETS = [
         { label: 'Nhẹ', value: 200000 },
@@ -1664,6 +1845,9 @@
         filter: 'today',
         kindFilter: 'all',
         selectedChartDate: getLocalDateStr(new Date()),
+        wasGoalReached: false,
+        hasInitialHeroRender: false,
+        goalLockTimer: null,
         editingOrderId: null,
         editingExpenseId: null,
         selectedCategory: 'Xăng xe',
@@ -2070,12 +2254,49 @@
         var goal = Math.max(1, Number(state.settings.dailyGoal) || 300000);
         var rate = (Number(state.settings.jpyRate) > 0 && isFinite(state.settings.jpyRate)) ? Number(state.settings.jpyRate) : 165;
 
-        var pct = Math.max(0, Math.round((Math.max(0, sum.net) / goal) * 100));
-        var visualRatio = Math.max(0, Math.min(1, Math.max(0, sum.net) / goal));
+        var rawRatio = Math.max(0, sum.net) / goal;
+        var pct = Math.max(0, Math.round(rawRatio * 100));
+        var baseRatio = Math.max(0, Math.min(1, rawRatio));
+        var overRatio = rawRatio > 1 ? Math.min(1, rawRatio - 1) : 0;
+        var reached = rawRatio >= 1;
 
         var ring = document.getElementById('ringProgress');
-        ring.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - visualRatio));
-        ring.style.opacity = visualRatio > 0 ? '1' : '0';
+        ring.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - baseRatio));
+        ring.style.opacity = baseRatio > 0 ? '1' : '0';
+
+        var overRing = document.getElementById('ringOverdrive');
+        if (overRing) {
+          overRing.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - overRatio));
+          overRing.style.opacity = overRatio > 0 ? '1' : '0';
+        }
+
+        var ringWrap = document.getElementById('ringWrap');
+        if (ringWrap) {
+          ringWrap.classList.toggle('is-over-goal', reached);
+          if (!ui.hasInitialHeroRender) {
+            ui.hasInitialHeroRender = true;
+            ui.wasGoalReached = reached;
+          } else if (reached && !ui.wasGoalReached) {
+            ui.wasGoalReached = true;
+            if (!prefersReducedMotion()) {
+              ringWrap.classList.remove('is-goal-locking');
+              void ringWrap.offsetWidth;
+              ringWrap.classList.add('is-goal-locking');
+              if (ui.goalLockTimer) clearTimeout(ui.goalLockTimer);
+              ui.goalLockTimer = setTimeout(function () {
+                ringWrap.classList.remove('is-goal-locking');
+                ui.goalLockTimer = null;
+              }, 820);
+            }
+          } else if (!reached) {
+            ui.wasGoalReached = false;
+            ringWrap.classList.remove('is-goal-locking');
+            if (ui.goalLockTimer) {
+              clearTimeout(ui.goalLockTimer);
+              ui.goalLockTimer = null;
+            }
+          }
+        }
 
         animateNumber('ringPct', document.getElementById('ringPercent'), pct, function (v) { return v + '%'; });
         animateNumber('netAmt', document.getElementById('netAmount'), sum.net, formatDots);
@@ -2585,6 +2806,25 @@
         btn.classList.add('danger-outline');
       }
 
+      function syncOrderPresetActive() {
+        var curBase = parseFormattedInt(document.getElementById('orderBaseInput').value);
+        document.querySelectorAll('[data-preset]').forEach(function (b) {
+          var pVal = parseInt(b.getAttribute('data-preset'), 10);
+          b.classList.toggle('active', curBase > 0 && pVal === curBase);
+        });
+      }
+
+      function syncQuickExpenseActive() {
+        var curAmt = parseFormattedInt(document.getElementById('expenseAmountInput').value);
+        var curCat = ui.selectedCategory || '';
+        document.querySelectorAll('#quickExpenseChips [data-qexp-cat]').forEach(function (b) {
+          var qCat = b.getAttribute('data-qexp-cat') || '';
+          var qAmt = parseInt(b.getAttribute('data-qexp-amt'), 10) || 0;
+          var active = (qAmt === 0) ? (curCat === qCat) : (curCat === qCat && curAmt === qAmt);
+          b.classList.toggle('active', active);
+        });
+      }
+
       function openOrderSheet(order) {
         ui.editingOrderId = order ? order.id : null;
         document.getElementById('orderSheetTitle').textContent = order ? 'Sửa đơn' : 'Thêm đơn';
@@ -2611,6 +2851,7 @@
           tIn.value = getLocalTimeStr(now);
           delBtn.style.display = 'none';
         }
+        syncOrderPresetActive();
         document.getElementById('orderDateDisplay').textContent = formatDisplayDate(dIn.value);
         document.getElementById('orderTimeDisplay').textContent = tIn.value || '00:00';
         openSheet('orderSheetBackdrop');
@@ -2644,6 +2885,7 @@
           tIn.value = getLocalTimeStr(now);
           delBtn.style.display = 'none';
         }
+        syncQuickExpenseActive();
         document.getElementById('expenseDateDisplay').textContent = formatDisplayDate(dIn.value);
         document.getElementById('expenseTimeDisplay').textContent = tIn.value || '00:00';
         openSheet('expenseSheetBackdrop');
@@ -2739,6 +2981,8 @@
       bindMoneyInput(document.getElementById('orderTipInput'));
       bindMoneyInput(document.getElementById('expenseAmountInput'));
       bindMoneyInput(document.getElementById('settingDailyGoal'));
+      document.getElementById('orderBaseInput').addEventListener('input', syncOrderPresetActive);
+      document.getElementById('expenseAmountInput').addEventListener('input', syncQuickExpenseActive);
 
       document.getElementById('orderDateInput').addEventListener('change', function () {
         document.getElementById('orderDateDisplay').textContent = formatDisplayDate(this.value);
@@ -2804,6 +3048,7 @@
           document.querySelectorAll('#expenseCatGrid .cat-btn').forEach(function (x) {
             x.classList.toggle('active', x.getAttribute('data-cat') === highlightCat);
           });
+          syncQuickExpenseActive();
           document.getElementById('expenseFormError').classList.remove('show');
           var amtIn = document.getElementById('expenseAmountInput');
           if (amtIn) {
@@ -2818,6 +3063,7 @@
             x.classList.toggle('active', x.getAttribute('data-cat') === highlightCat);
           });
           document.getElementById('expenseAmountInput').value = formatDots(amt);
+          syncQuickExpenseActive();
           document.getElementById('expenseFormError').classList.remove('show');
           return;
         }
@@ -2841,6 +3087,7 @@
       document.querySelectorAll('[data-preset]').forEach(function (b) {
         b.addEventListener('click', function () {
           document.getElementById('orderBaseInput').value = formatDots(parseInt(b.getAttribute('data-preset'), 10));
+          syncOrderPresetActive();
           document.getElementById('orderFormError').classList.remove('show');
         });
       });
@@ -2849,6 +3096,7 @@
         b.addEventListener('click', function () {
           ui.selectedCategory = b.getAttribute('data-cat');
           document.querySelectorAll('#expenseCatGrid .cat-btn').forEach(function (x) { x.classList.toggle('active', x === b); });
+          syncQuickExpenseActive();
         });
       });
 
