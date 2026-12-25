@@ -9,9 +9,24 @@
   <meta name="theme-color" content="#F2F2F7">
   <title>Thu nhập</title>
   <style>
+    @font-face {
+      font-family: "Coolvetica";
+      src: local("Coolvetica"),
+           local("Coolvetica Regular"),
+           url("./fonts/Coolvetica-VI.woff2") format("woff2"),
+           url("./fonts/Coolvetica-VI.ttf") format("truetype");
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
     :root {
       --bg: #F2F2F7;
       --surface: #FFFFFF;
+      --surface-glass: rgba(255, 255, 255, 0.78);
+      --surface-glass-strong: rgba(255, 255, 255, 0.88);
+      --glass-border: rgba(255, 255, 255, 0.65);
+      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.75);
       --surface-secondary: #EFEFF4;
       --text: #111111;
       --text-secondary: #6C6C70;
@@ -24,11 +39,12 @@
       --radius-card: 22px;
       --radius-btn: 16px;
       --radius-chip: 12px;
-      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.03);
+      --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.03);
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
       --dur-fast: 160ms;
       --dur-med: 260ms;
-      --dur-sync: 520ms;
+      --dur-sync: 620ms;
     }
 
     *, *::before, *::after {
@@ -40,11 +56,16 @@
       margin: 0;
       padding: 0;
       background-color: var(--bg);
+      background-image:
+        radial-gradient(120% 55% at 10% 0%, rgba(255, 102, 0, 0.06) 0%, rgba(255, 255, 255, 0) 55%),
+        radial-gradient(100% 50% at 95% 8%, rgba(255, 255, 255, 0.72) 0%, rgba(242, 242, 247, 0) 60%);
+      background-attachment: fixed;
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif;
+      font-family: "Coolvetica", -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif;
       font-size: 15px;
       line-height: 1.4;
       -webkit-font-smoothing: antialiased;
+      font-synthesis: none;
       min-height: 100dvh;
     }
 
@@ -60,11 +81,15 @@
       color: inherit;
       padding: 0;
       margin: 0;
-      transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      transform: translateZ(0);
+      transition: transform var(--dur-med) var(--ease-spring), background-color var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
     }
 
     button:active {
-      transform: scale(0.97);
+      transform: scale(0.95) translateZ(0);
+      opacity: 0.9;
     }
 
     input {
@@ -83,10 +108,12 @@
     }
 
     .card {
-      background: var(--surface);
+      background: var(--surface-glass);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      backdrop-filter: blur(18px) saturate(160%);
       border-radius: var(--radius-card);
-      border: 0.5px solid rgba(0, 0, 0, 0.04);
-      box-shadow: var(--shadow-card);
+      border: 0.5px solid var(--glass-border);
+      box-shadow: var(--glass-highlight), var(--shadow-card);
       padding: 16px;
     }
 
@@ -222,6 +249,7 @@
     }
 
     .ring-progress-arc {
+      filter: drop-shadow(0 1px 4px rgba(255, 102, 0, 0.28));
       transition: stroke-dashoffset var(--dur-sync) var(--ease-out);
     }
 
@@ -407,38 +435,70 @@
 
     .action-row {
       display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 10px;
+      grid-template-columns: 1.1fr 1.2fr 0.95fr;
+      gap: 8px;
     }
 
     .btn-primary {
-      height: 50px;
+      height: 48px;
       border-radius: var(--radius-btn);
       background: var(--accent);
       color: #FFFFFF;
-      font-size: 16px;
+      font-size: 13.5px;
       font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 4px;
       white-space: nowrap;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 12px rgba(255, 102, 0, 0.22);
+    }
+
+    .btn-dark {
+      height: 48px;
+      border-radius: var(--radius-btn);
+      background: #111111;
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      white-space: nowrap;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 4px 12px rgba(0, 0, 0, 0.12);
     }
 
     .btn-secondary {
-      height: 50px;
+      height: 48px;
       border-radius: var(--radius-btn);
-      background: var(--surface);
+      background: var(--surface-glass-strong);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      backdrop-filter: blur(16px) saturate(160%);
       color: var(--text);
-      border: 0.5px solid rgba(0, 0, 0, 0.04);
-      box-shadow: var(--shadow-card);
-      font-size: 16px;
+      border: 0.5px solid var(--glass-border);
+      box-shadow: var(--glass-highlight), var(--shadow-card);
+      font-size: 13.5px;
       font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 4px;
       white-space: nowrap;
+    }
+
+    .quick-chips-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .quick-chips-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding-left: 2px;
+      letter-spacing: 0.01em;
     }
 
     .chips-grid {
@@ -449,20 +509,73 @@
 
     .chip-btn {
       min-width: 0;
-      height: 40px;
-      border-radius: var(--radius-chip);
-      background: var(--surface);
+      height: 34px;
+      padding: 0 4px;
+      border-radius: 10px;
+      background: var(--surface-glass-strong);
+      -webkit-backdrop-filter: blur(14px) saturate(150%);
+      backdrop-filter: blur(14px) saturate(150%);
       color: var(--text);
-      border: 0.5px solid rgba(0, 0, 0, 0.04);
-      box-shadow: var(--shadow-card);
-      font-size: 13px;
+      border: 0.5px solid var(--glass-border);
+      box-shadow: var(--glass-highlight), 0 2px 8px rgba(0, 0, 0, 0.035);
+      font-size: 12px;
       font-weight: 700;
       white-space: nowrap;
       text-align: center;
       overflow: hidden;
     }
 
-    /* 5. Compact 7-Day Card */
+    /* 5. Compact 7-Day Card + Split Month/Day Summary */
+    .revenue-split {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .rev-box {
+      background: rgba(239, 239, 244, 0.72);
+      border: 0.5px solid rgba(255, 255, 255, 0.7);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      border-radius: 14px;
+      padding: 9px 11px;
+      min-width: 0;
+    }
+
+    .rev-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .rev-val {
+      margin-top: 2px;
+      font-size: 16.5px;
+      font-weight: 700;
+      letter-spacing: -0.35px;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .rev-box.is-day .rev-val {
+      color: var(--accent);
+    }
+
+    .rev-sub {
+      margin-top: 1px;
+      font-size: 10.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
     .chart-head {
       display: flex;
       align-items: center;
@@ -813,7 +926,11 @@
       max-width: 460px;
       max-height: 92dvh;
       overflow-y: auto;
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.88);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      backdrop-filter: blur(24px) saturate(180%);
+      border-top: 0.5px solid rgba(255, 255, 255, 0.8);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 -10px 30px rgba(0, 0, 0, 0.12);
       border-radius: 26px 26px 0 0;
       padding: 8px 18px max(24px, env(safe-area-inset-bottom, 24px));
       transform: translateY(100%);
@@ -1096,7 +1213,10 @@
       left: 50%;
       bottom: max(20px, env(safe-area-inset-bottom, 20px));
       transform: translate(-50%, 14px);
-      background: #1C1C1E;
+      background: rgba(28, 28, 30, 0.82);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      backdrop-filter: blur(20px) saturate(160%);
+      border: 0.5px solid rgba(255, 255, 255, 0.16);
       color: #FFFFFF;
       padding: 10px 16px;
       border-radius: 999px;
@@ -1105,7 +1225,7 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 8px 24px rgba(0, 0, 0, 0.22);
       z-index: 200;
       opacity: 0;
       pointer-events: none;
@@ -1221,19 +1341,35 @@
     <section class="actions-wrap" aria-label="Thao tác nhanh">
       <div class="action-row">
         <button type="button" id="btnAddOrder" class="btn-primary">+ Thêm đơn</button>
+        <button type="button" id="btnQuickDeleteOrder" class="btn-dark">Xoá đơn nhanh</button>
         <button type="button" id="btnAddExpense" class="btn-secondary">− Chi phí</button>
       </div>
-      <div id="quickChipsGrid" class="chips-grid">
-        <button type="button" class="chip-btn tabular" data-quick="13500">13.5k</button>
-        <button type="button" class="chip-btn tabular" data-quick="20500">20.5k</button>
+      <div class="quick-chips-group">
+        <div class="quick-chips-label">Nhập đơn nhanh</div>
+        <div id="quickChipsGrid" class="chips-grid">
+          <button type="button" class="chip-btn tabular" data-quick="13500">13.5k</button>
+          <button type="button" class="chip-btn tabular" data-quick="20500">20.5k</button>
+        </div>
       </div>
     </section>
 
-    <!-- 5. Compact 7-Day Card -->
+    <!-- 5. Compact 7-Day Card + Split Month/Day Summary -->
     <section class="card" aria-label="7 ngày gần nhất">
       <div class="chart-head">
         <h2 class="card-title">7 ngày gần nhất</h2>
         <span id="chartSelectedVal" class="chart-pill tabular">0 đ</span>
+      </div>
+      <div class="revenue-split">
+        <div class="rev-box is-month">
+          <div id="revMonthLabel" class="rev-label">Tháng này</div>
+          <div id="revMonthVal" class="rev-val tabular">0 đ</div>
+          <div id="revMonthSub" class="rev-sub tabular">0 đơn</div>
+        </div>
+        <div class="rev-box is-day">
+          <div id="revDayLabel" class="rev-label">Hôm nay</div>
+          <div id="revDayVal" class="rev-val tabular">0 đ</div>
+          <div id="revDaySub" class="rev-sub tabular">0 đơn</div>
+        </div>
       </div>
       <div id="chartSelectedMeta" class="chart-meta tabular">Hôm nay • 0 đơn • Chạm cột xem chi tiết</div>
       <div id="sevenDayBars" class="bars-grid"></div>
@@ -1707,7 +1843,7 @@
         ui.toastTimer = setTimeout(function () {
           toast.classList.remove('show');
           ui.undoFn = null;
-        }, ui.undoFn ? 4000 : 2500);
+        }, ui.undoFn ? 5000 : 2500);
       }
 
       // ----- Aggregation -----
@@ -1827,6 +1963,30 @@
         renderTickSvg('expenseTickSvg', expHours, '#111111');
       }
 
+      function getMonthSummary(yearMonth) {
+        var prefix = String(yearMonth || '').slice(0, 7);
+        var orders = state.orders.filter(function (o) { return String(o.date || '').slice(0, 7) === prefix; });
+        var expenses = state.expenses.filter(function (e) { return String(e.date || '').slice(0, 7) === prefix; });
+        var gross = orders.reduce(function (acc, o) { return acc + getOrderTotal(o); }, 0);
+        var expTotal = expenses.reduce(function (acc, e) { return acc + (Number(e.amount) || 0); }, 0);
+        return { orderCount: orders.length, gross: gross, expenseTotal: expTotal, net: gross - expTotal };
+      }
+
+      function getLatestOrder() {
+        var latest = null;
+        var latestIdx = -1;
+        state.orders.forEach(function (o, idx) {
+          if (!latest) { latest = o; latestIdx = idx; return; }
+          var da = String(o.date || ''), db = String(latest.date || '');
+          var ta = String(o.time || ''), tb = String(latest.time || '');
+          if (da > db || (da === db && (ta > tb || (ta === tb && idx > latestIdx)))) {
+            latest = o;
+            latestIdx = idx;
+          }
+        });
+        return latest;
+      }
+
       function renderSevenDayChart() {
         var container = document.getElementById('sevenDayBars');
         var todayObj = new Date();
@@ -1857,6 +2017,18 @@
         document.getElementById('chartSelectedVal').textContent = formatVnd(sel.net);
         var dayName = sel.isToday ? 'Hôm nay' : formatGroupDate(sel.iso);
         document.getElementById('chartSelectedMeta').textContent = dayName + ' • ' + sel.orderCount + ' đơn • Chạm cột xem chi tiết';
+
+        // Split summary: Tháng (left) / Ngày (right)
+        var ym = sel.iso.slice(0, 7);
+        var mSum = getMonthSummary(ym);
+        var ymParts = ym.split('-');
+        var isCurMonth = ym === todayStr.slice(0, 7);
+        document.getElementById('revMonthLabel').textContent = isCurMonth ? 'Tháng này' : ('Tháng ' + Number(ymParts[1]) + '/' + ymParts[0]);
+        animateNumber('revMonth', document.getElementById('revMonthVal'), mSum.net, formatVnd);
+        document.getElementById('revMonthSub').textContent = mSum.orderCount + ' đơn';
+        document.getElementById('revDayLabel').textContent = sel.isToday ? 'Hôm nay' : ('Ngày ' + formatDisplayDate(sel.iso).slice(0, 5));
+        animateNumber('revDay', document.getElementById('revDayVal'), sel.net, formatVnd);
+        document.getElementById('revDaySub').textContent = sel.orderCount + ' đơn';
 
         container.innerHTML = '';
         days.forEach(function (d) {
@@ -2330,6 +2502,14 @@
       document.getElementById('jpyBadgeBtn').addEventListener('click', function () { openSettingsSheet(true); });
       document.getElementById('btnAddOrder').addEventListener('click', function () { openOrderSheet(null); });
       document.getElementById('btnAddExpense').addEventListener('click', function () { openExpenseSheet(null); });
+      document.getElementById('btnQuickDeleteOrder').addEventListener('click', function () {
+        var latest = getLatestOrder();
+        if (!latest) {
+          showToast('Chưa có đơn để xoá');
+          return;
+        }
+        deleteRecord('order', latest.id);
+      });
 
       document.querySelectorAll('[data-close-sheet]').forEach(function (b) {
         b.addEventListener('click', function () { closeSheet(b.getAttribute('data-close-sheet')); });
