@@ -4,9 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Thu nhập">
   <meta name="theme-color" content="#F2F2F7">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
   <title>Thu nhập</title>
   <style>
     @font-face {
@@ -5016,6 +5020,17 @@
 
       bindHistoryGestures();
       renderAll();
+
+      try {
+        var host = window.location && window.location.hostname;
+        var proto = window.location && window.location.protocol;
+        var isSecure = proto === 'https:' || host === 'localhost' || host === '127.0.0.1';
+        if (isSecure && 'serviceWorker' in navigator && typeof navigator.serviceWorker.register === 'function') {
+          window.addEventListener('load', function () {
+            navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
+          });
+        }
+      } catch (e) {}
     });
   </script>
 </body>
