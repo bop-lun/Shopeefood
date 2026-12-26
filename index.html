@@ -138,20 +138,68 @@
       color: var(--text-secondary);
     }
 
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .goal-hdr-btn,
     .settings-btn {
       position: relative;
-      width: 38px;
       height: 38px;
-      border-radius: 50%;
-      background: var(--surface);
-      border: 0.5px solid rgba(0, 0, 0, 0.06);
-      box-shadow: var(--shadow-card);
-      display: flex;
+      background: rgba(255, 255, 255, 0.68);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      backdrop-filter: blur(16px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.82);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.95), 0 4px 12px rgba(0, 0, 0, 0.05);
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       color: var(--text);
       flex-shrink: 0;
-      margin-top: 2px;
+      transform: translateZ(0);
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      transition: transform var(--dur-med) var(--ease-spring), box-shadow var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
+    }
+
+    .goal-hdr-btn {
+      min-width: 38px;
+      padding: 0;
+      border-radius: 999px;
+      gap: 5px;
+    }
+
+    .goal-hdr-btn.has-pin {
+      padding: 0 11px 0 9px;
+    }
+
+    .goal-hdr-pct {
+      display: none;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      line-height: 1;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .goal-hdr-btn.has-pin .goal-hdr-pct {
+      display: inline-block;
+    }
+
+    .settings-btn {
+      width: 38px;
+      border-radius: 50%;
+    }
+
+    .goal-hdr-btn:active,
+    .settings-btn:active {
+      transform: translateZ(0) scale(0.96);
+      opacity: 0.92;
     }
 
     .backup-dot {
@@ -1553,6 +1601,379 @@
     .mini-btn.accent { background: var(--accent); color: #FFFFFF; box-shadow: 0 3px 10px rgba(255, 102, 0, 0.24); }
     .mini-btn.gray { background: rgba(118, 118, 128, 0.12); color: var(--text-secondary); }
 
+    /* Goals & Debt Sheet */
+    .goal-tabs {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: rgba(118, 118, 128, 0.10);
+      border-radius: 12px;
+      padding: 3px;
+      margin-bottom: 14px;
+    }
+
+    .goal-tab-indicator {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: calc(50% - 3px);
+      height: calc(100% - 6px);
+      border-radius: 9.5px;
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      transition: transform var(--dur-med) var(--ease-out);
+      pointer-events: none;
+    }
+
+    .goal-tabs[data-tab="goal"] .goal-tab-indicator {
+      transform: translateX(100%);
+    }
+
+    .goal-tab-btn {
+      position: relative;
+      z-index: 1;
+      height: 34px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .goal-tab-btn.active {
+      color: var(--text);
+      font-weight: 800;
+    }
+
+    .goals-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .goal-empty {
+      padding: 24px 12px;
+      text-align: center;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.52);
+      border: 1px dashed rgba(60, 60, 67, 0.14);
+      border-radius: 16px;
+    }
+
+    .goal-card {
+      background: rgba(255, 255, 255, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 4px 14px rgba(0, 0, 0, 0.04);
+      border-radius: 18px;
+      padding: 14px;
+    }
+
+    .goal-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .goal-name {
+      min-width: 0;
+      flex: 1;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .goal-top-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .goal-pct {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .goal-icon-btn {
+      height: 28px;
+      min-width: 28px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: rgba(118, 118, 128, 0.10);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .goal-pin-btn.is-pinned {
+      background: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(255, 102, 0, 0.28);
+    }
+
+    .goal-del-btn.is-armed {
+      background: var(--danger);
+      color: #FFFFFF;
+      padding: 0 9px;
+    }
+
+    .goal-bar {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(118, 118, 128, 0.14);
+      overflow: hidden;
+      margin: 10px 0;
+    }
+
+    .goal-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+      transition: width var(--dur-sync) var(--ease-out);
+    }
+
+    .goal-card-body {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .goal-stats {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .goal-primary {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .goal-secondary {
+      margin-top: 3px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      line-height: 1.35;
+    }
+
+    .goal-days {
+      color: var(--accent-text);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .goal-days.done {
+      color: var(--text-secondary);
+    }
+
+    .goal-quick-btn {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.86);
+      border: 0.5px solid rgba(0, 0, 0, 0.08);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 2px 6px rgba(0, 0, 0, 0.05);
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .goal-quick-btn.active {
+      background: #111111;
+      border-color: #111111;
+      color: #FFFFFF;
+    }
+
+    .goal-entry-drawer {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 0.5px solid rgba(60, 60, 67, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .goal-chip-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .goal-chip {
+      height: 35px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 0.5px solid rgba(255, 255, 255, 0.92);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 1px 3px rgba(0, 0, 0, 0.05);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .goal-custom-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .goal-custom-input {
+      height: 42px;
+      font-size: 15.5px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .goal-custom-save {
+      height: 42px;
+      padding: 0 16px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(255, 102, 0, 0.24);
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .goal-hist-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: 2px;
+    }
+
+    .goal-hist-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .goal-hist-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: rgba(118, 118, 128, 0.07);
+      font-size: 12.5px;
+    }
+
+    .goal-hist-amt {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .goal-hist-meta {
+      color: var(--text-secondary);
+      font-weight: 500;
+      margin-left: 6px;
+      font-size: 11.5px;
+    }
+
+    .goal-hist-del {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.78);
+      color: var(--text-secondary);
+      font-size: 15px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .goal-add-trigger {
+      margin-top: 14px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 3px 10px rgba(0, 0, 0, 0.04);
+      color: var(--text);
+    }
+
+    .goal-create-form {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 4px 14px rgba(0, 0, 0, 0.05);
+    }
+
+    .goal-create-form.show {
+      display: block;
+    }
+
+    .goal-type-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .goal-type-btn {
+      height: 38px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.68);
+      border: 0.5px solid rgba(255, 255, 255, 0.86);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88), 0 1px 3px rgba(0, 0, 0, 0.05);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .goal-type-btn.active {
+      background: #111111;
+      border-color: #111111;
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .goal-form-btns {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .goal-cancel-btn {
+      height: 46px;
+      border-radius: 13px;
+      background: rgba(118, 118, 128, 0.12);
+      color: var(--text-secondary);
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+
+    .goal-save-btn {
+      height: 46px;
+      border-radius: 13px;
+    }
+
     /* Toast */
     .toast {
       position: fixed;
@@ -1610,13 +2031,23 @@
         <h1 class="large-title">Hôm nay</h1>
         <div id="headerDateSub" class="header-sub">Thứ Năm, 24 thg 12</div>
       </div>
-      <button type="button" id="btnOpenSettings" class="settings-btn" aria-label="Cài đặt">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
-          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
-        </svg>
-        <span id="settingsBackupDot" class="backup-dot" aria-hidden="true"></span>
-      </button>
+      <div class="header-actions">
+        <button type="button" id="btnOpenGoals" class="goal-hdr-btn" aria-label="Mục tiêu &amp; Trả nợ">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <circle cx="12" cy="12" r="4.5"></circle>
+            <circle cx="12" cy="12" r="1" fill="currentColor"></circle>
+          </svg>
+          <span id="goalHdrPct" class="goal-hdr-pct tabular"></span>
+        </button>
+        <button type="button" id="btnOpenSettings" class="settings-btn" aria-label="Cài đặt">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span id="settingsBackupDot" class="backup-dot" aria-hidden="true"></span>
+        </button>
+      </div>
     </header>
 
     <!-- Optional Backup Reminder Banner -->
@@ -1913,6 +2344,56 @@
     </div>
   </div>
 
+  <!-- Goals & Debt Bottom Sheet -->
+  <div id="goalsSheetBackdrop" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="goalsSheetTitle">
+    <div class="sheet">
+      <div class="sheet-grabber"></div>
+      <div class="sheet-head">
+        <h2 id="goalsSheetTitle" class="sheet-title">Mục tiêu &amp; Trả nợ</h2>
+        <button type="button" class="sheet-close" data-close-sheet="goalsSheetBackdrop" aria-label="Đóng">&times;</button>
+      </div>
+
+      <div id="goalTabs" class="goal-tabs" data-tab="debt" role="tablist">
+        <div class="goal-tab-indicator" aria-hidden="true"></div>
+        <button type="button" class="goal-tab-btn active" data-goal-tab="debt" role="tab" aria-selected="true">Trả nợ</button>
+        <button type="button" class="goal-tab-btn" data-goal-tab="goal" role="tab" aria-selected="false">Mục tiêu</button>
+      </div>
+
+      <div id="goalsList" class="goals-list"></div>
+
+      <button type="button" id="btnToggleGoalForm" class="btn-full goal-add-trigger">+ Thêm khoản mới</button>
+
+      <form id="goalCreateForm" class="goal-create-form" novalidate>
+        <div class="goal-type-switch">
+          <button type="button" class="goal-type-btn active" data-goal-form-type="debt">Trả nợ</button>
+          <button type="button" class="goal-type-btn" data-goal-form-type="goal">Mục tiêu</button>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="goalNameInput">Tên khoản</label>
+          <input id="goalNameInput" class="input-box" type="text" maxlength="48" autocomplete="off" placeholder="VD: Trả góp xe, Mượn bạn...">
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="goalTotalInput" id="goalTotalLabel">Tổng số nợ (VNĐ)</label>
+          <input id="goalTotalInput" class="input-box tabular" type="text" inputmode="numeric" autocomplete="off" placeholder="VD: 5.000.000">
+        </div>
+
+        <div class="field" style="margin-bottom: 4px;">
+          <label class="field-label" for="goalInitInput" id="goalInitLabel">Đã trả ban đầu (tuỳ chọn)</label>
+          <input id="goalInitInput" class="input-box tabular" type="text" inputmode="numeric" autocomplete="off" placeholder="Để trống nếu từ 0">
+        </div>
+
+        <div id="goalFormError" class="form-error">Vui lòng nhập tên và tổng số tiền lớn hơn 0.</div>
+
+        <div class="goal-form-btns">
+          <button type="button" id="btnCancelNewGoal" class="goal-cancel-btn">Huỷ</button>
+          <button type="submit" id="btnSaveNewGoal" class="btn-full primary goal-save-btn">Lưu khoản mới</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite">
     <span id="toastText">Đã lưu</span>
@@ -1940,9 +2421,11 @@
         schemaVersion: 1,
         orders: [],
         expenses: [],
+        goals: [],
         settings: {
           dailyGoal: 300000,
           jpyRate: 165,
+          pinnedGoalId: null,
           lastBackupAt: null,
           lastBackupOrderCount: 0
         }
@@ -1960,6 +2443,12 @@
         editingOrderId: null,
         editingExpenseId: null,
         selectedCategory: 'Xăng xe',
+        goalTab: 'debt',
+        activeGoalEntryId: null,
+        goalFormOpen: false,
+        goalFormType: 'debt',
+        armedGoalDeleteId: null,
+        armedGoalDeleteTimer: null,
         pendingImport: null,
         bannerDismissed: false,
         openSwipeEl: null,
@@ -2064,6 +2553,15 @@
         return prefix + '_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
       }
 
+      function escapeHtml(str) {
+        return String(str === undefined || str === null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
       function sanitizeState(raw) {
         var s = (raw && typeof raw === 'object') ? raw : {};
         var rs = (s.settings && typeof s.settings === 'object') ? s.settings : {};
@@ -2088,6 +2586,34 @@
             time: (e && /^\d{2}:\d{2}$/.test(e.time)) ? e.time : getLocalTimeStr(new Date())
           };
         }) : [];
+        var cleanGoals = Array.isArray(s.goals) ? s.goals.filter(function (g) {
+          return g && typeof g === 'object' && Number(g.total) > 0 && isFinite(Number(g.total));
+        }).map(function (g) {
+          var gType = g.type === 'goal' ? 'goal' : 'debt';
+          var rawPaid = g.paid !== undefined ? g.paid : g.saved;
+          var cleanHistory = Array.isArray(g.history) ? g.history.filter(function (h) {
+            return h && typeof h === 'object' && Number(h.amount) > 0 && isFinite(Number(h.amount));
+          }).slice(0, 50).map(function (h) {
+            return {
+              id: h.id ? String(h.id) : makeId('gh'),
+              amount: Math.max(1, Math.round(Number(h.amount))),
+              date: /^\d{4}-\d{2}-\d{2}$/.test(h.date) ? h.date : getLocalDateStr(new Date()),
+              time: /^\d{2}:\d{2}$/.test(h.time) ? h.time : getLocalTimeStr(new Date())
+            };
+          }) : [];
+          return {
+            id: g.id ? String(g.id) : makeId('g'),
+            type: gType,
+            name: String(g.name || '').trim().slice(0, 48) || (gType === 'goal' ? 'Mục tiêu' : 'Khoản nợ'),
+            total: Math.max(1, Math.round(Number(g.total) || 0)),
+            paid: Math.max(0, Math.round(Number(rawPaid) || 0)),
+            createdAt: (Number(g.createdAt) > 0 && isFinite(Number(g.createdAt))) ? Math.round(Number(g.createdAt)) : Date.now(),
+            history: cleanHistory
+          };
+        }) : [];
+
+        var rawPin = (typeof rs.pinnedGoalId === 'string' && rs.pinnedGoalId) ? rs.pinnedGoalId : null;
+        var pinnedGoalId = (rawPin && cleanGoals.some(function (g) { return g.id === rawPin; })) ? rawPin : null;
 
         var lastBackupAt = rs.lastBackupAt ? Number(rs.lastBackupAt) : null;
         if (lastBackupAt !== null && !isFinite(lastBackupAt)) lastBackupAt = null;
@@ -2102,9 +2628,11 @@
           schemaVersion: 1,
           orders: cleanOrders,
           expenses: cleanExpenses,
+          goals: cleanGoals,
           settings: {
             dailyGoal: (dailyGoal > 0 && isFinite(dailyGoal)) ? Math.round(dailyGoal) : DEFAULT_STATE.settings.dailyGoal,
             jpyRate: (jpyRate > 0 && isFinite(jpyRate)) ? jpyRate : DEFAULT_STATE.settings.jpyRate,
+            pinnedGoalId: pinnedGoalId,
             lastBackupAt: lastBackupAt,
             lastBackupOrderCount: lastBackupOrderCount
           }
@@ -2115,7 +2643,7 @@
         if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return null;
 
         function isStateLike(obj) {
-          return !!(obj && typeof obj === 'object' && !Array.isArray(obj) && (Array.isArray(obj.orders) || Array.isArray(obj.expenses)));
+          return !!(obj && typeof obj === 'object' && !Array.isArray(obj) && (Array.isArray(obj.orders) || Array.isArray(obj.expenses) || Array.isArray(obj.goals)));
         }
 
         function tryParseJsonStr(val) {
@@ -2219,23 +2747,28 @@
       }
 
       // Live dot thousands separator with caret preservation
+      function formatMoneyInputLive(inputEl) {
+        if (!inputEl) return;
+        var raw = inputEl.value;
+        var selStart = inputEl.selectionStart || 0;
+        var digitsBefore = raw.slice(0, selStart).replace(/\D/g, '').length;
+        var clean = raw.replace(/\D/g, '').replace(/^0+(?=\d)/, '');
+        var formatted = clean.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        inputEl.value = formatted;
+
+        var pos = 0;
+        var seen = 0;
+        while (pos < formatted.length && seen < digitsBefore) {
+          if (/\d/.test(formatted.charAt(pos))) seen++;
+          pos++;
+        }
+        try { inputEl.setSelectionRange(pos, pos); } catch (e) {}
+      }
+
       function bindMoneyInput(inputEl) {
         if (!inputEl) return;
         inputEl.addEventListener('input', function () {
-          var raw = inputEl.value;
-          var selStart = inputEl.selectionStart || 0;
-          var digitsBefore = raw.slice(0, selStart).replace(/\D/g, '').length;
-          var clean = raw.replace(/\D/g, '').replace(/^0+(?=\d)/, '');
-          var formatted = clean.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-          inputEl.value = formatted;
-
-          var pos = 0;
-          var seen = 0;
-          while (pos < formatted.length && seen < digitsBefore) {
-            if (/\d/.test(formatted.charAt(pos))) seen++;
-            pos++;
-          }
-          try { inputEl.setSelectionRange(pos, pos); } catch (e) {}
+          formatMoneyInputLive(inputEl);
         });
       }
 
@@ -2331,6 +2864,164 @@
             : 'Quá 7 ngày chưa sao lưu JSON';
         }
         document.getElementById('backupBanner').classList.toggle('show', needsBackup && !ui.bannerDismissed);
+        renderGoalHeaderBtn();
+      }
+
+      // ----- Debt & Goal Tracker -----
+      function getGoalPercent(item) {
+        if (!item || !(item.total > 0)) return 0;
+        return Math.min(100, Math.max(0, Math.round((item.paid / item.total) * 100)));
+      }
+
+      function resetGoalDeleteArm() {
+        ui.armedGoalDeleteId = null;
+        if (ui.armedGoalDeleteTimer) {
+          clearTimeout(ui.armedGoalDeleteTimer);
+          ui.armedGoalDeleteTimer = null;
+        }
+      }
+
+      function renderGoalHeaderBtn() {
+        var btn = document.getElementById('btnOpenGoals');
+        var pctEl = document.getElementById('goalHdrPct');
+        if (!btn || !pctEl) return;
+        var pinId = state.settings.pinnedGoalId;
+        var pinned = pinId ? state.goals.find(function (g) { return g.id === pinId; }) : null;
+        if (!pinned) {
+          if (pinId) state.settings.pinnedGoalId = null;
+          btn.classList.remove('has-pin');
+          pctEl.textContent = '';
+          btn.setAttribute('aria-label', 'Mục tiêu & Trả nợ');
+          return;
+        }
+        var pct = getGoalPercent(pinned);
+        btn.classList.add('has-pin');
+        pctEl.textContent = pct + '%';
+        btn.setAttribute('aria-label', 'Mục tiêu & Trả nợ — ' + pinned.name + ' ' + pct + '%');
+      }
+
+      function syncGoalFormUI() {
+        var form = document.getElementById('goalCreateForm');
+        var trigger = document.getElementById('btnToggleGoalForm');
+        if (!form || !trigger) return;
+        trigger.style.display = ui.goalFormOpen ? 'none' : 'flex';
+        form.classList.toggle('show', ui.goalFormOpen);
+        var isGoal = ui.goalFormType === 'goal';
+        document.querySelectorAll('[data-goal-form-type]').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-goal-form-type') === ui.goalFormType);
+        });
+        var nameIn = document.getElementById('goalNameInput');
+        var totalLbl = document.getElementById('goalTotalLabel');
+        var totalIn = document.getElementById('goalTotalInput');
+        var initLbl = document.getElementById('goalInitLabel');
+        if (nameIn) nameIn.placeholder = isGoal ? 'VD: Mua iPhone, Quỹ dự phòng...' : 'VD: Trả góp xe, Mượn bạn...';
+        if (totalLbl) totalLbl.textContent = isGoal ? 'Số tiền mục tiêu (VNĐ)' : 'Tổng số nợ (VNĐ)';
+        if (totalIn) totalIn.placeholder = isGoal ? 'VD: 10.000.000' : 'VD: 5.000.000';
+        if (initLbl) initLbl.textContent = isGoal ? 'Đã có ban đầu (tuỳ chọn)' : 'Đã trả ban đầu (tuỳ chọn)';
+      }
+
+      function renderGoalsSheet() {
+        var tabsEl = document.getElementById('goalTabs');
+        var listEl = document.getElementById('goalsList');
+        if (!tabsEl || !listEl) return;
+
+        tabsEl.setAttribute('data-tab', ui.goalTab);
+        tabsEl.querySelectorAll('[data-goal-tab]').forEach(function (b) {
+          var active = b.getAttribute('data-goal-tab') === ui.goalTab;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+
+        var items = state.goals.filter(function (g) { return g.type === ui.goalTab; });
+        var dailyGoal = (state.settings.dailyGoal > 0 && isFinite(state.settings.dailyGoal)) ? state.settings.dailyGoal : 300000;
+        var pinSvg = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="2.5" fill="currentColor"></circle></svg>';
+
+        if (items.length === 0) {
+          listEl.innerHTML = '<div class="goal-empty">' +
+            (ui.goalTab === 'debt'
+              ? 'Chưa có khoản nợ nào. Bấm "+ Thêm khoản mới" để theo dõi.'
+              : 'Chưa có mục tiêu nào. Bấm "+ Thêm khoản mới" để bắt đầu.') +
+            '</div>';
+        } else {
+          listEl.innerHTML = items.map(function (item) {
+            var pct = getGoalPercent(item);
+            var barPct = Math.min(100, Math.max(0, (item.paid / item.total) * 100)).toFixed(2);
+            var remain = Math.max(0, item.total - item.paid);
+            var estDays = remain > 0 ? Math.max(1, Math.ceil(remain / dailyGoal)) : 0;
+            var daysHtml = remain > 0
+              ? '<span class="goal-days">~' + formatDots(estDays) + ' ngày chạy</span>'
+              : '<span class="goal-days done">Hoàn thành</span>';
+            var isPinned = state.settings.pinnedGoalId === item.id;
+            var isEntryOpen = ui.activeGoalEntryId === item.id;
+            var isArmed = ui.armedGoalDeleteId === item.id;
+            var primaryText = item.type === 'debt'
+              ? ('Còn lại ' + formatVnd(remain))
+              : ('Đã tích luỹ ' + formatDots(item.paid) + ' / ' + formatVnd(item.total));
+            var secondaryHtml = item.type === 'debt'
+              ? ('Đã trả ' + formatDots(item.paid) + ' / ' + formatVnd(item.total) + ' · ' + daysHtml)
+              : ('Còn thiếu ' + formatVnd(remain) + ' · ' + daysHtml);
+            var quickLabel = isEntryOpen ? 'Đóng' : (item.type === 'debt' ? '+ Trả bớt' : '+ Nạp thêm');
+            var safeId = escapeHtml(item.id);
+            var safeName = escapeHtml(item.name);
+
+            var drawerHtml = '';
+            if (isEntryOpen) {
+              var chipVals = [
+                { label: '50k', amount: 50000 },
+                { label: '100k', amount: 100000 },
+                { label: '200k', amount: 200000 },
+                { label: '500k', amount: 500000 }
+              ];
+              var chipsHtml = chipVals.map(function (c) {
+                return '<button type="button" class="goal-chip tabular" data-goal-action="quick-pay" data-id="' + safeId + '" data-amount="' + c.amount + '">' + c.label + '</button>';
+              }).join('');
+              var histRows = '';
+              if (Array.isArray(item.history) && item.history.length > 0) {
+                histRows = '<div class="goal-hist-list">' +
+                  '<div class="goal-hist-label">Gần đây</div>' +
+                  item.history.slice(0, 10).map(function (h) {
+                    var shortDate = /^\d{4}-\d{2}-\d{2}$/.test(h.date) ? (h.date.slice(8, 10) + '/' + h.date.slice(5, 7)) : h.date;
+                    return '<div class="goal-hist-row">' +
+                      '<div class="tabular"><span class="goal-hist-amt">+' + formatVnd(h.amount) + '</span>' +
+                      '<span class="goal-hist-meta">' + escapeHtml(shortDate + ' ' + h.time) + '</span></div>' +
+                      '<button type="button" class="goal-hist-del" data-goal-action="delete-history" data-id="' + safeId + '" data-hid="' + escapeHtml(h.id) + '" aria-label="Xóa lần nhập">&times;</button>' +
+                      '</div>';
+                  }).join('') +
+                  '</div>';
+              }
+              drawerHtml = '<div class="goal-entry-drawer">' +
+                '<div class="goal-chip-grid">' + chipsHtml + '</div>' +
+                '<div class="goal-custom-row">' +
+                '<input type="text" inputmode="numeric" autocomplete="off" class="input-box goal-custom-input tabular" data-goal-entry-input="' + safeId + '" placeholder="Số tiền khác (đ)">' +
+                '<button type="button" class="goal-custom-save" data-goal-action="save-custom-pay" data-id="' + safeId + '">Ghi</button>' +
+                '</div>' +
+                histRows +
+                '</div>';
+            }
+
+            return '<div class="goal-card" data-goal-id="' + safeId + '">' +
+              '<div class="goal-card-top">' +
+              '<div class="goal-name">' + safeName + '</div>' +
+              '<div class="goal-top-right">' +
+              '<span class="goal-pct tabular">' + pct + '%</span>' +
+              '<button type="button" class="goal-icon-btn goal-pin-btn' + (isPinned ? ' is-pinned' : '') + '" data-goal-action="pin" data-id="' + safeId + '" aria-pressed="' + (isPinned ? 'true' : 'false') + '" aria-label="' + (isPinned ? 'Bỏ ghim khỏi thanh tiêu đề' : 'Ghim lên thanh tiêu đề') + '">' + pinSvg + '</button>' +
+              '<button type="button" class="goal-icon-btn goal-del-btn' + (isArmed ? ' is-armed' : '') + '" data-goal-action="delete-goal" data-id="' + safeId + '" aria-label="Xóa khoản">' + (isArmed ? 'Xóa?' : '&times;') + '</button>' +
+              '</div>' +
+              '</div>' +
+              '<div class="goal-bar" aria-hidden="true"><div class="goal-bar-fill" style="width:' + barPct + '%"></div></div>' +
+              '<div class="goal-card-body">' +
+              '<div class="goal-stats">' +
+              '<div class="goal-primary tabular">' + primaryText + '</div>' +
+              '<div class="goal-secondary tabular">' + secondaryHtml + '</div>' +
+              '</div>' +
+              '<button type="button" class="goal-quick-btn' + (isEntryOpen ? ' active' : '') + '" data-goal-action="toggle-entry" data-id="' + safeId + '">' + quickLabel + '</button>' +
+              '</div>' +
+              drawerHtml +
+              '</div>';
+          }).join('');
+        }
+
+        syncGoalFormUI();
       }
 
       function renderHeroInsight(sum, goal) {
@@ -3016,6 +3707,8 @@
         renderQuickChips();
         renderSevenDayChart();
         renderHistory();
+        var gs = document.getElementById('goalsSheetBackdrop');
+        if (gs && gs.classList.contains('open')) renderGoalsSheet();
       }
 
       // ----- Sheet Controls -----
@@ -3139,6 +3832,48 @@
         }
       }
 
+      function openGoalsSheet() {
+        resetGoalDeleteArm();
+        ui.goalFormOpen = false;
+        ui.activeGoalEntryId = null;
+        var errEl = document.getElementById('goalFormError');
+        if (errEl) errEl.classList.remove('show');
+        var pinId = state.settings.pinnedGoalId;
+        var pinned = pinId ? state.goals.find(function (g) { return g.id === pinId; }) : null;
+        if (pinned) {
+          ui.goalTab = pinned.type;
+        } else {
+          var hasDebt = state.goals.some(function (g) { return g.type === 'debt'; });
+          var hasGoal = state.goals.some(function (g) { return g.type === 'goal'; });
+          if (!hasDebt && hasGoal) ui.goalTab = 'goal';
+        }
+        ui.goalFormType = ui.goalTab;
+        renderGoalsSheet();
+        openSheet('goalsSheetBackdrop');
+      }
+
+      function recordGoalPayment(goalId, amount) {
+        var cleanAmt = Math.round(Number(amount) || 0);
+        if (!cleanAmt || cleanAmt <= 0) return;
+        var item = state.goals.find(function (g) { return g.id === goalId; });
+        if (!item) return;
+        var now = new Date();
+        var entry = {
+          id: makeId('gh'),
+          amount: cleanAmt,
+          date: getLocalDateStr(now),
+          time: getLocalTimeStr(now)
+        };
+        if (!Array.isArray(item.history)) item.history = [];
+        item.paid = Math.max(0, (Number(item.paid) || 0) + cleanAmt);
+        item.history.unshift(entry);
+        if (item.history.length > 50) item.history.length = 50;
+        saveState();
+        renderHeaderAndBanner();
+        renderGoalsSheet();
+        showToast((item.type === 'debt' ? 'Đã trả bớt ' : 'Đã nạp thêm ') + formatVnd(cleanAmt));
+      }
+
       function deleteRecord(kind, id) {
         var removed = null;
         if (kind === 'order') {
@@ -3211,6 +3946,8 @@
       bindMoneyInput(document.getElementById('orderTipInput'));
       bindMoneyInput(document.getElementById('expenseAmountInput'));
       bindMoneyInput(document.getElementById('settingDailyGoal'));
+      bindMoneyInput(document.getElementById('goalTotalInput'));
+      bindMoneyInput(document.getElementById('goalInitInput'));
       document.getElementById('orderBaseInput').addEventListener('input', syncOrderPresetActive);
       document.getElementById('expenseAmountInput').addEventListener('input', syncQuickExpenseActive);
 
@@ -3227,7 +3964,194 @@
         document.getElementById('expenseTimeDisplay').textContent = this.value || '00:00';
       });
 
+      document.getElementById('btnOpenGoals').addEventListener('click', openGoalsSheet);
       document.getElementById('btnOpenSettings').addEventListener('click', function () { openSettingsSheet(false); });
+
+      document.getElementById('goalTabs').addEventListener('click', function (e) {
+        var btn = e.target && e.target.closest ? e.target.closest('[data-goal-tab]') : null;
+        if (!btn || !this.contains(btn)) return;
+        var nextTab = btn.getAttribute('data-goal-tab');
+        if (nextTab !== 'debt' && nextTab !== 'goal') return;
+        ui.goalTab = nextTab;
+        ui.goalFormType = nextTab;
+        ui.activeGoalEntryId = null;
+        resetGoalDeleteArm();
+        renderGoalsSheet();
+      });
+
+      document.getElementById('btnToggleGoalForm').addEventListener('click', function () {
+        ui.goalFormOpen = true;
+        ui.goalFormType = ui.goalTab;
+        ui.activeGoalEntryId = null;
+        resetGoalDeleteArm();
+        document.getElementById('goalNameInput').value = '';
+        document.getElementById('goalTotalInput').value = '';
+        document.getElementById('goalInitInput').value = '';
+        document.getElementById('goalFormError').classList.remove('show');
+        syncGoalFormUI();
+      });
+
+      document.getElementById('btnCancelNewGoal').addEventListener('click', function () {
+        ui.goalFormOpen = false;
+        document.getElementById('goalFormError').classList.remove('show');
+        syncGoalFormUI();
+      });
+
+      document.querySelectorAll('[data-goal-form-type]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          ui.goalFormType = b.getAttribute('data-goal-form-type') === 'goal' ? 'goal' : 'debt';
+          syncGoalFormUI();
+        });
+      });
+
+      document.getElementById('goalCreateForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = String(document.getElementById('goalNameInput').value || '').trim().slice(0, 48);
+        var total = parseFormattedInt(document.getElementById('goalTotalInput').value);
+        var initVal = parseFormattedInt(document.getElementById('goalInitInput').value);
+        var errEl = document.getElementById('goalFormError');
+        if (!name || total <= 0) {
+          errEl.classList.add('show');
+          return;
+        }
+        errEl.classList.remove('show');
+        var newItem = {
+          id: makeId('g'),
+          type: ui.goalFormType === 'goal' ? 'goal' : 'debt',
+          name: name,
+          total: total,
+          paid: Math.max(0, initVal),
+          createdAt: Date.now(),
+          history: []
+        };
+        state.goals.push(newItem);
+        ui.goalTab = newItem.type;
+        ui.goalFormOpen = false;
+        ui.activeGoalEntryId = null;
+        document.getElementById('goalNameInput').value = '';
+        document.getElementById('goalTotalInput').value = '';
+        document.getElementById('goalInitInput').value = '';
+        saveState();
+        renderHeaderAndBanner();
+        renderGoalsSheet();
+        showToast(newItem.type === 'debt' ? 'Đã thêm khoản nợ' : 'Đã thêm mục tiêu');
+      });
+
+      document.getElementById('goalsList').addEventListener('input', function (e) {
+        var inp = e.target && e.target.closest ? e.target.closest('.goal-custom-input') : null;
+        if (inp && this.contains(inp)) {
+          formatMoneyInputLive(inp);
+        }
+      });
+
+      document.getElementById('goalsList').addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter') return;
+        var inp = e.target && e.target.closest ? e.target.closest('.goal-custom-input') : null;
+        if (!inp || !this.contains(inp)) return;
+        e.preventDefault();
+        var goalId = inp.getAttribute('data-goal-entry-input');
+        var amt = parseFormattedInt(inp.value);
+        if (amt <= 0) {
+          showToast('Nhập số tiền lớn hơn 0');
+          return;
+        }
+        recordGoalPayment(goalId, amt);
+      });
+
+      document.getElementById('goalsList').addEventListener('click', function (e) {
+        var btn = e.target && e.target.closest ? e.target.closest('[data-goal-action]') : null;
+        if (!btn || !this.contains(btn)) return;
+        var action = btn.getAttribute('data-goal-action');
+        var goalId = btn.getAttribute('data-id');
+        var item = state.goals.find(function (g) { return g.id === goalId; });
+        if (!item) return;
+
+        if (action === 'pin') {
+          resetGoalDeleteArm();
+          if (state.settings.pinnedGoalId === goalId) {
+            state.settings.pinnedGoalId = null;
+            showToast('Đã bỏ ghim');
+          } else {
+            state.settings.pinnedGoalId = goalId;
+            showToast('Đã ghim "' + item.name + '"');
+          }
+          saveState();
+          renderHeaderAndBanner();
+          renderGoalsSheet();
+          return;
+        }
+
+        if (action === 'toggle-entry') {
+          resetGoalDeleteArm();
+          ui.activeGoalEntryId = (ui.activeGoalEntryId === goalId) ? null : goalId;
+          renderGoalsSheet();
+          return;
+        }
+
+        if (action === 'quick-pay') {
+          var qAmt = parseInt(btn.getAttribute('data-amount'), 10);
+          if (qAmt > 0) recordGoalPayment(goalId, qAmt);
+          return;
+        }
+
+        if (action === 'save-custom-pay') {
+          var card = btn.closest('.goal-card');
+          var cInput = card ? card.querySelector('.goal-custom-input') : null;
+          var cAmt = cInput ? parseFormattedInt(cInput.value) : 0;
+          if (cAmt <= 0) {
+            showToast('Nhập số tiền lớn hơn 0');
+            return;
+          }
+          recordGoalPayment(goalId, cAmt);
+          return;
+        }
+
+        if (action === 'delete-history') {
+          var hid = btn.getAttribute('data-hid');
+          if (!Array.isArray(item.history)) return;
+          var hIdx = item.history.findIndex(function (h) { return h.id === hid; });
+          if (hIdx === -1) return;
+          var removedH = item.history.splice(hIdx, 1)[0];
+          item.paid = Math.max(0, (Number(item.paid) || 0) - (Number(removedH.amount) || 0));
+          saveState();
+          renderHeaderAndBanner();
+          renderGoalsSheet();
+          showToast('Đã xóa lần nhập');
+          return;
+        }
+
+        if (action === 'delete-goal') {
+          if (ui.armedGoalDeleteId !== goalId) {
+            resetGoalDeleteArm();
+            ui.armedGoalDeleteId = goalId;
+            renderGoalsSheet();
+            ui.armedGoalDeleteTimer = setTimeout(function () {
+              resetGoalDeleteArm();
+              var gs = document.getElementById('goalsSheetBackdrop');
+              if (gs && gs.classList.contains('open')) renderGoalsSheet();
+            }, 3500);
+            return;
+          }
+          resetGoalDeleteArm();
+          var gIdx = state.goals.findIndex(function (g) { return g.id === goalId; });
+          if (gIdx === -1) return;
+          var wasPinned = state.settings.pinnedGoalId === goalId;
+          var removedGoal = state.goals.splice(gIdx, 1)[0];
+          if (wasPinned) state.settings.pinnedGoalId = null;
+          if (ui.activeGoalEntryId === goalId) ui.activeGoalEntryId = null;
+          saveState();
+          renderHeaderAndBanner();
+          renderGoalsSheet();
+          showToast('Đã xóa "' + removedGoal.name + '"', function () {
+            state.goals.push(removedGoal);
+            if (wasPinned) state.settings.pinnedGoalId = removedGoal.id;
+            saveState();
+            renderHeaderAndBanner();
+            var gs = document.getElementById('goalsSheetBackdrop');
+            if (gs && gs.classList.contains('open')) renderGoalsSheet();
+          });
+        }
+      });
       document.getElementById('jpyBadgeBtn').addEventListener('click', function () { openSettingsSheet(true); });
       document.getElementById('goalTargetBtn').addEventListener('click', cycleDailyGoalPreset);
       document.getElementById('btnAddOrder').addEventListener('click', function () { openOrderSheet(null); });
@@ -3514,7 +4438,7 @@
             }
             var clean = sanitizeState(payload);
             ui.pendingImport = clean;
-            document.getElementById('importChoiceText').textContent = 'Tìm thấy ' + (clean.orders.length + clean.expenses.length) + ' bản ghi. Chọn gộp hay ghi đè?';
+            document.getElementById('importChoiceText').textContent = 'Tìm thấy ' + (clean.orders.length + clean.expenses.length + clean.goals.length) + ' bản ghi. Chọn gộp hay ghi đè?';
             document.getElementById('importChoiceBox').classList.add('show');
           } catch (err) {
             showToast('Không thể đọc file JSON');
@@ -3528,8 +4452,16 @@
         if (!ui.pendingImport) return;
         var oIds = new Set(state.orders.map(function (o) { return o.id; }));
         var eIds = new Set(state.expenses.map(function (e) { return e.id; }));
+        var gIds = new Set(state.goals.map(function (g) { return g.id; }));
         ui.pendingImport.orders.forEach(function (o) { if (!oIds.has(o.id)) state.orders.push(o); });
         ui.pendingImport.expenses.forEach(function (e) { if (!eIds.has(e.id)) state.expenses.push(e); });
+        ui.pendingImport.goals.forEach(function (g) { if (!gIds.has(g.id)) state.goals.push(g); });
+        if (!state.settings.pinnedGoalId && ui.pendingImport.settings && ui.pendingImport.settings.pinnedGoalId) {
+          var impPin = ui.pendingImport.settings.pinnedGoalId;
+          if (state.goals.some(function (g) { return g.id === impPin; })) {
+            state.settings.pinnedGoalId = impPin;
+          }
+        }
         ui.pendingImport = null;
         document.getElementById('importChoiceBox').classList.remove('show');
         saveState();
