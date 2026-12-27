@@ -331,11 +331,8 @@
       will-change: transform, opacity;
     }
 
-    .ring-overdrive-halo {
-      transform-box: view-box;
-      transform-origin: 60px 60px;
+    .ring-halo-glow {
       filter: drop-shadow(0 0 6px rgba(0, 255, 153, 0.48));
-      will-change: stroke-dashoffset, opacity;
     }
 
     .ring-center {
@@ -2373,7 +2370,9 @@
               <circle id="ringSpecularDot" class="ring-specular-dot" cx="60" cy="17" r="2.4" fill="rgba(255, 255, 255, 0.92)"></circle>
             </g>
             <!-- Layer 4: Detached #00FF99 Overdrive Halo (+4px outside r=49 glass shell rim) -->
-            <circle id="ringOverdrive" class="ring-overdrive-halo" cx="60" cy="60" r="53" fill="none" stroke="#00FF99" stroke-width="3.2" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="333.01" stroke-dashoffset="333.01" style="opacity:0"></circle>
+            <g class="ring-halo-glow">
+              <circle id="ringOverdrive" class="ring-overdrive-halo" cx="60" cy="60" r="53" fill="none" stroke="#00FF99" stroke-width="3.2" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="333.01" stroke-dashoffset="333.01" style="opacity:0"></circle>
+            </g>
           </svg>
           <div class="ring-center">
             <span id="ringPercent" class="ring-pct tabular">0%</span>
