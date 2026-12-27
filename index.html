@@ -320,11 +320,6 @@
       backface-visibility: hidden;
     }
 
-    .ring-progress-arc,
-    .ring-emerald-arc {
-      will-change: stroke-dashoffset, opacity;
-    }
-
     .ring-tick {
       stroke: rgba(118, 118, 128, 0.18);
       opacity: 1;
@@ -368,11 +363,18 @@
 
     @media (prefers-reduced-motion: no-preference) {
       .ring-progress-arc {
-        transition: stroke-dashoffset 700ms cubic-bezier(0.34, 1.38, 0.64, 1), opacity 220ms var(--ease-out);
+        transition: opacity 220ms var(--ease-out), stroke-dashoffset 700ms cubic-bezier(0.34, 1.38, 0.64, 1);
       }
 
       .ring-emerald-arc {
-        transition: stroke-dashoffset 700ms cubic-bezier(0.34, 1.38, 0.64, 1), opacity 360ms cubic-bezier(0.22, 1, 0.36, 1);
+        transition: opacity 320ms ease, stroke-dashoffset 700ms cubic-bezier(0.34, 1.38, 0.64, 1);
+      }
+
+      .ring-wrap.is-complete .ring-progress-arc,
+      .ring-wrap.is-overdrive .ring-progress-arc,
+      .ring-wrap.is-complete .ring-emerald-arc,
+      .ring-wrap.is-overdrive .ring-emerald-arc {
+        transition-timing-function: ease, cubic-bezier(0.22, 1, 0.36, 1);
       }
 
       .ring-tick {
@@ -2652,8 +2654,8 @@
             <g id="ringTicks" class="ring-ticks"></g>
             <!-- Tier 1: Main Progress Ring (r=46, stroke-width=8) -->
             <circle class="ring-glass-track" cx="70" cy="70" r="46" fill="none" stroke="rgba(118, 118, 128, 0.14)" stroke-width="8"></circle>
-            <circle id="ringProgress" class="ring-progress-arc" cx="70" cy="70" r="46" fill="none" stroke="url(#ringOrangeGrad)" stroke-width="8" stroke-linecap="round" transform="rotate(-90 70 70)" stroke-dasharray="289.03" stroke-dashoffset="289.03" style="opacity:0"></circle>
-            <circle id="ringProgressEmerald" class="ring-emerald-arc" cx="70" cy="70" r="46" fill="none" stroke="url(#ringEmeraldGrad)" stroke-width="8.2" stroke-linecap="round" transform="rotate(-90 70 70)" stroke-dasharray="289.03" stroke-dashoffset="289.03" style="opacity:0"></circle>
+            <circle id="ringProgress" class="ring-progress-arc" cx="70" cy="70" r="46" fill="none" stroke="url(#ringOrangeGrad)" stroke-width="8" stroke-linecap="round" transform="rotate(-90 70 70)" stroke-dasharray="289.03 289.03" stroke-dashoffset="289.03" style="stroke-dashoffset:289.03;opacity:0"></circle>
+            <circle id="ringProgressEmerald" class="ring-emerald-arc" cx="70" cy="70" r="46" fill="none" stroke="url(#ringEmeraldGrad)" stroke-width="8.2" stroke-linecap="round" transform="rotate(-90 70 70)" stroke-dasharray="289.03 289.03" stroke-dashoffset="289.03" style="stroke-dashoffset:289.03;opacity:0"></circle>
           </svg>
           <div class="ring-center">
             <span id="ringPercent" class="ring-pct tabular">0%</span>
@@ -3044,6 +3046,8 @@
         lastTrendState: null,
         lastTrendOverAmount: null,
         lastGoalMet: null,
+        lastRingDashOffset: null,
+        lastRingVisible: null,
         pendingDeletes: [],
         quickStripOpen: false,
         tappedQuickAmt: null,
@@ -3906,44 +3910,53 @@
       }
 
       function updateProgressRing(pct) {
-        var isComplete = pct === 100;
-        var isOverdrive = pct > 100;
-        var isGoalMet = pct >= 100;
+        var cleanPct = Math.max(0, Number(pct) || 0);
+        var ringPct = Math.min(Math.max(cleanPct, 0), 100);
+        var isComplete = cleanPct === 100;
+        var isOverdrive = cleanPct > 100;
+        var isGoalMet = cleanPct >= 100;
         var activeTicks = isOverdrive
-          ? Math.min(RING_TICK_COUNT, Math.max(1, Math.round(((pct - 100) / 100) * RING_TICK_COUNT)))
+          ? Math.min(RING_TICK_COUNT, Math.max(1, Math.round(((cleanPct - 100) / 100) * RING_TICK_COUNT)))
           : 0;
 
-        var pctChanged = ui.lastRenderedPct !== pct;
+        var pctChanged = ui.lastRenderedPct !== cleanPct;
         var ticksChanged = ui.lastActiveTicks !== activeTicks;
         if (!pctChanged && !ticksChanged) {
           return;
         }
 
         if (pctChanged) {
-          ui.lastRenderedPct = pct;
-          var baseRatio = Math.max(0, Math.min(1, pct / 100));
-          var dashOffset = (RING_CIRCUMFERENCE * (1 - baseRatio)).toFixed(2);
-
-          var ring = document.getElementById('ringProgress');
-          if (ring) {
-            ring.style.strokeDashoffset = dashOffset;
-            ring.style.opacity = pct > 0 ? '1' : '0';
-          }
-
-          var emeraldRing = document.getElementById('ringProgressEmerald');
-          if (emeraldRing) {
-            emeraldRing.style.strokeDashoffset = dashOffset;
-            emeraldRing.style.opacity = isGoalMet ? '1' : '0';
-          }
+          ui.lastRenderedPct = cleanPct;
+          var dashOffset = Math.max(0, RING_CIRCUMFERENCE * (1 - ringPct / 100)).toFixed(2);
+          var orangeVisible = ringPct > 0;
+          var goalMetChanged = ui.lastGoalMet !== isGoalMet;
 
           var ringWrap = document.getElementById('ringWrap');
           if (ringWrap) {
             ringWrap.classList.toggle('is-complete', isComplete);
             ringWrap.classList.toggle('is-overdrive', isOverdrive);
-            if (ui.lastGoalMet !== isGoalMet) {
-              ui.lastGoalMet = isGoalMet;
+            if (goalMetChanged) {
               ringWrap.setAttribute('data-tone', isGoalMet ? 'emerald' : 'orange');
             }
+          }
+
+          var ring = document.getElementById('ringProgress');
+          var emeraldRing = document.getElementById('ringProgressEmerald');
+
+          if (ui.lastRingDashOffset !== dashOffset) {
+            ui.lastRingDashOffset = dashOffset;
+            if (ring) ring.style.strokeDashoffset = dashOffset;
+            if (emeraldRing) emeraldRing.style.strokeDashoffset = dashOffset;
+          }
+
+          if (ui.lastRingVisible !== orangeVisible) {
+            ui.lastRingVisible = orangeVisible;
+            if (ring) ring.style.opacity = orangeVisible ? '1' : '0';
+          }
+
+          if (goalMetChanged) {
+            ui.lastGoalMet = isGoalMet;
+            if (emeraldRing) emeraldRing.style.opacity = isGoalMet ? '1' : '0';
           }
         }
 
