@@ -1978,12 +1978,12 @@
 
     .goal-create-form {
       display: none;
-      margin-top: 10px;
-      padding: 14px;
+      margin-top: 8px;
+      padding: 12px;
       border-radius: 16px;
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.88);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 4px 14px rgba(0, 0, 0, 0.05);
+      background: transparent;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      box-shadow: none;
     }
 
     .goal-create-form.show {
@@ -2000,9 +2000,9 @@
     .goal-type-btn {
       height: 40px;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.68);
-      border: 0.5px solid rgba(255, 255, 255, 0.86);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88), 0 1px 3px rgba(0, 0, 0, 0.05);
+      background: rgba(255, 255, 255, 0.72);
+      border: 0.5px solid rgba(255, 255, 255, 0.88);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 3px rgba(0, 0, 0, 0.04);
       color: var(--text-secondary);
       font-size: 13.5px;
       font-weight: 600;
@@ -2016,7 +2016,37 @@
     }
 
     .goal-create-form .field {
-      margin-bottom: 9px;
+      margin-bottom: 8px;
+    }
+
+    .goal-form-row2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .goal-form-row2 .field {
+      min-width: 0;
+      margin-bottom: 0;
+    }
+
+    .goal-form-row2 .field.is-debt-expanded {
+      grid-column: 1 / -1;
+      margin-top: 2px;
+    }
+
+    .goal-init-toggle {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 7px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.58);
+      border: 0.5px solid rgba(0, 0, 0, 0.06);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.3;
     }
 
     .goal-create-form .field-label {
@@ -2025,24 +2055,50 @@
     }
 
     .goal-create-form .input-box {
-      height: 40px;
+      height: 41px;
       border-radius: 12px;
       padding: 0 12px;
       font-size: 16px;
+      background: rgba(255, 255, 255, 0.72);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .goal-create-form .input-box:focus {
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 0 0 3px rgba(255, 102, 0, 0.14);
     }
 
     .goal-create-form .picker-box {
-      height: 40px;
+      height: 41px;
       border-radius: 12px;
-      padding: 0 12px;
+      padding: 0 10px;
+      background: rgba(255, 255, 255, 0.72);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .goal-create-form .picker-box:focus-within {
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 0 0 3px rgba(255, 102, 0, 0.14);
+    }
+
+    .goal-create-form .picker-box.has-value {
+      padding-right: 32px;
     }
 
     .goal-create-form .picker-display {
-      font-size: 15px;
+      font-size: 14.5px;
     }
 
     .goal-create-form .picker-display.is-placeholder {
-      font-size: 14.5px;
+      font-size: 14px;
     }
 
     .goal-form-btns {
@@ -2053,16 +2109,20 @@
     }
 
     .goal-cancel-btn {
-      height: 40px;
+      height: 41px;
       border-radius: 12px;
-      background: rgba(118, 118, 128, 0.12);
+      background: rgba(255, 255, 255, 0.68);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border: 0.5px solid rgba(255, 255, 255, 0.88);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 1px 4px rgba(0, 0, 0, 0.05);
       color: var(--text-secondary);
       font-size: 14px;
       font-weight: 700;
     }
 
     .goal-create-form .goal-save-btn {
-      height: 40px;
+      height: 41px;
       border-radius: 12px;
       font-size: 14px;
     }
@@ -2081,7 +2141,7 @@
     .picker-display.is-placeholder {
       color: var(--text-tertiary);
       font-weight: 600;
-      font-size: 14.5px;
+      font-size: 14px;
     }
 
     .goal-due-clear {
@@ -2089,12 +2149,12 @@
       right: 0;
       top: 0;
       z-index: 2;
-      width: 40px;
-      height: 40px;
+      width: 34px;
+      height: 41px;
       border-radius: 12px;
-      background: rgba(118, 118, 128, 0.14);
+      background: rgba(118, 118, 128, 0.12);
       color: var(--text-secondary);
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
@@ -2547,29 +2607,33 @@
 
         <div class="field">
           <label class="field-label" for="goalNameInput">Tên</label>
-          <input id="goalNameInput" class="input-box" type="text" maxlength="48" autocomplete="off" placeholder="VD: Sửa xe">
+          <input id="goalNameInput" class="input-box" type="text" maxlength="48" autocomplete="off" placeholder="">
         </div>
 
-        <div class="field">
-          <label class="field-label" for="goalTotalInput" id="goalTotalLabel">Số tiền</label>
-          <input id="goalTotalInput" class="input-box tabular" type="text" inputmode="numeric" autocomplete="off" placeholder="0 đ">
-        </div>
+        <div class="goal-form-row2" id="goalFormRow2">
+          <div class="field">
+            <label class="field-label" for="goalTotalInput" id="goalTotalLabel">Số tiền</label>
+            <input id="goalTotalInput" class="input-box tabular" type="text" inputmode="numeric" autocomplete="off" placeholder="">
+          </div>
 
-        <div class="field" id="goalInitField">
-          <label class="field-label" for="goalInitInput" id="goalInitLabel">Đã trả</label>
-          <input id="goalInitInput" class="input-box tabular" type="text" inputmode="numeric" autocomplete="off" placeholder="0 đ">
-        </div>
-
-        <div class="field" id="goalDueField" style="margin-bottom: 2px;">
-          <label class="field-label" for="goalDueInput">Hạn trả</label>
-          <div class="goal-due-picker-row">
-            <div class="picker-box goal-due-picker">
-              <span id="goalDueDisplay" class="picker-display is-placeholder">Chọn ngày</span>
-              <input id="goalDueInput" class="picker-native" type="date" tabindex="-1" aria-label="Hạn trả">
+          <div class="field" id="goalDueField">
+            <label class="field-label" for="goalDueInput">Hạn trả</label>
+            <div class="goal-due-picker-row">
+              <div class="picker-box goal-due-picker" id="goalDuePickerBox">
+                <span id="goalDueDisplay" class="picker-display is-placeholder">Chọn ngày</span>
+                <input id="goalDueInput" class="picker-native" type="date" tabindex="-1" aria-label="Hạn trả">
+              </div>
+              <button type="button" id="btnClearGoalDue" class="goal-due-clear" aria-label="Xóa hạn trả" style="display:none;">&times;</button>
             </div>
-            <button type="button" id="btnClearGoalDue" class="goal-due-clear" aria-label="Xóa hạn trả" style="display:none;">&times;</button>
+          </div>
+
+          <div class="field" id="goalInitField">
+            <label class="field-label" for="goalInitInput" id="goalInitLabel">Đã trả</label>
+            <input id="goalInitInput" class="input-box tabular" type="text" inputmode="numeric" autocomplete="off" placeholder="">
           </div>
         </div>
+
+        <button type="button" id="btnToggleDebtInit" class="goal-init-toggle">+ Đã trả sẵn</button>
 
         <div id="goalFormError" class="form-error">Nhập tên và số tiền lớn hơn 0.</div>
 
@@ -2635,6 +2699,7 @@
         editingDueGoalId: null,
         goalFormOpen: false,
         goalFormType: 'debt',
+        debtInitExpanded: false,
         armedGoalDeleteId: null,
         armedGoalDeleteTimer: null,
         pendingImport: null,
@@ -3148,16 +3213,19 @@
       function syncGoalDueDisplay() {
         var dueIn = document.getElementById('goalDueInput');
         var disp = document.getElementById('goalDueDisplay');
+        var box = document.getElementById('goalDuePickerBox');
         var clearBtn = document.getElementById('btnClearGoalDue');
         if (!dueIn || !disp) return;
         var val = sanitizeDueDate(dueIn.value);
         if (val) {
           disp.textContent = formatDisplayDate(val);
           disp.classList.remove('is-placeholder');
+          if (box) box.classList.add('has-value');
           if (clearBtn) clearBtn.style.display = 'inline-flex';
         } else {
           disp.textContent = 'Chọn ngày';
           disp.classList.add('is-placeholder');
+          if (box) box.classList.remove('has-value');
           if (clearBtn) clearBtn.style.display = 'none';
         }
       }
@@ -3176,14 +3244,28 @@
         var totalLbl = document.getElementById('goalTotalLabel');
         var totalIn = document.getElementById('goalTotalInput');
         var initLbl = document.getElementById('goalInitLabel');
+        var initIn = document.getElementById('goalInitInput');
         var initField = document.getElementById('goalInitField');
         var dueField = document.getElementById('goalDueField');
-        if (nameIn) nameIn.placeholder = isGoal ? 'VD: Mua xe' : 'VD: Sửa xe';
+        var toggleDebtInit = document.getElementById('btnToggleDebtInit');
+        if (nameIn) nameIn.placeholder = '';
         if (totalLbl) totalLbl.textContent = 'Số tiền';
-        if (totalIn) totalIn.placeholder = '0 đ';
+        if (totalIn) totalIn.placeholder = '';
         if (initLbl) initLbl.textContent = isGoal ? 'Đã có' : 'Đã trả';
-        if (initField) initField.style.marginBottom = isGoal ? '2px' : '';
+        if (initIn) initIn.placeholder = '';
         if (dueField) dueField.style.display = isGoal ? 'none' : 'block';
+        if (initField) {
+          if (isGoal) {
+            initField.style.display = 'block';
+            initField.classList.remove('is-debt-expanded');
+          } else {
+            initField.style.display = ui.debtInitExpanded ? 'block' : 'none';
+            initField.classList.toggle('is-debt-expanded', !!ui.debtInitExpanded);
+          }
+        }
+        if (toggleDebtInit) {
+          toggleDebtInit.style.display = (!isGoal && !ui.debtInitExpanded) ? 'inline-flex' : 'none';
+        }
         syncGoalDueDisplay();
       }
 
@@ -3204,11 +3286,11 @@
         var pinSvg = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="2.5" fill="currentColor"></circle></svg>';
 
         if (items.length === 0) {
-          listEl.innerHTML = '<div class="goal-empty">' +
+          listEl.innerHTML = ui.goalFormOpen ? '' : ('<div class="goal-empty">' +
             (ui.goalTab === 'debt'
               ? 'Chưa có khoản nợ nào. Bấm "+ Thêm khoản mới" để theo dõi.'
               : 'Chưa có mục tiêu nào. Bấm "+ Thêm khoản mới" để bắt đầu.') +
-            '</div>';
+            '</div>');
         } else {
           listEl.innerHTML = items.map(function (item) {
             var pct = getGoalPercent(item);
@@ -4129,6 +4211,7 @@
       function openGoalsSheet() {
         resetGoalDeleteArm();
         ui.goalFormOpen = false;
+        ui.debtInitExpanded = false;
         ui.activeGoalEntryId = null;
         ui.editingDueGoalId = null;
         var dueIn = document.getElementById('goalDueInput');
@@ -4274,6 +4357,7 @@
         if (nextTab !== 'debt' && nextTab !== 'goal') return;
         ui.goalTab = nextTab;
         ui.goalFormType = nextTab;
+        ui.debtInitExpanded = false;
         ui.activeGoalEntryId = null;
         ui.editingDueGoalId = null;
         resetGoalDeleteArm();
@@ -4283,6 +4367,7 @@
       document.getElementById('btnToggleGoalForm').addEventListener('click', function () {
         ui.goalFormOpen = true;
         ui.goalFormType = ui.goalTab;
+        ui.debtInitExpanded = false;
         ui.activeGoalEntryId = null;
         ui.editingDueGoalId = null;
         resetGoalDeleteArm();
@@ -4292,13 +4377,20 @@
         var dueIn = document.getElementById('goalDueInput');
         if (dueIn) dueIn.value = '';
         document.getElementById('goalFormError').classList.remove('show');
-        syncGoalFormUI();
+        renderGoalsSheet();
       });
 
       document.getElementById('btnCancelNewGoal').addEventListener('click', function () {
         ui.goalFormOpen = false;
+        ui.debtInitExpanded = false;
         document.getElementById('goalFormError').classList.remove('show');
+        renderGoalsSheet();
+      });
+
+      document.getElementById('btnToggleDebtInit').addEventListener('click', function () {
+        ui.debtInitExpanded = true;
         syncGoalFormUI();
+        try { document.getElementById('goalInitInput').focus(); } catch (e) {}
       });
 
       document.getElementById('goalDueInput').addEventListener('change', syncGoalDueDisplay);
@@ -4315,8 +4407,13 @@
 
       document.querySelectorAll('[data-goal-form-type]').forEach(function (b) {
         b.addEventListener('click', function () {
-          ui.goalFormType = b.getAttribute('data-goal-form-type') === 'goal' ? 'goal' : 'debt';
-          syncGoalFormUI();
+          var nextType = b.getAttribute('data-goal-form-type') === 'goal' ? 'goal' : 'debt';
+          ui.goalFormType = nextType;
+          ui.goalTab = nextType;
+          ui.debtInitExpanded = false;
+          ui.activeGoalEntryId = null;
+          ui.editingDueGoalId = null;
+          renderGoalsSheet();
         });
       });
 
@@ -4347,6 +4444,7 @@
         state.goals.push(newItem);
         ui.goalTab = newItem.type;
         ui.goalFormOpen = false;
+        ui.debtInitExpanded = false;
         ui.activeGoalEntryId = null;
         ui.editingDueGoalId = null;
         document.getElementById('goalNameInput').value = '';
