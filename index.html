@@ -809,8 +809,7 @@
     .btn-primary:active,
     .btn-dark:active,
     .btn-secondary:active,
-    .chip-btn:active,
-    .history-more-btn:active {
+    .chip-btn:active {
       transform: translateZ(0) scale(0.96);
       opacity: 0.92;
     }
@@ -947,9 +946,13 @@
       font-weight: 800;
     }
 
-    /* 6. History Card (iOS Inset Grouped List) */
+    /* 6. History Section (Apple Wallet / Liquid Glass Grouped List) */
     .history-card {
-      padding: 16px 0 8px;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      border-radius: 0;
+      padding: 4px 0 6px;
     }
 
     .history-head {
@@ -957,7 +960,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 0 16px 10px;
+      padding: 0 2px 10px;
     }
 
     .history-title-stack {
@@ -989,11 +992,16 @@
       position: relative;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      background: var(--surface-secondary);
-      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.62);
+      -webkit-backdrop-filter: blur(14px) saturate(170%);
+      backdrop-filter: blur(14px) saturate(170%);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.85), 0 2px 8px rgba(0, 0, 0, 0.03);
+      border-radius: 10px;
       padding: 2px;
       width: 142px;
       flex-shrink: 0;
+      transform: translateZ(0);
     }
 
     .seg-indicator {
@@ -1002,15 +1010,17 @@
       left: 2px;
       width: calc(50% - 2px);
       height: calc(100% - 4px);
-      background: var(--surface);
-      border-radius: 7px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-      transition: transform var(--dur-med) var(--ease-out);
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(0, 0, 0, 0.04);
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08), 0 0.5px 1px rgba(0, 0, 0, 0.04);
+      transform: translateX(0%) translateZ(0);
       pointer-events: none;
+      will-change: transform;
     }
 
     .segmented[data-filter="all"] .seg-indicator {
-      transform: translateX(100%);
+      transform: translateX(100%) translateZ(0);
     }
 
     .seg-btn {
@@ -1030,33 +1040,70 @@
     }
 
     .history-kind-bar {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
-      padding: 0 16px 10px;
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      padding: 3px;
+      margin: 0 0 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.62);
+      -webkit-backdrop-filter: blur(14px) saturate(170%);
+      backdrop-filter: blur(14px) saturate(170%);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.85), 0 2px 8px rgba(0, 0, 0, 0.03);
+      transform: translateZ(0);
     }
 
-    .kind-pill {
-      height: 26px;
-      padding: 0 10px;
-      border-radius: 999px;
-      background: var(--surface-secondary);
-      color: var(--text-secondary);
-      font-size: 11.5px;
+    .kind-seg-indicator {
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      left: 3px;
+      width: calc((100% - 6px) / 3);
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(0, 0, 0, 0.04);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08), 0 0.5px 1px rgba(0, 0, 0, 0.04);
+      transform: translateX(0%) translateZ(0);
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .history-kind-bar[data-kind="order"] .kind-seg-indicator {
+      transform: translateX(100%) translateZ(0);
+    }
+
+    .history-kind-bar[data-kind="expense"] .kind-seg-indicator {
+      transform: translateX(200%) translateZ(0);
+    }
+
+    .kind-seg-btn {
+      position: relative;
+      z-index: 1;
+      height: 30px;
+      border-radius: 9px;
+      font-size: 12.5px;
       font-weight: 600;
+      color: var(--text-secondary);
+      text-align: center;
       white-space: nowrap;
     }
 
-    .kind-pill.active {
-      background: var(--text);
-      color: #FFFFFF;
+    .kind-seg-btn.active {
+      color: var(--text);
       font-weight: 700;
     }
 
     .history-list {
       display: flex;
       flex-direction: column;
+      gap: 12px;
+    }
+
+    .history-day-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
 
     .date-group-head {
@@ -1064,17 +1111,10 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 9px 16px 7px;
-      font-size: 12px;
+      padding: 0 4px;
+      font-size: 12.5px;
       font-weight: 600;
       color: var(--text-secondary);
-      background: rgba(242, 242, 247, 0.65);
-      border-top: 0.5px solid var(--divider);
-      border-bottom: 0.5px solid var(--divider);
-    }
-
-    .date-group-head:first-child {
-      border-top: none;
     }
 
     .date-group-meta {
@@ -1100,27 +1140,37 @@
       white-space: nowrap;
     }
 
-    /* Swipeable Row with iOS Indented Hairline */
+    .history-group-card {
+      background: rgba(255, 255, 255, 0.72);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      border-radius: 16px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.86), 0 4px 14px rgba(17, 17, 17, 0.04);
+      overflow: hidden;
+      transform: translateZ(0);
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+    }
+
+    /* Swipeable Row inside Grouped Liquid Glass Card */
     .tx-wrap {
       position: relative;
       overflow: hidden;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      opacity: 1;
+      transform: translateZ(0);
     }
 
-    .tx-wrap::after {
-      content: "";
-      position: absolute;
-      bottom: 0;
-      left: 58px;
-      right: 0;
-      height: 0.5px;
-      background: var(--divider);
-      z-index: 2;
+    .tx-wrap:last-child,
+    .tx-wrap.is-group-last {
+      border-bottom: none;
+    }
+
+    .tx-wrap.is-deleting {
+      transform: scale(0.96) translateZ(0);
+      opacity: 0;
       pointer-events: none;
-    }
-
-    .tx-wrap:last-child::after,
-    .tx-wrap.is-group-last::after {
-      display: none;
     }
 
     .tx-dup-bg {
@@ -1154,6 +1204,14 @@
       bottom: 0;
       width: 124px;
       display: flex;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .tx-wrap.is-swiping-left .tx-actions,
+    .tx-wrap.is-swipe-open .tx-actions {
+      opacity: 1;
+      pointer-events: auto;
     }
 
     .tx-action-btn {
@@ -1177,52 +1235,51 @@
     .tx-front {
       position: relative;
       z-index: 1;
-      background: var(--surface);
+      background: transparent;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 12px 16px;
-      transform: translateX(0);
-      transition: transform var(--dur-med) var(--ease-out);
+      gap: 10px;
+      padding: 11px 12px 11px 14px;
+      transform: translate3d(0, 0, 0) scale(1);
       touch-action: pan-y;
       cursor: pointer;
     }
 
-    .tx-front:active {
-      background: rgba(60, 60, 67, 0.04);
+    .tx-wrap.is-swiping-left .tx-front,
+    .tx-wrap.is-swiping-right .tx-front,
+    .tx-wrap.is-swipe-open .tx-front {
+      background: rgba(255, 255, 255, 0.96);
     }
 
-    .tx-front.dragging {
-      transition: none;
+    .tx-front.is-pressed:not(.dragging) {
+      transform: scale(0.985) translateZ(0);
     }
 
     .tx-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       min-width: 0;
       flex: 1;
     }
 
-    .tx-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .tx-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
       flex-shrink: 0;
+      margin-left: 2px;
     }
 
-    .tx-icon.order {
-      background: var(--accent-soft);
-      color: var(--accent);
+    .tx-dot.order {
+      background: #FF6600;
+      box-shadow: 0 0 0 3.5px rgba(255, 102, 0, 0.14);
     }
 
-    .tx-icon.expense {
-      background: var(--surface-secondary);
-      color: var(--text);
+    .tx-dot.expense {
+      background: #111111;
+      box-shadow: 0 0 0 3.5px rgba(17, 17, 17, 0.08);
     }
 
     .tx-info {
@@ -1265,39 +1322,57 @@
       margin-top: 1px;
     }
 
+    .tx-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
     .tx-amount {
       font-size: 14.5px;
       font-weight: 700;
       white-space: nowrap;
-      flex-shrink: 0;
     }
 
     .tx-amount.order {
-      color: var(--text);
+      color: #FF6600;
     }
 
     .tx-amount.order.is-high {
-      color: var(--accent);
+      color: #FF6600;
       font-weight: 800;
     }
 
     .tx-amount.expense {
-      color: var(--text-secondary);
+      color: #111111;
+    }
+
+    .tx-del-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(118, 118, 128, 0.08);
+      color: rgba(60, 60, 67, 0.45);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
 
     .history-more-wrap {
-      padding: 8px 16px 6px;
+      padding: 2px 0 2px;
     }
 
     .history-more-btn {
       width: 100%;
       height: 36px;
-      border-radius: 11px;
+      border-radius: 12px;
       background: rgba(255, 255, 255, 0.72);
-      -webkit-backdrop-filter: blur(14px) saturate(170%);
-      backdrop-filter: blur(14px) saturate(170%);
-      border: 1px solid rgba(0, 0, 0, 0.05);
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.92), 0 2px 8px rgba(0, 0, 0, 0.04);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.86), 0 2px 8px rgba(0, 0, 0, 0.04);
       color: var(--text-secondary);
       font-size: 12.5px;
       font-weight: 700;
@@ -1310,11 +1385,69 @@
     }
 
     .empty-state {
-      padding: 26px 16px 24px;
+      padding: 28px 16px 24px;
       text-align: center;
       font-size: 13.5px;
       font-weight: 500;
       color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.56);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      border-radius: 16px;
+    }
+
+    @keyframes historyRowEnter {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 10px, 0);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .seg-indicator,
+      .kind-seg-indicator {
+        transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .tx-wrap {
+        transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .tx-wrap.is-entering {
+        animation: historyRowEnter 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      .tx-front {
+        transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1), opacity 120ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .tx-front.is-swiping-snap {
+        transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .tx-front.dragging {
+        transition: none;
+      }
+
+      .tx-del-btn,
+      .history-more-btn {
+        transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1), opacity 120ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .tx-del-btn:active {
+        transform: scale(0.9) translateZ(0);
+        opacity: 0.72;
+      }
+
+      .history-more-btn:active {
+        transform: translateZ(0) scale(0.97);
+        opacity: 0.9;
+      }
     }
 
     /* Bottom Sheets */
@@ -2557,7 +2690,7 @@
       <div id="sevenDayBars" class="bars-grid"></div>
     </section>
 
-    <!-- 6. History Section (iOS Inset Grouped List) -->
+    <!-- 6. History Section (Apple Wallet / Liquid Glass Grouped List) -->
     <section class="card history-card" aria-label="Lịch sử">
       <div class="history-head">
         <div class="history-title-stack">
@@ -2570,10 +2703,11 @@
           <button type="button" class="seg-btn" data-filter-btn="all" role="tab" aria-selected="false">Lịch sử</button>
         </div>
       </div>
-      <div id="historyKindBar" class="history-kind-bar">
-        <button type="button" class="kind-pill active" data-kind-btn="all">Tất cả</button>
-        <button type="button" class="kind-pill" data-kind-btn="order">Đơn hàng</button>
-        <button type="button" class="kind-pill" data-kind-btn="expense">Chi phí</button>
+      <div id="historyKindBar" class="history-kind-bar" data-kind="all" role="tablist" aria-label="Lọc loại giao dịch">
+        <div id="historyKindIndicator" class="kind-seg-indicator" aria-hidden="true"></div>
+        <button type="button" class="kind-seg-btn active" data-kind-btn="all" role="tab" aria-selected="true">Tất cả</button>
+        <button type="button" class="kind-seg-btn" data-kind-btn="order" role="tab" aria-selected="false">Đơn hàng</button>
+        <button type="button" class="kind-seg-btn" data-kind-btn="expense" role="tab" aria-selected="false">Chi phí</button>
       </div>
       <div id="historyList" class="history-list"></div>
     </section>
@@ -2841,6 +2975,7 @@
         lastActiveTicks: null,
         lastRenderedOverAmount: null,
         lastGoalMet: null,
+        pendingDeletes: [],
         editingOrderId: null,
         editingExpenseId: null,
         selectedCategory: 'Xăng xe',
@@ -2898,6 +3033,7 @@
       }
 
       function formatGroupDate(iso) {
+        if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return '--/--';
         var today = getLocalDateStr(new Date());
         var y = new Date();
         y.setDate(y.getDate() - 1);
@@ -3959,9 +4095,12 @@
       // Swipe-Left (Delete) & Swipe-Right (Duplicate Order) via Event Delegation
       function closeOpenSwipe() {
         if (ui.openSwipeEl) {
-          ui.openSwipeEl.style.transform = 'translateX(0px)';
+          ui.openSwipeEl.style.transform = '';
           var parentWrap = ui.openSwipeEl.closest ? ui.openSwipeEl.closest('.tx-wrap') : null;
-          if (parentWrap) parentWrap.classList.remove('is-swiping-right');
+          if (parentWrap) {
+            parentWrap.classList.remove('is-swiping-right', 'is-swiping-left', 'is-swipe-open');
+          }
+          ui.openSwipeEl.classList.remove('is-pressed', 'is-swiping-snap');
           ui.openSwipeEl = null;
         }
       }
@@ -4003,9 +4142,25 @@
           }
         }
 
+        function snapFrontTransform(front, px) {
+          front.classList.add('is-swiping-snap');
+          front.style.transform = px === 0 ? '' : ('translateX(' + px + 'px)');
+          setTimeout(function () {
+            front.classList.remove('is-swiping-snap');
+          }, 260);
+        }
+
+        list.addEventListener('animationend', function (e) {
+          if (e.target && e.target.classList && e.target.classList.contains('is-entering')) {
+            e.target.classList.remove('is-entering');
+            e.target.style.animationDelay = '';
+          }
+        });
+
         list.addEventListener('click', function (e) {
           var toggleBtn = e.target && e.target.closest ? e.target.closest('[data-history-toggle]') : null;
           if (toggleBtn && list.contains(toggleBtn)) {
+            flushPendingDeletes();
             ui.todayExpanded = toggleBtn.getAttribute('data-history-toggle') === 'more';
             renderHistory();
             return;
@@ -4013,6 +4168,7 @@
 
           var actBtn = e.target && e.target.closest ? e.target.closest('[data-tx-action]') : null;
           if (actBtn && list.contains(actBtn)) {
+            e.stopPropagation();
             var wrapAct = actBtn.closest('.tx-wrap');
             if (!wrapAct) return;
             var actKind = wrapAct.getAttribute('data-tx-kind');
@@ -4022,7 +4178,7 @@
             if (action === 'edit') {
               openRecordEditor(actKind, actId);
             } else if (action === 'delete') {
-              deleteRecord(actKind, actId);
+              animateAndDeleteRecord(wrapAct, actKind, actId);
             }
             return;
           }
@@ -4031,7 +4187,7 @@
           var front = e.target && e.target.closest ? e.target.closest('.tx-front') : null;
           if (!front || !list.contains(front)) return;
           var wrap = front.closest('.tx-wrap');
-          if (!wrap) return;
+          if (!wrap || wrap.classList.contains('is-deleting')) return;
           if (ui.openSwipeEl) {
             closeOpenSwipe();
             return;
@@ -4045,10 +4201,11 @@
 
         list.addEventListener('pointerdown', function (e) {
           if (e.button !== undefined && e.button !== 0) return;
+          if (e.target && e.target.closest && e.target.closest('[data-tx-action]')) return;
           var front = e.target && e.target.closest ? e.target.closest('.tx-front') : null;
           if (!front || !list.contains(front)) return;
           var wrap = front.closest('.tx-wrap');
-          if (!wrap) return;
+          if (!wrap || wrap.classList.contains('is-deleting')) return;
           if (ui.openSwipeEl && ui.openSwipeEl !== front) closeOpenSwipe();
           activeFront = front;
           activeWrap = wrap;
@@ -4061,18 +4218,26 @@
           tracking = true;
           horizontal = false;
           moved = false;
+          front.classList.remove('is-swiping-snap');
+          if (ui.openSwipeEl !== front) {
+            front.classList.add('is-pressed');
+          }
         });
 
         list.addEventListener('pointermove', function (e) {
           if (!tracking || !activeFront) return;
           var dx = e.clientX - sx;
           var dy = e.clientY - sy;
+          if (Math.abs(dx) > 6 || Math.abs(dy) > 6) {
+            activeFront.classList.remove('is-pressed');
+          }
           if (!horizontal) {
             if (Math.abs(dx) > Math.abs(dy) * 1.25 && Math.abs(dx) > 8) {
               horizontal = true;
               moved = true;
               activeFront.classList.add('dragging');
             } else if (Math.abs(dy) > 10) {
+              activeFront.classList.remove('is-pressed');
               tracking = false;
               activeFront = null;
               return;
@@ -4083,7 +4248,10 @@
           var rawCur = base + dx;
           var maxRight = (activeKind === 'order' && base === 0) ? 112 : 0;
           cur = Math.max(-152, Math.min(maxRight, rawCur));
-          if (activeWrap) activeWrap.classList.toggle('is-swiping-right', cur > 0);
+          if (activeWrap) {
+            activeWrap.classList.toggle('is-swiping-right', cur > 0);
+            activeWrap.classList.toggle('is-swiping-left', cur < 0);
+          }
           activeFront.style.transform = 'translateX(' + cur + 'px)';
         });
 
@@ -4096,26 +4264,29 @@
           tracking = false;
           activeFront = null;
           activeWrap = null;
-          front.classList.remove('dragging');
+          front.classList.remove('dragging', 'is-pressed');
           if (horizontal) {
             markSuppressClick();
             if (cur >= 64 && kind === 'order') {
-              front.style.transform = 'translateX(0px)';
-              if (wrap) wrap.classList.remove('is-swiping-right');
+              snapFrontTransform(front, 0);
+              if (wrap) wrap.classList.remove('is-swiping-right', 'is-swiping-left', 'is-swipe-open');
               if (ui.openSwipeEl === front) ui.openSwipeEl = null;
               duplicateOrder(id);
             } else if (cur <= -136) {
-              front.style.transform = 'translateX(0px)';
-              if (wrap) wrap.classList.remove('is-swiping-right');
+              snapFrontTransform(front, 0);
+              if (wrap) wrap.classList.remove('is-swiping-right', 'is-swiping-left', 'is-swipe-open');
               if (ui.openSwipeEl === front) ui.openSwipeEl = null;
-              deleteRecord(kind, id);
+              animateAndDeleteRecord(wrap, kind, id);
             } else if (cur < -SWIPE_WIDTH / 2) {
-              front.style.transform = 'translateX(' + (-SWIPE_WIDTH) + 'px)';
-              if (wrap) wrap.classList.remove('is-swiping-right');
+              snapFrontTransform(front, -SWIPE_WIDTH);
+              if (wrap) {
+                wrap.classList.remove('is-swiping-right', 'is-swiping-left');
+                wrap.classList.add('is-swipe-open');
+              }
               ui.openSwipeEl = front;
             } else {
-              front.style.transform = 'translateX(0px)';
-              if (wrap) wrap.classList.remove('is-swiping-right');
+              snapFrontTransform(front, 0);
+              if (wrap) wrap.classList.remove('is-swiping-right', 'is-swiping-left', 'is-swipe-open');
               if (ui.openSwipeEl === front) ui.openSwipeEl = null;
             }
           } else if (!moved) {
@@ -4128,14 +4299,39 @@
           }
         }
 
+        function cancelSwipe() {
+          if (!tracking || !activeFront) return;
+          var front = activeFront;
+          var wrap = activeWrap;
+          tracking = false;
+          activeFront = null;
+          activeWrap = null;
+          front.classList.remove('dragging', 'is-pressed');
+          if (wrap) {
+            wrap.classList.remove('is-swiping-right', 'is-swiping-left');
+          }
+          if (horizontal) {
+            if (ui.openSwipeEl === front) {
+              snapFrontTransform(front, -SWIPE_WIDTH);
+              if (wrap) wrap.classList.add('is-swipe-open');
+            } else {
+              snapFrontTransform(front, 0);
+              if (wrap) wrap.classList.remove('is-swipe-open');
+            }
+          }
+        }
+
         list.addEventListener('pointerup', finishSwipe);
-        list.addEventListener('pointercancel', finishSwipe);
+        list.addEventListener('pointercancel', cancelSwipe);
       }
 
-      function renderHistory() {
+      function renderHistory(opts) {
         var list = document.getElementById('historyList');
         var hint = document.getElementById('swipeHint');
         var seg = document.getElementById('segmentedFilter');
+        var kindBar = document.getElementById('historyKindBar');
+        var kindInd = document.getElementById('historyKindIndicator');
+        var animateEntry = !(opts && opts.skipStagger);
         ui.openSwipeEl = null;
 
         seg.setAttribute('data-filter', ui.filter === 'all' ? 'all' : 'today');
@@ -4144,8 +4340,14 @@
           b.classList.toggle('active', active);
           b.setAttribute('aria-selected', active ? 'true' : 'false');
         });
+
+        var kindIdx = ui.kindFilter === 'order' ? 1 : (ui.kindFilter === 'expense' ? 2 : 0);
+        if (kindBar) kindBar.setAttribute('data-kind', ui.kindFilter);
+        if (kindInd) kindInd.style.transform = 'translateX(' + (kindIdx * 100) + '%) translateZ(0)';
         document.querySelectorAll('[data-kind-btn]').forEach(function (b) {
-          b.classList.toggle('active', b.getAttribute('data-kind-btn') === ui.kindFilter);
+          var isAct = b.getAttribute('data-kind-btn') === ui.kindFilter;
+          b.classList.toggle('active', isAct);
+          b.setAttribute('aria-selected', isAct ? 'true' : 'false');
         });
 
         var ordersByDay = {};
@@ -4185,13 +4387,13 @@
           var empty = document.createElement('div');
           empty.className = 'empty-state';
           if (ui.kindFilter === 'order') {
-            empty.textContent = 'Chưa có đơn hàng phù hợp.';
+            empty.textContent = 'Chưa có đơn hàng nào';
           } else if (ui.kindFilter === 'expense') {
-            empty.textContent = 'Chưa có chi phí phù hợp.';
+            empty.textContent = 'Chưa có chi phí nào';
           } else {
             empty.textContent = ui.filter === 'today'
-              ? 'Chưa có đơn hoặc chi phí nào hôm nay.'
-              : 'Chưa có dữ liệu giao dịch nào.';
+              ? 'Chưa có giao dịch hôm nay'
+              : 'Chưa có giao dịch nào';
           }
           list.appendChild(empty);
           return;
@@ -4201,6 +4403,17 @@
           if (a.date !== b.date) return b.date.localeCompare(a.date);
           if (a.time !== b.time) return b.time.localeCompare(a.time);
           return b.origIdx - a.origIdx;
+        });
+
+        var dayTotalsByDate = {};
+        filtered.forEach(function (item) {
+          var dk = item.date || '';
+          if (!dayTotalsByDate[dk]) dayTotalsByDate[dk] = 0;
+          if (item.kind === 'order') {
+            dayTotalsByDate[dk] += getOrderTotal(item.data);
+          } else {
+            dayTotalsByDate[dk] -= Number(item.data.amount || 0);
+          }
         });
 
         var totalFiltered = filtered.length;
@@ -4216,34 +4429,53 @@
           groups[item.date].push(item);
         });
 
+        var globalRowIdx = 0;
+
         keys.forEach(function (dateKey) {
-          if (ui.filter === 'all') {
-            var ds = getDaySummary(dateKey);
-            var gh = document.createElement('div');
-            gh.className = 'date-group-head tabular';
+          var dayGroup = document.createElement('div');
+          dayGroup.className = 'history-day-group';
+          dayGroup.setAttribute('data-date-group', dateKey);
 
-            var l = document.createElement('span');
-            l.className = 'date-group-meta';
-            l.textContent = formatHistoryWeekdayDate(dateKey) + ' · ' + ds.orderCount + ' đơn';
+          var dTotal = Math.round(dayTotalsByDate[dateKey] || 0);
+          var gh = document.createElement('div');
+          gh.className = 'date-group-head tabular';
 
-            var sep = document.createElement('span');
-            sep.className = 'sr-only-sep';
-            sep.textContent = ' · ';
+          var l = document.createElement('span');
+          l.className = 'date-group-meta';
+          l.textContent = formatGroupDate(dateKey);
 
-            var r = document.createElement('span');
-            r.className = 'date-group-net tabular';
-            r.textContent = (ds.net > 0 ? '+' : '') + formatVnd(ds.net);
+          var sep = document.createElement('span');
+          sep.className = 'sr-only-sep';
+          sep.textContent = ' · ';
 
-            gh.appendChild(l);
-            gh.appendChild(sep);
-            gh.appendChild(r);
-            list.appendChild(gh);
+          var r = document.createElement('span');
+          r.className = 'date-group-net tabular';
+          if (ui.kindFilter === 'order') {
+            r.textContent = '+' + formatVnd(Math.abs(dTotal));
+          } else if (ui.kindFilter === 'expense') {
+            r.textContent = '-' + formatVnd(Math.abs(dTotal));
+          } else {
+            r.textContent = (dTotal > 0 ? '+' : '') + formatVnd(dTotal);
           }
+
+          gh.appendChild(l);
+          gh.appendChild(sep);
+          gh.appendChild(r);
+          dayGroup.appendChild(gh);
+
+          var groupCard = document.createElement('div');
+          groupCard.className = 'history-group-card';
 
           var groupItems = groups[dateKey];
           groupItems.forEach(function (item, gIdx) {
             var wrap = document.createElement('div');
-            wrap.className = 'tx-wrap' + (gIdx === groupItems.length - 1 ? ' is-group-last' : '');
+            wrap.className = 'tx-wrap' +
+              (gIdx === groupItems.length - 1 ? ' is-group-last' : '') +
+              (animateEntry ? ' is-entering' : '');
+            if (animateEntry) {
+              wrap.style.animationDelay = (Math.min(globalRowIdx, 8) * 25) + 'ms';
+            }
+            globalRowIdx++;
             wrap.setAttribute('data-tx-kind', item.kind);
             wrap.setAttribute('data-tx-id', String(item.data.id));
 
@@ -4264,14 +4496,14 @@
             editBtn.setAttribute('data-tx-action', 'edit');
             editBtn.textContent = 'Sửa';
 
-            var delBtn = document.createElement('button');
-            delBtn.type = 'button';
-            delBtn.className = 'tx-action-btn tx-action-del';
-            delBtn.setAttribute('data-tx-action', 'delete');
-            delBtn.textContent = 'Xóa';
+            var delSwipeBtn = document.createElement('button');
+            delSwipeBtn.type = 'button';
+            delSwipeBtn.className = 'tx-action-btn tx-action-del';
+            delSwipeBtn.setAttribute('data-tx-action', 'delete');
+            delSwipeBtn.textContent = 'Xóa';
 
             acts.appendChild(editBtn);
-            acts.appendChild(delBtn);
+            acts.appendChild(delSwipeBtn);
 
             var front = document.createElement('div');
             front.className = 'tx-front';
@@ -4279,13 +4511,9 @@
             var left = document.createElement('div');
             left.className = 'tx-left';
 
-            var icon = document.createElement('div');
-            icon.className = 'tx-icon ' + item.kind;
-            if (item.kind === 'order') {
-              icon.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" fill="none" stroke="currentColor" stroke-width="2.2"></path><line x1="3" y1="6" x2="21" y2="6" stroke="currentColor" stroke-width="2.2"></line><path d="M16 10a4 4 0 0 1-8 0" fill="none" stroke="currentColor" stroke-width="2.2"></path></svg>';
-            } else {
-              icon.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12" stroke="currentColor" stroke-width="2.4"></line></svg>';
-            }
+            var dot = document.createElement('span');
+            dot.className = 'tx-dot ' + item.kind;
+            dot.setAttribute('aria-hidden', 'true');
 
             var info = document.createElement('div');
             info.className = 'tx-info';
@@ -4317,8 +4545,11 @@
             info.appendChild(titleRow);
             info.appendChild(timeEl);
 
-            left.appendChild(icon);
+            left.appendChild(dot);
             left.appendChild(info);
+
+            var right = document.createElement('div');
+            right.className = 'tx-right';
 
             var amt = document.createElement('div');
             if (item.kind === 'order') {
@@ -4330,13 +4561,26 @@
               amt.textContent = '-' + formatVnd(item.data.amount);
             }
 
+            var delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'tx-del-btn';
+            delBtn.setAttribute('data-tx-action', 'delete');
+            delBtn.setAttribute('aria-label', 'Xóa giao dịch');
+            delBtn.innerHTML = '<svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="2.5" y1="2.5" x2="9.5" y2="9.5"></line><line x1="9.5" y1="2.5" x2="2.5" y2="9.5"></line></svg>';
+
+            right.appendChild(amt);
+            right.appendChild(delBtn);
+
             front.appendChild(left);
-            front.appendChild(amt);
+            front.appendChild(right);
 
             wrap.appendChild(acts);
             wrap.appendChild(front);
-            list.appendChild(wrap);
+            groupCard.appendChild(wrap);
           });
+
+          dayGroup.appendChild(groupCard);
+          list.appendChild(dayGroup);
         });
 
         if (hasOverflow) {
@@ -4395,18 +4639,19 @@
         });
       }
 
-      function renderAll() {
+      function renderAll(opts) {
         renderHeaderAndBanner();
         renderHeroAndMetrics();
         renderQuickChips();
         renderSevenDayChart();
-        renderHistory();
+        renderHistory({ skipStagger: !!(opts && opts.skipHistoryStagger) });
         var gs = document.getElementById('goalsSheetBackdrop');
         if (gs && gs.classList.contains('open')) renderGoalsSheet();
       }
 
       // ----- Sheet Controls -----
       function openSheet(id) {
+        flushPendingDeletes();
         closeOpenSwipe();
         document.getElementById(id).classList.add('open');
       }
@@ -4563,7 +4808,42 @@
         showToast((item.type === 'debt' ? 'Đã trả bớt ' : 'Đã nạp thêm ') + formatVnd(cleanAmt));
       }
 
-      function deleteRecord(kind, id) {
+      function flushPendingDeletes() {
+        if (!ui.pendingDeletes || ui.pendingDeletes.length === 0) return;
+        var queue = ui.pendingDeletes.slice();
+        ui.pendingDeletes = [];
+        queue.forEach(function (entry) {
+          if (entry.timer) clearTimeout(entry.timer);
+          deleteRecord(entry.kind, entry.id, { skipHistoryStagger: true });
+        });
+      }
+
+      function animateAndDeleteRecord(wrap, kind, id) {
+        if (!wrap) {
+          deleteRecord(kind, id, { skipHistoryStagger: true });
+          return;
+        }
+        if (wrap.classList.contains('is-deleting')) return;
+        wrap.classList.remove('is-entering');
+        wrap.style.animationDelay = '';
+        wrap.classList.add('is-deleting');
+        var prefersMotion = false;
+        try {
+          prefersMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: no-preference)').matches);
+        } catch (err) {}
+        if (!prefersMotion) {
+          deleteRecord(kind, id, { skipHistoryStagger: true });
+          return;
+        }
+        var entry = { kind: kind, id: id, timer: null };
+        entry.timer = setTimeout(function () {
+          ui.pendingDeletes = ui.pendingDeletes.filter(function (p) { return p !== entry; });
+          deleteRecord(kind, id, { skipHistoryStagger: true });
+        }, 220);
+        ui.pendingDeletes.push(entry);
+      }
+
+      function deleteRecord(kind, id, opts) {
         var removed = null;
         if (kind === 'order') {
           var i = state.orders.findIndex(function (o) { return o.id === id; });
@@ -4575,7 +4855,7 @@
           removed = state.expenses.splice(j, 1)[0];
         }
         saveState();
-        renderAll();
+        renderAll(opts);
         showToast(kind === 'order' ? 'Đã xóa đơn' : 'Đã xóa chi phí', function () {
           if (kind === 'order') state.orders.push(removed);
           else state.expenses.push(removed);
@@ -4933,6 +5213,7 @@
       document.getElementById('btnAddOrder').addEventListener('click', function () { openOrderSheet(null); });
       document.getElementById('btnAddExpense').addEventListener('click', function () { openExpenseSheet(null); });
       document.getElementById('btnQuickDeleteOrder').addEventListener('click', function () {
+        flushPendingDeletes();
         var latest = getLatestOrder();
         if (!latest) {
           showToast('Chưa có đơn để xoá');
@@ -5105,6 +5386,7 @@
 
       document.querySelectorAll('[data-filter-btn]').forEach(function (b) {
         b.addEventListener('click', function () {
+          flushPendingDeletes();
           ui.filter = b.getAttribute('data-filter-btn');
           ui.todayExpanded = false;
           renderHistory();
@@ -5114,6 +5396,7 @@
       document.getElementById('historyKindBar').addEventListener('click', function (e) {
         var kb = e.target && e.target.closest ? e.target.closest('[data-kind-btn]') : null;
         if (kb && this.contains(kb)) {
+          flushPendingDeletes();
           ui.kindFilter = kb.getAttribute('data-kind-btn') || 'all';
           ui.todayExpanded = false;
           renderHistory();
@@ -5121,6 +5404,7 @@
       });
 
       document.getElementById('toastUndoBtn').addEventListener('click', function () {
+        flushPendingDeletes();
         if (typeof ui.undoFn === 'function') {
           var fn = ui.undoFn;
           ui.undoFn = null;
