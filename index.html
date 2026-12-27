@@ -378,6 +378,14 @@
       .ring-tick {
         transition: stroke 250ms cubic-bezier(0.22, 1, 0.36, 1), opacity 250ms cubic-bezier(0.22, 1, 0.36, 1);
       }
+
+      .hero-trend-arrow {
+        transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), color 300ms ease, opacity 250ms ease;
+      }
+
+      .hero-trend-delta {
+        transition: opacity 250ms ease, transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
     }
 
     .hero-stack {
@@ -408,9 +416,54 @@
       max-width: 100%;
     }
 
-    .hero-overdrive-inline {
-      display: none;
-      align-items: baseline;
+    .hero-trend-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      background: none;
+      border: none;
+      padding: 0;
+    }
+
+    .hero-trend-arrow {
+      width: 12px;
+      height: 12px;
+      display: block;
+      flex-shrink: 0;
+      color: #FF6600;
+      opacity: 0;
+      transform-origin: center;
+      transform: rotate(0deg) translateZ(0);
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+    }
+
+    .hero-trend-wrap.is-neg .hero-trend-arrow {
+      opacity: 1;
+      color: #DC2626;
+      transform: rotate(180deg) translateZ(0);
+    }
+
+    .hero-trend-wrap.is-zero .hero-trend-arrow {
+      opacity: 0;
+      transform: rotate(0deg) translateZ(0);
+    }
+
+    .hero-trend-wrap.is-pos .hero-trend-arrow {
+      opacity: 1;
+      color: #FF6600;
+      transform: rotate(0deg) translateZ(0);
+    }
+
+    .hero-trend-wrap.is-over .hero-trend-arrow {
+      opacity: 1;
+      color: #059669;
+      transform: rotate(0deg) translateZ(0);
+    }
+
+    .hero-trend-delta {
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
       font-size: 12.5px;
       font-weight: 600;
@@ -418,13 +471,14 @@
       letter-spacing: -0.1px;
       color: #059669;
       white-space: nowrap;
-      background: none;
-      border: none;
-      padding: 0;
+      opacity: 0;
+      transform: translateX(-4px) translateZ(0);
+      pointer-events: none;
     }
 
-    .hero-overdrive-inline.is-visible {
-      display: inline-flex;
+    .hero-trend-wrap.is-over .hero-trend-delta {
+      opacity: 1;
+      transform: translateX(0) translateZ(0);
     }
 
     .hero-unit {
@@ -2577,7 +2631,13 @@
         <div class="hero-stack">
           <div class="hero-amount-row">
             <div class="hero-amount tabular"><span id="netAmount">0</span><span class="hero-unit">đ</span></div>
-            <span id="heroOverdriveInline" class="hero-overdrive-inline tabular" aria-hidden="true"></span>
+            <span id="heroTrendWrap" class="hero-trend-wrap is-zero" data-trend="zero" aria-hidden="true">
+              <svg id="heroTrendArrow" class="hero-trend-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="6" y1="10" x2="6" y2="2"></line>
+                <polyline points="2.75 5.25 6 2 9.25 5.25"></polyline>
+              </svg>
+              <span id="heroOverdriveDelta" class="hero-trend-delta tabular"></span>
+            </span>
           </div>
           <div class="hero-goal-row">
             <span class="hero-goal-text tabular">
@@ -2947,7 +3007,8 @@
         selectedChartDate: getLocalDateStr(new Date()),
         lastRenderedPct: null,
         lastActiveTicks: null,
-        lastRenderedOverAmount: null,
+        lastTrendState: null,
+        lastTrendOverAmount: null,
         lastGoalMet: null,
         pendingDeletes: [],
         quickStripOpen: false,
@@ -3809,7 +3870,7 @@
         }
       }
 
-      function updateProgressRing(pct, overAmount) {
+      function updateProgressRing(pct) {
         var isComplete = pct === 100;
         var isOverdrive = pct > 100;
         var isGoalMet = pct >= 100;
@@ -3819,8 +3880,7 @@
 
         var pctChanged = ui.lastRenderedPct !== pct;
         var ticksChanged = ui.lastActiveTicks !== activeTicks;
-        var overChanged = ui.lastRenderedOverAmount !== overAmount;
-        if (!pctChanged && !ticksChanged && !overChanged) {
+        if (!pctChanged && !ticksChanged) {
           return;
         }
 
@@ -3870,21 +3930,45 @@
           }
           ui.lastActiveTicks = activeTicks;
         }
+      }
 
-        if (pctChanged || overChanged) {
-          ui.lastRenderedOverAmount = overAmount;
-          var overEl = document.getElementById('heroOverdriveInline');
-          if (overEl) {
-            if (isOverdrive && overAmount > 0) {
-              overEl.classList.add('is-visible');
-              overEl.setAttribute('aria-hidden', 'false');
-              overEl.textContent = '↑ ' + formatDots(overAmount) + ' đ';
-            } else {
-              overEl.classList.remove('is-visible');
-              overEl.setAttribute('aria-hidden', 'true');
-              overEl.textContent = '';
-            }
-          }
+      function updateHeroTrend(net, goal) {
+        var cleanNet = Math.round(Number(net) || 0);
+        var cleanGoal = Math.max(1, Number(goal) || 300000);
+        var trend;
+        var overAmt = 0;
+        if (cleanNet < 0) {
+          trend = 'neg';
+        } else if (cleanNet === 0) {
+          trend = 'zero';
+        } else if (cleanNet > cleanGoal) {
+          trend = 'over';
+          overAmt = Math.round(cleanNet - cleanGoal);
+        } else {
+          trend = 'pos';
+        }
+
+        if (ui.lastTrendState === trend && ui.lastTrendOverAmount === overAmt) {
+          return;
+        }
+        ui.lastTrendState = trend;
+        ui.lastTrendOverAmount = overAmt;
+
+        var wrap = document.getElementById('heroTrendWrap');
+        var deltaEl = document.getElementById('heroOverdriveDelta');
+        if (!wrap || !deltaEl) return;
+
+        wrap.classList.toggle('is-neg', trend === 'neg');
+        wrap.classList.toggle('is-zero', trend === 'zero');
+        wrap.classList.toggle('is-pos', trend === 'pos');
+        wrap.classList.toggle('is-over', trend === 'over');
+        wrap.setAttribute('data-trend', trend);
+        wrap.setAttribute('aria-hidden', trend === 'zero' ? 'true' : 'false');
+
+        if (trend === 'over' && overAmt > 0) {
+          deltaEl.textContent = formatDots(overAmt) + ' đ';
+        } else {
+          deltaEl.textContent = '';
         }
       }
 
@@ -3895,7 +3979,6 @@
         var rate = (Number(state.settings.jpyRate) > 0 && isFinite(state.settings.jpyRate)) ? Number(state.settings.jpyRate) : 165;
 
         var rawRatio = Math.max(0, sum.net) / goal;
-        var overAmount = sum.net > goal ? Math.round(sum.net - goal) : 0;
         var pct;
         if (sum.net > goal) {
           pct = Math.max(101, Math.round(rawRatio * 100));
@@ -3904,7 +3987,8 @@
         } else {
           pct = Math.min(99, Math.max(0, Math.round(rawRatio * 100)));
         }
-        updateProgressRing(pct, overAmount);
+        updateProgressRing(pct);
+        updateHeroTrend(sum.net, goal);
 
         animateNumber('ringPct', document.getElementById('ringPercent'), pct, function (v) { return v + '%'; });
         animateNumber('netAmt', document.getElementById('netAmount'), sum.net, formatDots);
