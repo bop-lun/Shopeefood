@@ -704,11 +704,11 @@
       color: var(--text-tertiary);
     }
 
-    /* 4. Primary Action Row + Quick Chips */
+    /* 4. Primary Action Row + Expandable Minimalist Typographic Quick Strip */
     .actions-wrap {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 0;
     }
 
     .action-row {
@@ -716,7 +716,7 @@
       align-items: center;
       justify-content: center;
       gap: 22px;
-      padding: 2px 0;
+      padding: 2px 0 0;
     }
 
     .btn-primary,
@@ -730,6 +730,9 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
       transform: translateZ(0);
       -webkit-backface-visibility: hidden;
       backface-visibility: hidden;
@@ -786,46 +789,87 @@
       color: #111111;
     }
 
-    .quick-chips-group {
+    .quick-trigger-row {
       display: flex;
-      flex-direction: column;
-      gap: 6px;
+      justify-content: center;
+      margin-top: 2px;
     }
 
-    .quick-chips-label {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      padding-left: 2px;
-      letter-spacing: 0.01em;
+    .quick-strip-toggle {
+      width: 44px;
+      height: 20px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(0, 0, 0, 0.22);
+      background: transparent;
+      transform: translateZ(0);
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+    }
+
+    .quick-strip-toggle:active {
+      transform: translateZ(0) scale(0.92);
+      color: rgba(0, 0, 0, 0.42);
+    }
+
+    .quick-strip-chevron {
+      display: block;
+      transform: rotate(0deg) translateZ(0);
+    }
+
+    .quick-strip-toggle.is-open .quick-strip-chevron {
+      transform: rotate(180deg) translateZ(0);
+      color: rgba(0, 0, 0, 0.40);
+    }
+
+    .quick-strip-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate3d(0, -4px, 0);
+      will-change: grid-template-rows, opacity, transform;
+    }
+
+    .quick-strip-drawer.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .quick-strip-inner {
+      overflow: hidden;
+      min-height: 0;
     }
 
     .chips-grid {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-evenly;
+      gap: 2px;
+      padding: 2px 0 4px;
     }
 
     .chip-btn {
       min-width: 0;
-      height: 36px;
-      padding: 0 4px;
-      border-radius: 11px;
-      background: rgba(255, 255, 255, 0.68);
-      -webkit-backdrop-filter: blur(16px) saturate(180%);
-      backdrop-filter: blur(16px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.82);
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.95), 0 4px 12px rgba(0, 0, 0, 0.05);
-      color: var(--text);
-      font-size: 12.5px;
-      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      color: #444444;
+      font-size: 13.5px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
       white-space: nowrap;
       text-align: center;
-      overflow: hidden;
-      transform: translateZ(0);
+      transform: translateZ(0) scale(1);
       -webkit-backface-visibility: hidden;
       backface-visibility: hidden;
-      transition: transform var(--dur-med) var(--ease-spring), box-shadow var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
     }
 
     .btn-primary:active,
@@ -835,9 +879,39 @@
       opacity: 0.92;
     }
 
-    .chip-btn:active {
-      transform: translateZ(0) scale(0.96);
-      opacity: 0.92;
+    .chip-btn:active,
+    .chip-btn.is-tapped {
+      background: rgba(255, 102, 0, 0.14);
+      color: #FF6600;
+      transform: translateZ(0) scale(0.94);
+      opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .quick-strip-drawer {
+        transition: grid-template-rows 280ms cubic-bezier(0.22, 1, 0.36, 1),
+                    opacity 280ms cubic-bezier(0.22, 1, 0.36, 1),
+                    transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .quick-strip-chevron {
+        transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms var(--ease-out);
+      }
+
+      .chip-btn {
+        transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+                    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+                    color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .quick-strip-drawer,
+      .quick-strip-chevron,
+      .quick-strip-toggle,
+      .chip-btn {
+        transition: none;
+      }
     }
 
     /* 5. Compact 7-Day Card + Split Month/Day Summary */
@@ -2678,18 +2752,26 @@
       </div>
     </section>
 
-    <!-- 4. Primary Action Row + 5 Dynamic Quick Chips -->
+    <!-- 4. Primary Action Row + Expandable Minimalist Typographic Quick Strip -->
     <section class="actions-wrap" aria-label="Thao tác nhanh">
       <div class="action-row">
         <button type="button" id="btnAddOrder" class="btn-primary" aria-label="Thêm đơn"><span class="action-glyph action-glyph-op" aria-hidden="true">+</span></button>
         <button type="button" id="btnQuickDeleteOrder" class="btn-dark" aria-label="Xoá đơn nhanh"><span class="action-glyph action-glyph-op" aria-hidden="true">−</span></button>
         <button type="button" id="btnAddExpense" class="btn-secondary" aria-label="Ghi chi phí"><span class="action-glyph action-glyph-dong" aria-hidden="true">₫</span></button>
       </div>
-      <div class="quick-chips-group">
-        <div class="quick-chips-label">Nhập đơn nhanh</div>
-        <div id="quickChipsGrid" class="chips-grid">
-          <button type="button" class="chip-btn tabular" data-quick="13500">13.5k</button>
-          <button type="button" class="chip-btn tabular" data-quick="20500">20.5k</button>
+      <div class="quick-trigger-row">
+        <button type="button" id="quickStripToggle" class="quick-strip-toggle" aria-expanded="false" aria-controls="quickStripDrawer" aria-label="Mở dải nhập đơn nhanh">
+          <svg class="quick-strip-chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="4 6 8 10 12 6"></polyline>
+          </svg>
+        </button>
+      </div>
+      <div id="quickStripDrawer" class="quick-strip-drawer" aria-hidden="true">
+        <div class="quick-strip-inner">
+          <div id="quickChipsGrid" class="chips-grid">
+            <button type="button" class="chip-btn tabular" data-quick="13500">13.5k</button>
+            <button type="button" class="chip-btn tabular" data-quick="20500">20.5k</button>
+          </div>
         </div>
       </div>
     </section>
@@ -3002,6 +3084,9 @@
         lastRenderedOverAmount: null,
         lastGoalMet: null,
         pendingDeletes: [],
+        quickStripOpen: false,
+        tappedQuickAmt: null,
+        tappedQuickTimer: null,
         editingOrderId: null,
         editingExpenseId: null,
         selectedCategory: 'Xăng xe',
@@ -4653,16 +4738,30 @@
         var grid = document.getElementById('quickChipsGrid');
         if (!grid) return;
         var values = getQuickChipValues();
-        grid.style.gridTemplateColumns = 'repeat(' + values.length + ', minmax(0, 1fr))';
         grid.innerHTML = '';
         values.forEach(function (amt) {
           var btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'chip-btn tabular';
+          btn.className = 'chip-btn tabular' + (ui.tappedQuickAmt === amt ? ' is-tapped' : '');
           btn.setAttribute('data-quick', String(amt));
           btn.textContent = formatK(amt);
           grid.appendChild(btn);
         });
+      }
+
+      function setQuickStripOpen(open) {
+        ui.quickStripOpen = !!open;
+        var drawer = document.getElementById('quickStripDrawer');
+        var toggle = document.getElementById('quickStripToggle');
+        if (drawer) {
+          drawer.classList.toggle('is-open', ui.quickStripOpen);
+          drawer.setAttribute('aria-hidden', ui.quickStripOpen ? 'false' : 'true');
+        }
+        if (toggle) {
+          toggle.classList.toggle('is-open', ui.quickStripOpen);
+          toggle.setAttribute('aria-expanded', ui.quickStripOpen ? 'true' : 'false');
+          toggle.setAttribute('aria-label', ui.quickStripOpen ? 'Thu gọn dải nhập đơn nhanh' : 'Mở dải nhập đơn nhanh');
+        }
       }
 
       function renderAll(opts) {
@@ -5236,7 +5335,92 @@
       });
       document.getElementById('jpyBadgeBtn').addEventListener('click', function () { openSettingsSheet(true); });
       document.getElementById('goalTargetBtn').addEventListener('click', cycleDailyGoalPreset);
-      document.getElementById('btnAddOrder').addEventListener('click', function () { openOrderSheet(null); });
+      (function bindAddOrderLongPress() {
+        var btnAdd = document.getElementById('btnAddOrder');
+        if (!btnAdd) return;
+        var lpTimer = null;
+        var lpTriggered = false;
+        var suppressAddClick = false;
+        var suppressResetTimer = null;
+        var startX = 0, startY = 0;
+
+        function clearLpTimer() {
+          if (lpTimer) {
+            clearTimeout(lpTimer);
+            lpTimer = null;
+          }
+        }
+
+        function startPress(e) {
+          if (e.button !== undefined && e.button !== 0) return;
+          if (lpTimer) return;
+          if (suppressResetTimer) {
+            clearTimeout(suppressResetTimer);
+            suppressResetTimer = null;
+          }
+          suppressAddClick = false;
+          lpTriggered = false;
+          var pt = (e.touches && e.touches[0]) ? e.touches[0] : e;
+          startX = typeof pt.clientX === 'number' ? pt.clientX : 0;
+          startY = typeof pt.clientY === 'number' ? pt.clientY : 0;
+          lpTimer = setTimeout(function () {
+            lpTimer = null;
+            lpTriggered = true;
+            suppressAddClick = true;
+            setQuickStripOpen(!ui.quickStripOpen);
+          }, 300);
+        }
+
+        function movePress(e) {
+          if (!lpTimer) return;
+          var pt = (e.touches && e.touches[0]) ? e.touches[0] : e;
+          if (typeof pt.clientX === 'number' && typeof pt.clientY === 'number') {
+            if (Math.abs(pt.clientX - startX) > 10 || Math.abs(pt.clientY - startY) > 10) {
+              clearLpTimer();
+            }
+          }
+        }
+
+        function endPress() {
+          clearLpTimer();
+          if (lpTriggered) {
+            lpTriggered = false;
+            if (suppressResetTimer) clearTimeout(suppressResetTimer);
+            suppressResetTimer = setTimeout(function () {
+              suppressAddClick = false;
+              suppressResetTimer = null;
+            }, 120);
+          }
+        }
+
+        btnAdd.addEventListener('pointerdown', startPress);
+        btnAdd.addEventListener('touchstart', startPress, { passive: true });
+        btnAdd.addEventListener('pointermove', movePress);
+        btnAdd.addEventListener('touchmove', movePress, { passive: true });
+        btnAdd.addEventListener('pointerup', endPress);
+        btnAdd.addEventListener('pointercancel', endPress);
+        btnAdd.addEventListener('pointerleave', clearLpTimer);
+        btnAdd.addEventListener('touchend', endPress);
+        btnAdd.addEventListener('touchcancel', endPress);
+        btnAdd.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+        btnAdd.addEventListener('click', function (e) {
+          if (suppressAddClick) {
+            suppressAddClick = false;
+            if (suppressResetTimer) {
+              clearTimeout(suppressResetTimer);
+              suppressResetTimer = null;
+            }
+            e.preventDefault();
+            e.stopPropagation();
+            return;
+          }
+          openOrderSheet(null);
+        });
+      })();
+
+      document.getElementById('quickStripToggle').addEventListener('click', function () {
+        setQuickStripOpen(!ui.quickStripOpen);
+      });
       document.getElementById('btnAddExpense').addEventListener('click', function () { openExpenseSheet(null); });
       document.getElementById('btnQuickDeleteOrder').addEventListener('click', function () {
         flushPendingDeletes();
@@ -5260,12 +5444,24 @@
         if (!b || !this.contains(b)) return;
         var amt = parseInt(b.getAttribute('data-quick'), 10);
         if (!amt || amt <= 0) return;
+        ui.tappedQuickAmt = amt;
+        if (ui.tappedQuickTimer) clearTimeout(ui.tappedQuickTimer);
         var now = new Date();
         var ord = { id: makeId('o'), base: amt, bonus: 0, tip: 0, date: getLocalDateStr(now), time: getLocalTimeStr(now) };
         state.orders.push(ord);
         ui.selectedChartDate = ord.date;
         saveState();
         renderAll();
+        ui.tappedQuickTimer = setTimeout(function () {
+          ui.tappedQuickAmt = null;
+          ui.tappedQuickTimer = null;
+          var grid = document.getElementById('quickChipsGrid');
+          if (grid) {
+            grid.querySelectorAll('.chip-btn.is-tapped').forEach(function (el) {
+              el.classList.remove('is-tapped');
+            });
+          }
+        }, 200);
         showToast('Đã thêm +' + formatVnd(amt), function () {
           state.orders = state.orders.filter(function (o) { return o.id !== ord.id; });
           saveState();
