@@ -1573,33 +1573,6 @@
       box-shadow: 0 0 0 3px rgba(255, 102, 0, 0.14);
     }
 
-    .preset-row {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 6px;
-      margin-top: 9px;
-    }
-
-    .preset-chip {
-      height: 36px;
-      border-radius: 11px;
-      background: rgba(255, 255, 255, 0.68);
-      border: 0.5px solid rgba(255, 255, 255, 0.86);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88), 0 1px 3px rgba(0, 0, 0, 0.05);
-      color: var(--text);
-      font-size: 12.5px;
-      font-weight: 700;
-      white-space: nowrap;
-      transition: transform var(--dur-med) var(--ease-spring), background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
-    }
-
-    .preset-chip.active {
-      background: #111111;
-      border-color: #111111;
-      color: #FFFFFF;
-      box-shadow: 0 3px 8px rgba(17, 17, 17, 0.18);
-    }
-
     .cat-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1607,9 +1580,9 @@
     }
 
     .cat-btn {
-      height: 33px;
+      height: 38px;
       padding: 0 6px;
-      border-radius: 10px;
+      border-radius: 11px;
       background: rgba(255, 255, 255, 0.72);
       border: 0.5px solid rgba(255, 255, 255, 0.88);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 3px rgba(0, 0, 0, 0.05);
@@ -1628,88 +1601,88 @@
       box-shadow: 0 3px 8px rgba(17, 17, 17, 0.18);
     }
 
-    #expenseSheetBackdrop .sheet {
-      padding: 12px 15px max(14px, env(safe-area-inset-bottom, 14px));
+    .sheet.entry-sheet {
+      min-height: 430px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      padding: 10px 18px max(24px, env(safe-area-inset-bottom, 24px));
     }
 
-    #expenseSheetBackdrop .sheet-grabber {
-      margin: 0 auto 10px;
+    .entry-sheet .sheet-grabber {
+      margin: 0 auto 14px;
     }
 
-    #expenseSheetBackdrop .sheet-head {
-      margin-bottom: 10px;
+    .entry-sheet .sheet-head {
+      margin-bottom: 16px;
     }
 
-    #expenseSheetBackdrop .sheet-title {
-      font-size: 18px;
+    .entry-sheet .sheet-title {
+      font-size: 19px;
     }
 
-    #expenseSheetBackdrop .sheet-close {
-      width: 30px;
-      height: 30px;
-      font-size: 17px;
+    .entry-sheet .sheet-close {
+      width: 32px;
+      height: 32px;
+      font-size: 19px;
     }
 
-    #expenseSheetBackdrop .field {
-      margin-bottom: 9px;
+    .entry-sheet-form {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
     }
 
-    #expenseSheetBackdrop .field-label {
-      font-size: 12px;
-      margin-bottom: 4px;
+    .entry-sheet .field {
+      margin-bottom: 14px;
     }
 
-    #expenseSheetBackdrop .input-box {
-      height: 40px;
-      border-radius: 12px;
-      padding: 0 12px;
-      font-size: 16px;
-      background: rgba(255, 255, 255, 0.72);
+    .entry-sheet .field-label {
+      font-size: 12.5px;
+      margin-bottom: 6px;
+    }
+
+    .entry-sheet .input-box {
+      height: 48px;
+      border-radius: 14px;
+      padding: 0 14px;
+      font-size: 16.5px;
+      background: rgba(118, 118, 128, 0.08);
       border: 1px solid rgba(0, 0, 0, 0.06);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.02);
     }
 
-    #expenseSheetBackdrop .input-box:focus {
-      border-color: var(--accent);
-      background: rgba(255, 255, 255, 0.96);
-      box-shadow: 0 0 0 3px rgba(255, 102, 0, 0.14);
+    .entry-sheet .dt-grid {
+      gap: 10px;
     }
 
-    #expenseSheetBackdrop .dt-grid {
-      gap: 8px;
-    }
-
-    #expenseSheetBackdrop .dt-grid .field {
+    .entry-sheet .dt-grid .field {
       margin-bottom: 0;
     }
 
-    #expenseSheetBackdrop .picker-box {
-      height: 38px;
-      border-radius: 11px;
-      background: rgba(255, 255, 255, 0.72);
+    .entry-sheet .picker-box {
+      height: 48px;
+      border-radius: 14px;
+      background: rgba(118, 118, 128, 0.08);
       border: 1px solid rgba(0, 0, 0, 0.06);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.02);
     }
 
-    #expenseSheetBackdrop .picker-box:focus-within {
-      border-color: var(--accent);
-      background: rgba(255, 255, 255, 0.96);
-      box-shadow: 0 0 0 3px rgba(255, 102, 0, 0.14);
+    .entry-sheet .picker-display {
+      font-size: 16px;
     }
 
-    #expenseSheetBackdrop .picker-display {
-      font-size: 14.5px;
+    .entry-sheet .sheet-actions {
+      margin-top: auto;
+      padding-top: 16px;
+      gap: 9px;
     }
 
-    #expenseSheetBackdrop .sheet-actions {
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    #expenseSheetBackdrop .btn-full {
-      height: 43px;
-      border-radius: 12px;
-      font-size: 15px;
+    .entry-sheet .btn-full {
+      height: 48px;
+      border-radius: 14px;
+      font-size: 15.5px;
     }
 
     /* Custom iOS-Safe Date & Time Pickers */
@@ -2723,23 +2696,16 @@
 
   <!-- Order Bottom Sheet -->
   <div id="orderSheetBackdrop" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="orderSheetTitle">
-    <div class="sheet">
+    <div class="sheet entry-sheet">
       <div class="sheet-grabber"></div>
       <div class="sheet-head">
         <h3 id="orderSheetTitle" class="sheet-title">Thêm đơn</h3>
         <button type="button" class="sheet-close" data-close-sheet="orderSheetBackdrop" aria-label="Đóng">&times;</button>
       </div>
-      <form id="orderForm" novalidate>
+      <form id="orderForm" class="entry-sheet-form" novalidate>
         <div class="field">
           <label class="field-label" for="orderBaseInput">Tiền ship cơ bản (VNĐ)</label>
           <input id="orderBaseInput" class="input-box tabular" type="text" inputmode="numeric" autocomplete="off" placeholder="">
-          <div class="preset-row">
-            <button type="button" class="preset-chip tabular" data-preset="13500">13.5k</button>
-            <button type="button" class="preset-chip tabular" data-preset="15000">15k</button>
-            <button type="button" class="preset-chip tabular" data-preset="18000">18k</button>
-            <button type="button" class="preset-chip tabular" data-preset="22000">22k</button>
-            <button type="button" class="preset-chip tabular" data-preset="25000">25k</button>
-          </div>
           <div id="orderFormError" class="form-error">Vui lòng nhập tiền ship hợp lệ.</div>
         </div>
 
@@ -2775,13 +2741,13 @@
 
   <!-- Expense Bottom Sheet -->
   <div id="expenseSheetBackdrop" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="expenseSheetTitle">
-    <div class="sheet">
+    <div class="sheet entry-sheet">
       <div class="sheet-grabber"></div>
       <div class="sheet-head">
         <h3 id="expenseSheetTitle" class="sheet-title">Ghi chi phí</h3>
         <button type="button" class="sheet-close" data-close-sheet="expenseSheetBackdrop" aria-label="Đóng">&times;</button>
       </div>
-      <form id="expenseForm" novalidate>
+      <form id="expenseForm" class="entry-sheet-form" novalidate>
         <div class="field">
           <span class="field-label">Loại chi phí</span>
           <div class="cat-grid" id="expenseCatGrid">
@@ -4685,14 +4651,6 @@
         btn.classList.add('danger-outline');
       }
 
-      function syncOrderPresetActive() {
-        var curBase = parseFormattedInt(document.getElementById('orderBaseInput').value);
-        document.querySelectorAll('[data-preset]').forEach(function (b) {
-          var pVal = parseInt(b.getAttribute('data-preset'), 10);
-          b.classList.toggle('active', curBase > 0 && pVal === curBase);
-        });
-      }
-
       function openOrderSheet(order) {
         ui.editingOrderId = order ? order.id : null;
         document.getElementById('orderSheetTitle').textContent = order ? 'Sửa đơn' : 'Thêm đơn';
@@ -4719,7 +4677,6 @@
           tIn.value = getLocalTimeStr(now);
           delBtn.style.display = 'none';
         }
-        syncOrderPresetActive();
         document.getElementById('orderDateDisplay').textContent = formatDisplayDate(dIn.value);
         document.getElementById('orderTimeDisplay').textContent = tIn.value || '00:00';
         openSheet('orderSheetBackdrop');
@@ -4934,7 +4891,6 @@
       bindMoneyInput(document.getElementById('settingDailyGoal'));
       bindMoneyInput(document.getElementById('goalTotalInput'));
       bindMoneyInput(document.getElementById('goalInitInput'));
-      document.getElementById('orderBaseInput').addEventListener('input', syncOrderPresetActive);
 
       document.getElementById('orderDateInput').addEventListener('change', function () {
         document.getElementById('orderDateDisplay').textContent = formatDisplayDate(this.value);
@@ -5358,14 +5314,6 @@
           state.orders = state.orders.filter(function (o) { return o.id !== ord.id; });
           saveState();
           renderAll();
-        });
-      });
-
-      document.querySelectorAll('[data-preset]').forEach(function (b) {
-        b.addEventListener('click', function () {
-          document.getElementById('orderBaseInput').value = formatDots(parseInt(b.getAttribute('data-preset'), 10));
-          syncOrderPresetActive();
-          document.getElementById('orderFormError').classList.remove('show');
         });
       });
 
