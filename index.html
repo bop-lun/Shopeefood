@@ -1970,9 +1970,9 @@
 
     .goal-create-form {
       display: none;
-      margin-top: 14px;
+      margin-top: 10px;
       padding: 14px;
-      border-radius: 18px;
+      border-radius: 16px;
       background: rgba(255, 255, 255, 0.72);
       border: 1px solid rgba(255, 255, 255, 0.88);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 4px 14px rgba(0, 0, 0, 0.05);
@@ -1986,17 +1986,17 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
 
     .goal-type-btn {
-      height: 38px;
-      border-radius: 11px;
+      height: 40px;
+      border-radius: 12px;
       background: rgba(255, 255, 255, 0.68);
       border: 0.5px solid rgba(255, 255, 255, 0.86);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88), 0 1px 3px rgba(0, 0, 0, 0.05);
       color: var(--text-secondary);
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 600;
     }
 
@@ -2007,25 +2007,56 @@
       font-weight: 700;
     }
 
+    .goal-create-form .field {
+      margin-bottom: 9px;
+    }
+
+    .goal-create-form .field-label {
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+
+    .goal-create-form .input-box {
+      height: 40px;
+      border-radius: 12px;
+      padding: 0 12px;
+      font-size: 15px;
+    }
+
+    .goal-create-form .picker-box {
+      height: 40px;
+      border-radius: 12px;
+      padding: 0 12px;
+    }
+
+    .goal-create-form .picker-display {
+      font-size: 15px;
+    }
+
+    .goal-create-form .picker-display.is-placeholder {
+      font-size: 14.5px;
+    }
+
     .goal-form-btns {
       display: grid;
       grid-template-columns: 1fr 1.35fr;
       gap: 8px;
-      margin-top: 14px;
+      margin-top: 10px;
     }
 
     .goal-cancel-btn {
-      height: 46px;
-      border-radius: 13px;
+      height: 40px;
+      border-radius: 12px;
       background: rgba(118, 118, 128, 0.12);
       color: var(--text-secondary);
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 700;
     }
 
-    .goal-save-btn {
-      height: 46px;
-      border-radius: 13px;
+    .goal-create-form .goal-save-btn {
+      height: 40px;
+      border-radius: 12px;
+      font-size: 14px;
     }
 
     .goal-due-picker-row {
@@ -2042,16 +2073,16 @@
     .picker-display.is-placeholder {
       color: var(--text-tertiary);
       font-weight: 600;
-      font-size: 15px;
+      font-size: 14.5px;
     }
 
     .goal-due-clear {
-      width: 42px;
-      height: 50px;
-      border-radius: 14px;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
       background: rgba(118, 118, 128, 0.10);
       color: var(--text-secondary);
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
@@ -2495,36 +2526,36 @@
         </div>
 
         <div class="field">
-          <label class="field-label" for="goalNameInput">Tên khoản</label>
-          <input id="goalNameInput" class="input-box" type="text" maxlength="48" autocomplete="off" placeholder="VD: Trả góp xe, Mượn bạn...">
+          <label class="field-label" for="goalNameInput">Tên</label>
+          <input id="goalNameInput" class="input-box" type="text" maxlength="48" autocomplete="off" placeholder="VD: Sửa xe">
         </div>
 
         <div class="field">
-          <label class="field-label" for="goalTotalInput" id="goalTotalLabel">Tổng số nợ (VNĐ)</label>
-          <input id="goalTotalInput" class="input-box tabular" type="text" inputmode="numeric" autocomplete="off" placeholder="VD: 5.000.000">
+          <label class="field-label" for="goalTotalInput" id="goalTotalLabel">Số tiền</label>
+          <input id="goalTotalInput" class="input-box tabular" type="text" inputmode="numeric" autocomplete="off" placeholder="0 đ">
         </div>
 
         <div class="field" id="goalInitField">
-          <label class="field-label" for="goalInitInput" id="goalInitLabel">Đã trả ban đầu (tuỳ chọn)</label>
-          <input id="goalInitInput" class="input-box tabular" type="text" inputmode="numeric" autocomplete="off" placeholder="Để trống nếu từ 0">
+          <label class="field-label" for="goalInitInput" id="goalInitLabel">Đã trả</label>
+          <input id="goalInitInput" class="input-box tabular" type="text" inputmode="numeric" autocomplete="off" placeholder="0 đ">
         </div>
 
-        <div class="field" id="goalDueField" style="margin-bottom: 4px;">
-          <label class="field-label" for="goalDueInput">Hạn trả (tùy chọn)</label>
+        <div class="field" id="goalDueField" style="margin-bottom: 2px;">
+          <label class="field-label" for="goalDueInput">Hạn trả</label>
           <div class="goal-due-picker-row">
             <div class="picker-box goal-due-picker">
-              <span id="goalDueDisplay" class="picker-display is-placeholder">Chọn ngày hạn</span>
+              <span id="goalDueDisplay" class="picker-display is-placeholder">Chọn ngày</span>
               <input id="goalDueInput" class="picker-native" type="date" aria-label="Hạn trả">
             </div>
             <button type="button" id="btnClearGoalDue" class="goal-due-clear" aria-label="Xóa hạn trả" style="display:none;">&times;</button>
           </div>
         </div>
 
-        <div id="goalFormError" class="form-error">Vui lòng nhập tên và tổng số tiền lớn hơn 0.</div>
+        <div id="goalFormError" class="form-error">Nhập tên và số tiền lớn hơn 0.</div>
 
         <div class="goal-form-btns">
           <button type="button" id="btnCancelNewGoal" class="goal-cancel-btn">Huỷ</button>
-          <button type="submit" id="btnSaveNewGoal" class="btn-full primary goal-save-btn">Lưu khoản mới</button>
+          <button type="submit" id="btnSaveNewGoal" class="btn-full primary goal-save-btn">Lưu</button>
         </div>
       </form>
     </div>
@@ -3090,7 +3121,7 @@
           disp.classList.remove('is-placeholder');
           if (clearBtn) clearBtn.style.display = 'inline-flex';
         } else {
-          disp.textContent = 'Chọn ngày hạn';
+          disp.textContent = 'Chọn ngày';
           disp.classList.add('is-placeholder');
           if (clearBtn) clearBtn.style.display = 'none';
         }
@@ -3112,11 +3143,11 @@
         var initLbl = document.getElementById('goalInitLabel');
         var initField = document.getElementById('goalInitField');
         var dueField = document.getElementById('goalDueField');
-        if (nameIn) nameIn.placeholder = isGoal ? 'VD: Mua iPhone, Quỹ dự phòng...' : 'VD: Trả góp xe, Mượn bạn...';
-        if (totalLbl) totalLbl.textContent = isGoal ? 'Số tiền mục tiêu (VNĐ)' : 'Tổng số nợ (VNĐ)';
-        if (totalIn) totalIn.placeholder = isGoal ? 'VD: 10.000.000' : 'VD: 5.000.000';
-        if (initLbl) initLbl.textContent = isGoal ? 'Đã có ban đầu (tuỳ chọn)' : 'Đã trả ban đầu (tuỳ chọn)';
-        if (initField) initField.style.marginBottom = isGoal ? '4px' : '';
+        if (nameIn) nameIn.placeholder = isGoal ? 'VD: Mua xe' : 'VD: Sửa xe';
+        if (totalLbl) totalLbl.textContent = 'Số tiền';
+        if (totalIn) totalIn.placeholder = '0 đ';
+        if (initLbl) initLbl.textContent = isGoal ? 'Đã có' : 'Đã trả';
+        if (initField) initField.style.marginBottom = isGoal ? '2px' : '';
         if (dueField) dueField.style.display = isGoal ? 'none' : 'block';
         syncGoalDueDisplay();
       }
