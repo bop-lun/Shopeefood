@@ -398,56 +398,18 @@
       opacity: 1;
     }
 
-    .ring-shimmer {
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      border-radius: 50%;
-      overflow: hidden;
-      pointer-events: none;
-      opacity: 0;
-      -webkit-mask-image: radial-gradient(circle closest-side at 50% 50%, transparent 0%, transparent 59.5%, #000 60.5%, #000 70.9%, transparent 71.9%, transparent 100%);
-      mask-image: radial-gradient(circle closest-side at 50% 50%, transparent 0%, transparent 59.5%, #000 60.5%, #000 70.9%, transparent 71.9%, transparent 100%);
-      transform: translateZ(0);
-      -webkit-backface-visibility: hidden;
-      backface-visibility: hidden;
-    }
-
-    .ring-wrap.is-shimmer .ring-shimmer {
-      opacity: 1;
-    }
-
-    .ring-shimmer-rotor {
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      background: conic-gradient(
-        from 0deg at 50% 50%,
-        rgba(255, 255, 255, 0) 0deg,
-        rgba(255, 255, 255, 0) 295deg,
-        rgba(220, 255, 242, 0.22) 322deg,
-        rgba(255, 255, 255, 0.82) 340deg,
-        rgba(220, 255, 242, 0.25) 352deg,
-        rgba(255, 255, 255, 0) 360deg
-      );
-      transform: rotate(0deg) translateZ(0);
-      -webkit-backface-visibility: hidden;
-      backface-visibility: hidden;
-      will-change: transform;
-    }
-
     .ring-center {
       position: absolute;
       inset: 25px;
-      z-index: 3;
+      z-index: 2;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
       pointer-events: none;
-      background: rgba(255, 255, 255, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.86);
-      box-shadow: inset 0 1px 1.5px rgba(255, 255, 255, 0.92), 0 3px 10px rgba(17, 17, 17, 0.06);
+      background: transparent;
+      border: none;
+      box-shadow: none;
       transform: translateZ(0);
       -webkit-backface-visibility: hidden;
       backface-visibility: hidden;
@@ -467,34 +429,17 @@
       color: #047857;
     }
 
-    @keyframes ringLiquidShimmer {
-      from {
-        transform: rotate(0deg) translateZ(0);
-      }
-      to {
-        transform: rotate(360deg) translateZ(0);
-      }
-    }
-
     @media (prefers-reduced-motion: no-preference) {
       .ring-progress-arc {
-        transition: stroke-dashoffset 600ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms var(--ease-out);
+        transition: stroke-dashoffset 700ms cubic-bezier(0.34, 1.38, 0.64, 1), opacity 220ms var(--ease-out);
       }
 
       .ring-emerald-arc {
-        transition: stroke-dashoffset 600ms cubic-bezier(0.22, 1, 0.36, 1), opacity 360ms cubic-bezier(0.22, 1, 0.36, 1);
+        transition: stroke-dashoffset 700ms cubic-bezier(0.34, 1.38, 0.64, 1), opacity 360ms cubic-bezier(0.22, 1, 0.36, 1);
       }
 
       .ring-tick {
         transition: stroke 250ms cubic-bezier(0.22, 1, 0.36, 1), opacity 250ms cubic-bezier(0.22, 1, 0.36, 1);
-      }
-
-      .ring-shimmer {
-        transition: opacity 360ms cubic-bezier(0.22, 1, 0.36, 1);
-      }
-
-      .ring-wrap.is-shimmer .ring-shimmer-rotor {
-        animation: ringLiquidShimmer 4.5s linear infinite;
       }
 
       .hero-status-pill {
@@ -2696,9 +2641,6 @@
             <circle id="ringProgress" class="ring-progress-arc" cx="70" cy="70" r="46" fill="none" stroke="url(#ringOrangeGrad)" stroke-width="8" stroke-linecap="round" transform="rotate(-90 70 70)" stroke-dasharray="289.03" stroke-dashoffset="289.03" style="opacity:0"></circle>
             <circle id="ringProgressEmerald" class="ring-emerald-arc" cx="70" cy="70" r="46" fill="none" stroke="url(#ringEmeraldGrad)" stroke-width="8.2" stroke-linecap="round" transform="rotate(-90 70 70)" stroke-dasharray="289.03" stroke-dashoffset="289.03" style="opacity:0"></circle>
           </svg>
-          <div id="ringShimmer" class="ring-shimmer" aria-hidden="true">
-            <div class="ring-shimmer-rotor"></div>
-          </div>
           <div class="ring-center">
             <span id="ringPercent" class="ring-pct tabular">0%</span>
           </div>
@@ -3981,7 +3923,6 @@
             ringWrap.classList.toggle('is-overdrive', isOverdrive);
             if (ui.lastGoalMet !== isGoalMet) {
               ui.lastGoalMet = isGoalMet;
-              ringWrap.classList.toggle('is-shimmer', isGoalMet);
               ringWrap.setAttribute('data-tone', isGoalMet ? 'emerald' : 'orange');
             }
           }
