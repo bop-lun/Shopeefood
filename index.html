@@ -740,6 +740,11 @@
       color: #FFFFFF;
     }
 
+    .btn-dark.is-empty,
+    .btn-dark.is-empty:active {
+      opacity: 0.45;
+    }
+
     .btn-secondary {
       background: rgba(255, 255, 255, 0.82);
       -webkit-backdrop-filter: blur(16px) saturate(180%);
@@ -847,7 +852,18 @@
       opacity: 1;
     }
 
+    @keyframes quickDelBump {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      25% { transform: translate3d(-4px, 0, 0); }
+      60% { transform: translate3d(4px, 0, 0); }
+      85% { transform: translate3d(-2px, 0, 0); }
+    }
+
     @media (prefers-reduced-motion: no-preference) {
+      .btn-dark.is-bumped {
+        animation: quickDelBump 240ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
       .quick-strip-drawer {
         transition: grid-template-rows 280ms cubic-bezier(0.22, 1, 0.36, 1),
                     opacity 280ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -3014,6 +3030,7 @@
         quickStripOpen: false,
         tappedQuickAmt: null,
         tappedQuickTimer: null,
+        quickDelBumpTimer: null,
         editingOrderId: null,
         editingExpenseId: null,
         selectedCategory: 'Xăng xe',
@@ -3998,6 +4015,10 @@
 
         // Left Metric Card (Tổng đơn)
         document.getElementById('orderCountBadge').textContent = sum.orderCount + ' đơn';
+        var quickDelBtn = document.getElementById('btnQuickDeleteOrder');
+        if (quickDelBtn) {
+          quickDelBtn.classList.toggle('is-empty', sum.orderCount === 0);
+        }
         animateNumber('avgOrder', document.getElementById('avgPerOrder'), sum.avg, function (v) { return 'TB ' + formatVnd(v) + ' / đơn'; });
         animateNumber('grossAmt', document.getElementById('grossAmount'), sum.gross, formatVnd);
 
@@ -4033,14 +4054,15 @@
         return { orderCount: orders.length, gross: gross, expenseTotal: expTotal, net: gross - expTotal };
       }
 
-      function getLatestOrder() {
+      function getLatestTodayOrder() {
+        var today = getLocalDateStr(new Date());
         var latest = null;
         var latestIdx = -1;
         state.orders.forEach(function (o, idx) {
+          if (String(o.date || '') !== today) return;
           if (!latest) { latest = o; latestIdx = idx; return; }
-          var da = String(o.date || ''), db = String(latest.date || '');
           var ta = String(o.time || ''), tb = String(latest.time || '');
-          if (da > db || (da === db && (ta > tb || (ta === tb && idx > latestIdx)))) {
+          if (ta > tb || (ta === tb && idx > latestIdx)) {
             latest = o;
             latestIdx = idx;
           }
@@ -5356,9 +5378,18 @@
       document.getElementById('btnAddExpense').addEventListener('click', function () { openExpenseSheet(null); });
       document.getElementById('btnQuickDeleteOrder').addEventListener('click', function () {
         flushPendingDeletes();
-        var latest = getLatestOrder();
+        var latest = getLatestTodayOrder();
         if (!latest) {
-          showToast('Chưa có đơn để xoá');
+          var btn = this;
+          btn.classList.remove('is-bumped');
+          void btn.offsetWidth;
+          btn.classList.add('is-bumped');
+          if (ui.quickDelBumpTimer) clearTimeout(ui.quickDelBumpTimer);
+          ui.quickDelBumpTimer = setTimeout(function () {
+            btn.classList.remove('is-bumped');
+            ui.quickDelBumpTimer = null;
+          }, 260);
+          showToast('Hôm nay không còn đơn để xoá');
           return;
         }
         deleteRecord('order', latest.id);
