@@ -675,15 +675,31 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 22px;
       padding: 2px 0 0;
+    }
+
+    .action-dock {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 6px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      transform: translateZ(0);
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
     }
 
     .btn-primary,
     .btn-dark,
     .btn-secondary {
-      width: 56px;
-      height: 56px;
+      width: 48px;
+      height: 48px;
       padding: 0;
       border-radius: 50%;
       flex-shrink: 0;
@@ -696,7 +712,7 @@
       transform: translateZ(0);
       -webkit-backface-visibility: hidden;
       backface-visibility: hidden;
-      transition: transform var(--dur-med) var(--ease-spring), box-shadow var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
+      transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
     }
 
     .action-glyph {
@@ -711,53 +727,53 @@
     }
 
     .action-glyph-op {
-      font-size: 27px;
+      font-size: 24px;
       font-weight: 400;
-      transform: translateY(-1px);
-    }
-
-    .action-glyph-dong {
-      font-size: 22px;
-      font-weight: 500;
       transform: translateY(-0.5px);
     }
 
+    .btn-primary .action-glyph-op {
+      font-size: 26px;
+    }
+
+    .action-glyph-dong {
+      font-size: 19px;
+      font-weight: 500;
+      transform: translateY(1px);
+    }
+
     .btn-primary {
-      background: linear-gradient(145deg, rgba(255, 122, 31, 0.92), rgba(255, 102, 0, 0.86));
-      -webkit-backdrop-filter: blur(14px) saturate(160%);
-      backdrop-filter: blur(14px) saturate(160%);
-      border: 0.5px solid rgba(255, 152, 82, 0.45);
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.48), 0 6px 16px rgba(255, 102, 0, 0.24);
+      width: 52px;
+      height: 52px;
+      background: #FF6600;
+      border: none;
+      box-shadow: 0 4px 12px rgba(255, 102, 0, 0.28);
       color: #FFFFFF;
     }
 
     .btn-dark {
-      background: linear-gradient(145deg, rgba(32, 32, 36, 0.88), rgba(14, 14, 16, 0.92));
-      -webkit-backdrop-filter: blur(14px) saturate(160%);
-      backdrop-filter: blur(14px) saturate(160%);
-      border: 1px solid rgba(0, 0, 0, 0.12);
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.22), 0 6px 16px rgba(0, 0, 0, 0.16);
+      background: #111111;
+      border: none;
+      box-shadow: none;
       color: #FFFFFF;
     }
 
     .btn-dark.is-empty,
     .btn-dark.is-empty:active {
-      opacity: 0.45;
+      opacity: 0.4;
     }
 
     .btn-secondary {
-      background: rgba(255, 255, 255, 0.82);
-      -webkit-backdrop-filter: blur(16px) saturate(180%);
-      backdrop-filter: blur(16px) saturate(180%);
-      border: 1px solid rgba(0, 0, 0, 0.08);
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.95), 0 4px 12px rgba(0, 0, 0, 0.06);
+      background: rgba(0, 0, 0, 0.055);
+      border: 1px solid rgba(0, 0, 0, 0.04);
+      box-shadow: none;
       color: #111111;
     }
 
     .quick-trigger-row {
       display: flex;
       justify-content: center;
-      margin-top: 2px;
+      margin-top: 8px;
     }
 
     .quick-strip-toggle {
@@ -840,7 +856,7 @@
     .btn-primary:active,
     .btn-dark:active,
     .btn-secondary:active {
-      transform: translateZ(0) scale(0.94);
+      transform: translateZ(0) scale(0.92);
       opacity: 0.92;
     }
 
@@ -2704,9 +2720,11 @@
     <!-- 4. Primary Action Row + Expandable Minimalist Typographic Quick Strip -->
     <section class="actions-wrap" aria-label="Thao tác nhanh">
       <div class="action-row">
-        <button type="button" id="btnAddOrder" class="btn-primary" aria-label="Thêm đơn"><span class="action-glyph action-glyph-op" aria-hidden="true">+</span></button>
-        <button type="button" id="btnQuickDeleteOrder" class="btn-dark" aria-label="Xoá đơn nhanh"><span class="action-glyph action-glyph-op" aria-hidden="true">−</span></button>
-        <button type="button" id="btnAddExpense" class="btn-secondary" aria-label="Ghi chi phí"><span class="action-glyph action-glyph-dong" aria-hidden="true">₫</span></button>
+        <div class="action-dock">
+          <button type="button" id="btnQuickDeleteOrder" class="btn-dark" aria-label="Xoá đơn nhanh"><span class="action-glyph action-glyph-op" aria-hidden="true">−</span></button>
+          <button type="button" id="btnAddOrder" class="btn-primary" aria-label="Thêm đơn"><span class="action-glyph action-glyph-op" aria-hidden="true">+</span></button>
+          <button type="button" id="btnAddExpense" class="btn-secondary" aria-label="Ghi chi phí"><span class="action-glyph action-glyph-dong" aria-hidden="true">₫</span></button>
+        </div>
       </div>
       <div class="quick-trigger-row">
         <button type="button" id="quickStripToggle" class="quick-strip-toggle" aria-expanded="false" aria-controls="quickStripDrawer" aria-label="Mở dải nhập đơn nhanh">
