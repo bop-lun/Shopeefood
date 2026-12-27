@@ -357,13 +357,13 @@
     .hero-row {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
     }
 
     .ring-wrap {
       position: relative;
-      width: 104px;
-      height: 104px;
+      width: 112px;
+      height: 112px;
       flex-shrink: 0;
       border-radius: 50%;
       transform: translateZ(0);
@@ -377,42 +377,76 @@
       display: block;
       position: relative;
       z-index: 1;
-      overflow: visible;
-      transform-origin: 60px 60px;
+      overflow: hidden;
       transform: translateZ(0);
       -webkit-backface-visibility: hidden;
       backface-visibility: hidden;
     }
 
-    .ring-progress-arc {
+    .ring-progress-arc,
+    .ring-emerald-arc {
       will-change: stroke-dashoffset, opacity;
     }
 
-    .ring-overdrive-glow {
-      filter: drop-shadow(0 0 4px rgba(0, 255, 153, 0.55));
+    .ring-tick {
+      stroke: rgba(118, 118, 128, 0.18);
+      opacity: 1;
     }
 
-    .ring-overdrive-arc {
-      will-change: stroke-dashoffset, opacity;
+    .ring-tick.is-lit {
+      stroke: #00D67E;
+      opacity: 1;
     }
 
-    .ring-specular-group {
-      transform-box: view-box;
-      transform-origin: 60px 60px;
-      will-change: transform, opacity;
+    .ring-shimmer {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      border-radius: 50%;
+      overflow: hidden;
+      pointer-events: none;
+      opacity: 0;
+      -webkit-mask-image: radial-gradient(circle closest-side at 50% 50%, transparent 0%, transparent 59.5%, #000 60.5%, #000 70.9%, transparent 71.9%, transparent 100%);
+      mask-image: radial-gradient(circle closest-side at 50% 50%, transparent 0%, transparent 59.5%, #000 60.5%, #000 70.9%, transparent 71.9%, transparent 100%);
+      transform: translateZ(0);
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+    }
+
+    .ring-wrap.is-shimmer .ring-shimmer {
+      opacity: 1;
+    }
+
+    .ring-shimmer-rotor {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 0deg at 50% 50%,
+        rgba(255, 255, 255, 0) 0deg,
+        rgba(255, 255, 255, 0) 295deg,
+        rgba(220, 255, 242, 0.22) 322deg,
+        rgba(255, 255, 255, 0.82) 340deg,
+        rgba(220, 255, 242, 0.25) 352deg,
+        rgba(255, 255, 255, 0) 360deg
+      );
+      transform: rotate(0deg) translateZ(0);
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      will-change: transform;
     }
 
     .ring-center {
       position: absolute;
-      inset: 18px;
-      z-index: 2;
+      inset: 25px;
+      z-index: 3;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
       pointer-events: none;
-      background: rgba(255, 255, 255, 0.76);
-      border: 1px solid rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.86);
       box-shadow: inset 0 1px 1.5px rgba(255, 255, 255, 0.92), 0 3px 10px rgba(17, 17, 17, 0.06);
       transform: translateZ(0);
       -webkit-backface-visibility: hidden;
@@ -422,28 +456,45 @@
     .ring-pct {
       position: relative;
       z-index: 2;
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 800;
       letter-spacing: -0.4px;
       color: var(--text);
     }
 
-    .ring-wrap.is-complete .ring-pct {
-      color: #FF5500;
-    }
-
+    .ring-wrap.is-complete .ring-pct,
     .ring-wrap.is-overdrive .ring-pct {
       color: #047857;
     }
 
+    @keyframes ringLiquidShimmer {
+      from {
+        transform: rotate(0deg) translateZ(0);
+      }
+      to {
+        transform: rotate(360deg) translateZ(0);
+      }
+    }
+
     @media (prefers-reduced-motion: no-preference) {
-      .ring-progress-arc,
-      .ring-overdrive-arc {
-        transition: stroke-dashoffset 680ms cubic-bezier(0.34, 1.38, 0.64, 1), opacity 220ms var(--ease-out);
+      .ring-progress-arc {
+        transition: stroke-dashoffset 600ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms var(--ease-out);
       }
 
-      .ring-specular-group {
-        transition: transform 680ms cubic-bezier(0.34, 1.38, 0.64, 1), opacity 220ms var(--ease-out);
+      .ring-emerald-arc {
+        transition: stroke-dashoffset 600ms cubic-bezier(0.22, 1, 0.36, 1), opacity 360ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .ring-tick {
+        transition: stroke 250ms cubic-bezier(0.22, 1, 0.36, 1), opacity 250ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .ring-shimmer {
+        transition: opacity 360ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .ring-wrap.is-shimmer .ring-shimmer-rotor {
+        animation: ringLiquidShimmer 4.5s linear infinite;
       }
 
       .hero-status-pill {
@@ -2394,27 +2445,27 @@
       </div>
       <div class="hero-row">
         <div id="ringWrap" class="ring-wrap" aria-label="Vòng tiến độ mục tiêu">
-          <svg class="ring-svg" width="104" height="104" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <svg class="ring-svg" width="112" height="112" viewBox="0 0 140 140" fill="none" aria-hidden="true">
             <defs>
-              <linearGradient id="ringLiquidGrad" gradientUnits="userSpaceOnUse" x1="60" y1="8" x2="60" y2="112">
+              <linearGradient id="ringOrangeGrad" gradientUnits="userSpaceOnUse" x1="70" y1="20" x2="70" y2="120">
                 <stop offset="0%" stop-color="#FF8533"></stop>
                 <stop offset="100%" stop-color="#FF5500"></stop>
               </linearGradient>
+              <linearGradient id="ringEmeraldGrad" gradientUnits="userSpaceOnUse" x1="70" y1="20" x2="70" y2="120">
+                <stop offset="0%" stop-color="#00D67E"></stop>
+                <stop offset="100%" stop-color="#00FF99"></stop>
+              </linearGradient>
             </defs>
-            <!-- a) Glass Shell Background (r=48, stroke-width=7 + outer rim highlight) -->
-            <circle class="ring-glass-track" cx="60" cy="60" r="48" fill="none" stroke="rgba(118, 118, 128, 0.14)" stroke-width="7"></circle>
-            <circle class="ring-glass-rim" cx="60" cy="60" r="52" fill="none" stroke="rgba(255, 255, 255, 0.65)" stroke-width="1"></circle>
-            <!-- b) Spring Meniscus Orange Liquid (r=48, stroke-width=7) -->
-            <circle id="ringProgress" class="ring-progress-arc" cx="60" cy="60" r="48" fill="none" stroke="url(#ringLiquidGrad)" stroke-width="7" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="301.59" stroke-dashoffset="301.59" style="opacity:0"></circle>
-            <!-- c) Concentric Inline Overdrive Core Arc #00FF99 (r=48, stroke-width=3) -->
-            <g class="ring-overdrive-glow">
-              <circle id="ringOverdrive" class="ring-overdrive-arc" cx="60" cy="60" r="48" fill="none" stroke="#00FF99" stroke-width="3" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="301.59" stroke-dashoffset="301.59" style="opacity:0"></circle>
-            </g>
-            <!-- d) Specular Meniscus Dot synced to active tip -->
-            <g id="ringSpecularGroup" class="ring-specular-group" style="transform: rotate(0.00deg) translateZ(0); opacity: 0;">
-              <circle id="ringSpecularDot" class="ring-specular-dot" cx="60" cy="12" r="1.8" fill="rgba(255, 255, 255, 0.95)"></circle>
-            </g>
+            <!-- Tier 2: Swiss Precision Ticks (36 lines, r=56..61, 10deg intervals from 12h) -->
+            <g id="ringTicks" class="ring-ticks"></g>
+            <!-- Tier 1: Main Progress Ring (r=46, stroke-width=8) -->
+            <circle class="ring-glass-track" cx="70" cy="70" r="46" fill="none" stroke="rgba(118, 118, 128, 0.14)" stroke-width="8"></circle>
+            <circle id="ringProgress" class="ring-progress-arc" cx="70" cy="70" r="46" fill="none" stroke="url(#ringOrangeGrad)" stroke-width="8" stroke-linecap="round" transform="rotate(-90 70 70)" stroke-dasharray="289.03" stroke-dashoffset="289.03" style="opacity:0"></circle>
+            <circle id="ringProgressEmerald" class="ring-emerald-arc" cx="70" cy="70" r="46" fill="none" stroke="url(#ringEmeraldGrad)" stroke-width="8.2" stroke-linecap="round" transform="rotate(-90 70 70)" stroke-dasharray="289.03" stroke-dashoffset="289.03" style="opacity:0"></circle>
           </svg>
+          <div id="ringShimmer" class="ring-shimmer" aria-hidden="true">
+            <div class="ring-shimmer-rotor"></div>
+          </div>
           <div class="ring-center">
             <span id="ringPercent" class="ring-pct tabular">0%</span>
           </div>
@@ -2753,7 +2804,9 @@
 
       var STORAGE_KEY = 'shopeefood_minimal_v1';
       var LEGACY_KEY = 'shopeefood_pro_v2';
-      var RING_CIRCUMFERENCE = 2 * Math.PI * 48; // 301.5928947...
+      var RING_CIRCUMFERENCE = 2 * Math.PI * 46; // 289.0265241...
+      var RING_TICK_COUNT = 36;
+      var ringTickEls = [];
       var SWIPE_WIDTH = 124;
       var TODAY_HISTORY_LIMIT = 6;
       var ANIM_MS = 620;
@@ -2785,7 +2838,9 @@
         todayExpanded: false,
         selectedChartDate: getLocalDateStr(new Date()),
         lastRenderedPct: null,
+        lastActiveTicks: null,
         lastRenderedOverAmount: null,
+        lastGoalMet: null,
         editingOrderId: null,
         editingExpenseId: null,
         selectedCategory: 'Xăng xe',
@@ -3618,66 +3673,112 @@
         showToast('Mục tiêu ' + next.label + ': ' + formatVnd(next.value));
       }
 
-      function updateProgressRing(pct, overAmount) {
-        var pctChanged = ui.lastRenderedPct !== pct;
-        var overChanged = ui.lastRenderedOverAmount !== overAmount;
-        if (!pctChanged && !overChanged) {
-          return;
+      function initRingTicks() {
+        var group = document.getElementById('ringTicks');
+        if (!group) return;
+        group.innerHTML = '';
+        ringTickEls = [];
+        var ns = 'http://www.w3.org/2000/svg';
+        for (var i = 0; i < RING_TICK_COUNT; i++) {
+          var rad = (-90 + i * 10) * Math.PI / 180;
+          var cos = Math.cos(rad);
+          var sin = Math.sin(rad);
+          var line = document.createElementNS(ns, 'line');
+          line.setAttribute('class', 'ring-tick');
+          line.setAttribute('x1', (70 + 56 * cos).toFixed(2));
+          line.setAttribute('y1', (70 + 56 * sin).toFixed(2));
+          line.setAttribute('x2', (70 + 61 * cos).toFixed(2));
+          line.setAttribute('y2', (70 + 61 * sin).toFixed(2));
+          line.setAttribute('stroke-width', '1.5');
+          line.setAttribute('stroke-linecap', 'round');
+          group.appendChild(line);
+          ringTickEls.push(line);
         }
-        ui.lastRenderedPct = pct;
-        ui.lastRenderedOverAmount = overAmount;
+      }
 
+      function updateProgressRing(pct, overAmount) {
         var isComplete = pct === 100;
         var isOverdrive = pct > 100;
+        var isGoalMet = pct >= 100;
+        var activeTicks = isOverdrive
+          ? Math.min(RING_TICK_COUNT, Math.max(1, Math.round(((pct - 100) / 100) * RING_TICK_COUNT)))
+          : 0;
+
+        var pctChanged = ui.lastRenderedPct !== pct;
+        var ticksChanged = ui.lastActiveTicks !== activeTicks;
+        var overChanged = ui.lastRenderedOverAmount !== overAmount;
+        if (!pctChanged && !ticksChanged && !overChanged) {
+          return;
+        }
 
         if (pctChanged) {
+          ui.lastRenderedPct = pct;
           var baseRatio = Math.max(0, Math.min(1, pct / 100));
-          var overPct = isOverdrive ? Math.min(100, pct - 100) : 0;
-          var overRatio = overPct / 100;
+          var dashOffset = (RING_CIRCUMFERENCE * (1 - baseRatio)).toFixed(2);
 
           var ring = document.getElementById('ringProgress');
           if (ring) {
-            ring.style.strokeDashoffset = (RING_CIRCUMFERENCE * (1 - baseRatio)).toFixed(2);
+            ring.style.strokeDashoffset = dashOffset;
             ring.style.opacity = pct > 0 ? '1' : '0';
           }
 
-          var overArc = document.getElementById('ringOverdrive');
-          if (overArc) {
-            overArc.style.strokeDashoffset = (RING_CIRCUMFERENCE * (1 - overRatio)).toFixed(2);
-            overArc.style.opacity = isOverdrive ? '1' : '0';
-          }
-
-          var specGroup = document.getElementById('ringSpecularGroup');
-          if (specGroup) {
-            var angle = isOverdrive ? (360 + overRatio * 360) : (baseRatio * 360);
-            specGroup.style.transform = 'rotate(' + angle.toFixed(2) + 'deg) translateZ(0)';
-            specGroup.style.opacity = pct > 0 ? '1' : '0';
+          var emeraldRing = document.getElementById('ringProgressEmerald');
+          if (emeraldRing) {
+            emeraldRing.style.strokeDashoffset = dashOffset;
+            emeraldRing.style.opacity = isGoalMet ? '1' : '0';
           }
 
           var ringWrap = document.getElementById('ringWrap');
           if (ringWrap) {
             ringWrap.classList.toggle('is-complete', isComplete);
             ringWrap.classList.toggle('is-overdrive', isOverdrive);
+            if (ui.lastGoalMet !== isGoalMet) {
+              ui.lastGoalMet = isGoalMet;
+              ringWrap.classList.toggle('is-shimmer', isGoalMet);
+              ringWrap.setAttribute('data-tone', isGoalMet ? 'emerald' : 'orange');
+            }
           }
         }
 
-        var pill = document.getElementById('heroStatusPill');
-        var pillText = document.getElementById('heroStatusText');
-        if (pill && pillText) {
-          if (isOverdrive && overAmount > 0) {
-            pill.classList.add('is-overdrive');
-            pill.classList.remove('is-complete');
-            pill.setAttribute('aria-hidden', 'false');
-            pillText.textContent = '+' + formatDots(overAmount) + ' đ';
-          } else if (isComplete) {
-            pill.classList.add('is-complete');
-            pill.classList.remove('is-overdrive');
-            pill.setAttribute('aria-hidden', 'false');
-            pillText.textContent = 'Đạt mốc';
-          } else {
-            pill.classList.remove('is-overdrive', 'is-complete');
-            pill.setAttribute('aria-hidden', 'true');
-            pillText.textContent = '';
+        if (ticksChanged) {
+          if (!ringTickEls.length) {
+            initRingTicks();
+          }
+          for (var i = 0; i < ringTickEls.length; i++) {
+            var tick = ringTickEls[i];
+            var shouldLight = i < activeTicks;
+            var isLit = tick.classList.contains('is-lit');
+            if (shouldLight && !isLit) {
+              tick.style.transitionDelay = (i * 12) + 'ms';
+              tick.classList.add('is-lit');
+            } else if (!shouldLight && isLit) {
+              tick.style.transitionDelay = '0ms';
+              tick.classList.remove('is-lit');
+            }
+          }
+          ui.lastActiveTicks = activeTicks;
+        }
+
+        if (pctChanged || overChanged) {
+          ui.lastRenderedOverAmount = overAmount;
+          var pill = document.getElementById('heroStatusPill');
+          var pillText = document.getElementById('heroStatusText');
+          if (pill && pillText) {
+            if (isOverdrive && overAmount > 0) {
+              pill.classList.add('is-overdrive');
+              pill.classList.remove('is-complete');
+              pill.setAttribute('aria-hidden', 'false');
+              pillText.textContent = '+' + formatDots(overAmount) + ' đ';
+            } else if (isComplete) {
+              pill.classList.add('is-complete');
+              pill.classList.remove('is-overdrive');
+              pill.setAttribute('aria-hidden', 'false');
+              pillText.textContent = 'Đạt mốc';
+            } else {
+              pill.classList.remove('is-overdrive', 'is-complete');
+              pill.setAttribute('aria-hidden', 'true');
+              pillText.textContent = '';
+            }
           }
         }
       }
@@ -5144,6 +5245,7 @@
         }
       }, { passive: false });
 
+      initRingTicks();
       bindHistoryGestures();
       renderAll();
 
