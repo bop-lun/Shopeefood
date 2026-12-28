@@ -1114,7 +1114,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 0 2px 10px;
+      padding: 0 2px 8px;
     }
 
     .history-title-stack {
@@ -1128,20 +1128,6 @@
       margin: 0;
     }
 
-    .swipe-hint {
-      font-size: 11px;
-      font-weight: 500;
-      color: var(--text-tertiary);
-      display: none;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .swipe-hint.show {
-      display: block;
-    }
-
     .segmented {
       position: relative;
       display: grid;
@@ -1151,7 +1137,7 @@
       backdrop-filter: blur(14px) saturate(170%);
       border: 1px solid rgba(0, 0, 0, 0.06);
       box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.85), 0 2px 8px rgba(0, 0, 0, 0.03);
-      border-radius: 10px;
+      border-radius: 999px;
       padding: 2px;
       width: 142px;
       flex-shrink: 0;
@@ -1166,7 +1152,7 @@
       height: calc(100% - 4px);
       background: rgba(255, 255, 255, 0.94);
       border: 1px solid rgba(0, 0, 0, 0.04);
-      border-radius: 8px;
+      border-radius: 999px;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08), 0 0.5px 1px rgba(0, 0, 0, 0.04);
       transform: translateX(0%) translateZ(0);
       pointer-events: none;
@@ -1180,6 +1166,7 @@
     .seg-btn {
       position: relative;
       z-index: 1;
+      border-radius: 999px;
       font-size: 12.5px;
       font-weight: 600;
       color: var(--text-secondary);
@@ -1198,8 +1185,8 @@
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       padding: 3px;
-      margin: 0 0 12px;
-      border-radius: 12px;
+      margin: 0 0 10px;
+      border-radius: 999px;
       background: rgba(255, 255, 255, 0.62);
       -webkit-backdrop-filter: blur(14px) saturate(170%);
       backdrop-filter: blur(14px) saturate(170%);
@@ -1214,7 +1201,7 @@
       bottom: 3px;
       left: 3px;
       width: calc((100% - 6px) / 3);
-      border-radius: 9px;
+      border-radius: 999px;
       background: rgba(255, 255, 255, 0.94);
       border: 1px solid rgba(0, 0, 0, 0.04);
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08), 0 0.5px 1px rgba(0, 0, 0, 0.04);
@@ -1235,7 +1222,7 @@
       position: relative;
       z-index: 1;
       height: 30px;
-      border-radius: 9px;
+      border-radius: 999px;
       font-size: 12.5px;
       font-weight: 600;
       color: var(--text-secondary);
@@ -1305,6 +1292,10 @@
       transform: translateZ(0);
       -webkit-backface-visibility: hidden;
       backface-visibility: hidden;
+    }
+
+    .history-group-card.is-single {
+      border-radius: 999px;
     }
 
     /* Swipeable Row inside Grouped Liquid Glass Card */
@@ -1394,10 +1385,14 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 11px 12px 11px 14px;
+      padding: 11px 14px 11px 16px;
       transform: translate3d(0, 0, 0) scale(1);
       touch-action: pan-y;
       cursor: pointer;
+    }
+
+    .history-group-card.is-single .tx-front {
+      padding: 11px 18px 11px 20px;
     }
 
     .tx-wrap.is-swiping-left .tx-front,
@@ -1413,27 +1408,8 @@
     .tx-left {
       display: flex;
       align-items: center;
-      gap: 11px;
       min-width: 0;
       flex: 1;
-    }
-
-    .tx-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      flex-shrink: 0;
-      margin-left: 2px;
-    }
-
-    .tx-dot.order {
-      background: #FF6600;
-      box-shadow: 0 0 0 3.5px rgba(255, 102, 0, 0.14);
-    }
-
-    .tx-dot.expense {
-      background: #111111;
-      box-shadow: 0 0 0 3.5px rgba(17, 17, 17, 0.08);
     }
 
     .tx-info {
@@ -1521,7 +1497,7 @@
     .history-more-btn {
       width: 100%;
       height: 36px;
-      border-radius: 12px;
+      border-radius: 999px;
       background: rgba(255, 255, 255, 0.72);
       -webkit-backdrop-filter: blur(12px);
       backdrop-filter: blur(12px);
@@ -1731,7 +1707,7 @@
     .cat-btn {
       height: 36px;
       padding: 0 6px;
-      border-radius: 10px;
+      border-radius: 999px;
       background: rgba(255, 255, 255, 0.78);
       border: 1px solid rgba(0, 0, 0, 0.06);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 1px 3px rgba(0, 0, 0, 0.04);
@@ -2036,7 +2012,7 @@
     .picker-box {
       position: relative;
       height: 40px;
-      border-radius: 12px;
+      border-radius: 999px;
       border: 1px solid rgba(0, 0, 0, 0.06);
       background: rgba(255, 255, 255, 0.72);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
@@ -2100,7 +2076,7 @@
     .btn-full {
       width: 100%;
       height: 50px;
-      border-radius: 15px;
+      border-radius: 999px;
       font-size: 15.5px;
       font-weight: 700;
       display: flex;
@@ -2155,7 +2131,7 @@
 
     .backup-btn {
       height: 40px;
-      border-radius: 11px;
+      border-radius: 999px;
       background: rgba(255, 255, 255, 0.68);
       border: 0.5px solid rgba(255, 255, 255, 0.86);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88), 0 1px 3px rgba(0, 0, 0, 0.05);
@@ -2195,7 +2171,7 @@
 
     .mini-btn {
       height: 34px;
-      border-radius: 9px;
+      border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
       white-space: nowrap;
@@ -2211,7 +2187,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       background: rgba(118, 118, 128, 0.10);
-      border-radius: 14px;
+      border-radius: 999px;
       padding: 3px;
       margin-bottom: 14px;
     }
@@ -2222,7 +2198,7 @@
       left: 3px;
       width: calc(50% - 3px);
       height: calc(100% - 6px);
-      border-radius: 11px;
+      border-radius: 999px;
       background: rgba(255, 255, 255, 0.92);
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
       transition: transform var(--dur-med) var(--ease-out);
@@ -2237,6 +2213,7 @@
       position: relative;
       z-index: 1;
       height: 34px;
+      border-radius: 999px;
       font-size: 13.5px;
       font-weight: 600;
       color: var(--text-secondary);
@@ -2454,7 +2431,7 @@
     .goal-quick-btn {
       height: 34px;
       padding: 0 12px;
-      border-radius: 11px;
+      border-radius: 999px;
       background: rgba(255, 255, 255, 0.86);
       border: 0.5px solid rgba(0, 0, 0, 0.08);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 2px 6px rgba(0, 0, 0, 0.05);
@@ -2488,7 +2465,7 @@
 
     .goal-chip {
       height: 34px;
-      border-radius: 10px;
+      border-radius: 999px;
       background: rgba(255, 255, 255, 0.86);
       border: 0.5px solid rgba(0, 0, 0, 0.06);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 3px rgba(0, 0, 0, 0.04);
@@ -2516,8 +2493,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 6px 10px;
-      border-radius: 10px;
+      padding: 6px 12px;
+      border-radius: 999px;
       background: rgba(118, 118, 128, 0.07);
       font-size: 12.5px;
     }
@@ -2572,8 +2549,8 @@
 
     .goal-create-form .picker-box {
       height: 36px;
-      border-radius: 10px;
-      padding: 0 10px;
+      border-radius: 999px;
+      padding: 0 12px;
       background: rgba(255, 255, 255, 0.82);
       border: 1px solid rgba(0, 0, 0, 0.06);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
@@ -2615,7 +2592,7 @@
       z-index: 2;
       width: 34px;
       height: 41px;
-      border-radius: 12px;
+      border-radius: 999px;
       background: rgba(118, 118, 128, 0.12);
       color: var(--text-secondary);
       font-size: 17px;
@@ -2639,7 +2616,7 @@
       flex: 1;
       min-width: 0;
       height: 40px;
-      border-radius: 11px;
+      border-radius: 999px;
     }
 
     .goal-due-editor .picker-display {
@@ -2649,7 +2626,7 @@
     .goal-due-editor-btn {
       height: 40px;
       padding: 0 11px;
-      border-radius: 11px;
+      border-radius: 999px;
       font-size: 12.5px;
       font-weight: 700;
       white-space: nowrap;
@@ -3066,7 +3043,6 @@
       <div class="history-head">
         <div class="history-title-stack">
           <h2 class="card-title">Lịch sử</h2>
-          <span id="swipeHint" class="swipe-hint">Vuốt trái xoá · Phải nhân đôi</span>
         </div>
         <div id="segmentedFilter" class="segmented" data-filter="today" role="tablist">
           <div class="seg-indicator"></div>
@@ -4861,7 +4837,6 @@
 
       function renderHistory(opts) {
         var list = document.getElementById('historyList');
-        var hint = document.getElementById('swipeHint');
         var seg = document.getElementById('segmentedFilter');
         var kindBar = document.getElementById('historyKindBar');
         var kindInd = document.getElementById('historyKindIndicator');
@@ -4914,7 +4889,6 @@
           return true;
         });
 
-        hint.classList.toggle('show', filtered.length > 0);
         list.innerHTML = '';
 
         if (filtered.length === 0) {
@@ -4997,10 +4971,9 @@
           gh.appendChild(r);
           dayGroup.appendChild(gh);
 
-          var groupCard = document.createElement('div');
-          groupCard.className = 'history-group-card';
-
           var groupItems = groups[dateKey];
+          var groupCard = document.createElement('div');
+          groupCard.className = 'history-group-card' + (groupItems.length === 1 ? ' is-single' : '');
           groupItems.forEach(function (item, gIdx) {
             var wrap = document.createElement('div');
             wrap.className = 'tx-wrap' +
@@ -5045,10 +5018,6 @@
             var left = document.createElement('div');
             left.className = 'tx-left';
 
-            var dot = document.createElement('span');
-            dot.className = 'tx-dot ' + item.kind;
-            dot.setAttribute('aria-hidden', 'true');
-
             var info = document.createElement('div');
             info.className = 'tx-info';
 
@@ -5079,7 +5048,6 @@
             info.appendChild(titleRow);
             info.appendChild(timeEl);
 
-            left.appendChild(dot);
             left.appendChild(info);
 
             var right = document.createElement('div');
