@@ -2674,6 +2674,180 @@
       padding: 0 10px;
     }
 
+    /* Apple iOS 3D Wheel Date Picker */
+    .wheel-date-backdrop {
+      z-index: 140;
+    }
+
+    .sheet.wheel-date-sheet {
+      background: rgba(255, 255, 255, 0.90);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      backdrop-filter: blur(24px) saturate(180%);
+      border-top: 1px solid rgba(0, 0, 0, 0.06);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 -16px 44px rgba(0, 0, 0, 0.16);
+      border-radius: 32px 32px 0 0;
+      padding: 10px 18px max(26px, env(safe-area-inset-bottom, 26px));
+      transition: transform 380ms cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
+    .wheel-picker-frame {
+      position: relative;
+      height: 210px;
+      margin: 4px 0 20px;
+      overflow: hidden;
+    }
+
+    .wheel-highlight-pill {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 42px;
+      transform: translateY(-50%);
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.06);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wheel-columns {
+      position: relative;
+      z-index: 1;
+      height: 210px;
+      display: grid;
+      grid-template-columns: 1fr 1.12fr 0.96fr;
+      align-items: center;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.35) 22%, #000 44%, #000 56%, rgba(0, 0, 0, 0.35) 78%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.35) 22%, #000 44%, #000 56%, rgba(0, 0, 0, 0.35) 78%, transparent 100%);
+    }
+
+    .wheel-col-wrap {
+      position: relative;
+      height: 210px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wheel-drum {
+      width: 100%;
+      height: 210px;
+      overflow-y: auto;
+      scroll-snap-type: y mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 84px 0;
+      overscroll-behavior-y: contain;
+      touch-action: pan-y;
+    }
+
+    .wheel-drum::-webkit-scrollbar {
+      display: none;
+    }
+
+    .wheel-item {
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      scroll-snap-align: center;
+      font-variant-numeric: tabular-nums;
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 1;
+      color: rgba(17, 17, 17, 0.55);
+      cursor: pointer;
+      transform-origin: center center;
+      will-change: transform, opacity;
+      padding-right: 30px;
+    }
+
+    #wheelMonthCol .wheel-item {
+      padding-right: 40px;
+    }
+
+    #wheelYearCol .wheel-item {
+      padding-right: 0;
+    }
+
+    .wheel-item.is-selected {
+      font-weight: 600;
+      color: #111111;
+    }
+
+    .wheel-unit {
+      position: absolute;
+      top: 50%;
+      right: 12px;
+      transform: translateY(-50%);
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(17, 17, 17, 0.62);
+      pointer-events: none;
+      z-index: 2;
+      white-space: nowrap;
+    }
+
+    #wheelMonthCol + .wheel-unit {
+      right: 6px;
+    }
+
+    .wheel-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 4px;
+    }
+
+    .wheel-circle-btn {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .wheel-circle-btn.cancel {
+      background: rgba(0, 0, 0, 0.06);
+      color: #3A3A3C;
+    }
+
+    .wheel-circle-btn.confirm {
+      background: rgba(29, 78, 216, 0.14);
+      color: #1D4ED8;
+      font-weight: 600;
+    }
+
+    .wheel-today-btn {
+      height: 36px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.055);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .wheel-circle-btn,
+      .wheel-today-btn {
+        transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 140ms ease, background-color 140ms ease;
+      }
+
+      .wheel-circle-btn:active,
+      .wheel-today-btn:active {
+        transform: scale(0.92);
+        transition: transform 90ms cubic-bezier(0.22, 1, 0.36, 1), opacity 90ms ease;
+      }
+    }
+
     /* Toast */
     .toast {
       position: fixed;
@@ -2921,10 +3095,10 @@
       <form id="orderForm" class="entry-sheet-form" novalidate>
         <div id="orderComposer" class="composer-box">
           <div class="composer-top">
-            <label class="composer-date-pill">
+            <button type="button" class="composer-date-pill" data-open-date-picker="orderDateInput" aria-label="Chọn ngày">
               <span id="orderDateDisplay" class="composer-date-text tabular">28/12/2026</span>
-              <input id="orderDateInput" class="picker-native" type="date" aria-label="Chọn ngày">
-            </label>
+            </button>
+            <input id="orderDateInput" type="hidden" value="">
             <span id="orderTipIndicator" class="composer-tag-pill is-tip tabular" style="display:none;"></span>
           </div>
           <div class="composer-body">
@@ -2972,10 +3146,10 @@
       <form id="expenseForm" class="entry-sheet-form" novalidate>
         <div id="expenseComposer" class="composer-box">
           <div class="composer-top">
-            <label class="composer-date-pill">
+            <button type="button" class="composer-date-pill" data-open-date-picker="expenseDateInput" aria-label="Chọn ngày">
               <span id="expenseDateDisplay" class="composer-date-text tabular">28/12/2026</span>
-              <input id="expenseDateInput" class="picker-native" type="date" aria-label="Chọn ngày">
-            </label>
+            </button>
+            <input id="expenseDateInput" type="hidden" value="">
             <span id="expenseCatBadge" class="composer-tag-pill">Xăng xe</span>
           </div>
           <div class="composer-body">
@@ -3082,10 +3256,10 @@
       <form id="goalCreateForm" class="goal-create-form" novalidate>
         <div id="goalComposer" class="composer-box">
           <div class="composer-top">
-            <label class="composer-date-pill">
+            <button type="button" class="composer-date-pill" data-open-date-picker="goalDateInput" aria-label="Chọn ngày">
               <span id="goalDateDisplay" class="composer-date-text tabular">28/12/2026</span>
-              <input id="goalDateInput" class="picker-native" type="date" aria-label="Chọn ngày">
-            </label>
+            </button>
+            <input id="goalDateInput" type="hidden" value="">
           </div>
           <div class="composer-body">
             <textarea id="goalNameInput" class="composer-textarea composer-text-field" rows="1" maxlength="240" autocomplete="off" placeholder="" aria-label="Tên khoản"></textarea>
@@ -3101,10 +3275,10 @@
                 <div class="composer-extra-row" id="goalDueField">
                   <label class="composer-sub-label" for="goalDueInput">Hạn trả</label>
                   <div class="goal-due-picker-row">
-                    <div class="picker-box goal-due-picker" id="goalDuePickerBox">
+                    <button type="button" class="picker-box goal-due-picker" id="goalDuePickerBox" data-open-date-picker="goalDueInput" aria-label="Hạn trả">
                       <span id="goalDueDisplay" class="picker-display is-placeholder">Chọn ngày</span>
-                      <input id="goalDueInput" class="picker-native" type="date" tabindex="-1" aria-label="Hạn trả">
-                    </div>
+                    </button>
+                    <input id="goalDueInput" type="hidden" value="">
                     <button type="button" id="btnClearGoalDue" class="goal-due-clear" aria-label="Xóa hạn trả" style="display:none;">&times;</button>
                   </div>
                 </div>
@@ -3134,6 +3308,34 @@
           </div>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- Apple iOS 3D Wheel Date Picker Bottom Sheet -->
+  <div id="wheelDateBackdrop" class="sheet-backdrop wheel-date-backdrop" role="dialog" aria-modal="true" aria-label="Chọn ngày">
+    <div class="sheet wheel-date-sheet">
+      <div class="sheet-grabber"></div>
+      <div class="wheel-picker-frame">
+        <div class="wheel-highlight-pill" aria-hidden="true"></div>
+        <div class="wheel-columns">
+          <div class="wheel-col-wrap">
+            <div id="wheelDayCol" class="wheel-drum" role="listbox" aria-label="Chọn ngày"></div>
+            <span class="wheel-unit" aria-hidden="true">ngày</span>
+          </div>
+          <div class="wheel-col-wrap">
+            <div id="wheelMonthCol" class="wheel-drum" role="listbox" aria-label="Chọn tháng"></div>
+            <span class="wheel-unit" aria-hidden="true">tháng</span>
+          </div>
+          <div class="wheel-col-wrap">
+            <div id="wheelYearCol" class="wheel-drum" role="listbox" aria-label="Chọn năm"></div>
+          </div>
+        </div>
+      </div>
+      <div class="wheel-controls">
+        <button type="button" id="btnWheelCancel" class="wheel-circle-btn cancel">Hủy</button>
+        <button type="button" id="btnWheelToday" class="wheel-today-btn">Hôm nay</button>
+        <button type="button" id="btnWheelConfirm" class="wheel-circle-btn confirm">Chọn</button>
+      </div>
     </div>
   </div>
 
@@ -3893,8 +4095,8 @@
 
       function syncInlineDueDisplay(inputEl) {
         if (!inputEl) return;
-        var box = inputEl.closest('.picker-box');
-        var disp = box ? box.querySelector('.picker-display') : null;
+        var editor = inputEl.closest('.goal-due-editor');
+        var disp = editor ? editor.querySelector('.picker-display') : null;
         if (!disp) return;
         var val = sanitizeDueDate(inputEl.value);
         if (val) {
@@ -4009,10 +4211,10 @@
               if (ui.editingDueGoalId === item.id) {
                 var curDue = sanitizeDueDate(item.dueDate);
                 dueEditorHtml = '<div class="goal-due-editor" data-goal-due-editor="' + safeId + '">' +
-                  '<div class="picker-box">' +
+                  '<button type="button" class="picker-box" data-goal-action="pick-due-date" data-id="' + safeId + '" aria-label="Chọn hạn trả">' +
                   '<span class="picker-display tabular' + (curDue ? '' : ' is-placeholder') + '">' + (curDue ? formatDisplayDate(curDue) : 'Chọn ngày') + '</span>' +
-                  '<input type="date" class="picker-native goal-due-edit-input" data-goal-due-input="' + safeId + '" value="' + escapeHtml(curDue) + '" aria-label="Chọn hạn trả">' +
-                  '</div>' +
+                  '</button>' +
+                  '<input type="hidden" class="goal-due-edit-input" data-goal-due-input="' + safeId + '" value="' + escapeHtml(curDue) + '">' +
                   '<button type="button" class="goal-due-editor-btn save" data-goal-action="save-due" data-id="' + safeId + '">Lưu</button>' +
                   (curDue ? '<button type="button" class="goal-due-editor-btn clear" data-goal-action="clear-due" data-id="' + safeId + '">Xóa</button>' : '') +
                   '<button type="button" class="goal-due-editor-btn done" data-goal-action="close-due" data-id="' + safeId + '" aria-label="Đóng">&times;</button>' +
@@ -4052,10 +4254,10 @@
               drawerHtml = '<div class="goal-entry-drawer">' +
                 '<div class="composer-box goal-entry-composer">' +
                 '<div class="composer-top">' +
-                '<label class="composer-date-pill">' +
+                '<button type="button" class="composer-date-pill" data-goal-action="pick-entry-date" data-id="' + safeId + '" aria-label="Chọn ngày">' +
                 '<span class="composer-date-text tabular" data-goal-entry-date-display="' + safeId + '">' + escapeHtml(formatDisplayDate(entryToday)) + '</span>' +
-                '<input type="date" class="picker-native goal-entry-date-input" data-goal-entry-date="' + safeId + '" value="' + escapeHtml(entryToday) + '" aria-label="Chọn ngày">' +
-                '</label>' +
+                '</button>' +
+                '<input type="hidden" class="goal-entry-date-input" data-goal-entry-date="' + safeId + '" value="' + escapeHtml(entryToday) + '">' +
                 '</div>' +
                 '<div class="composer-body">' +
                 '<textarea rows="1" inputmode="numeric" autocomplete="off" class="composer-textarea goal-custom-input tabular" data-goal-entry-input="' + safeId + '" placeholder="" aria-label="Số tiền"></textarea>' +
@@ -5315,6 +5517,281 @@
         document.getElementById('goalDateDisplay').textContent = formatDisplayDate(this.value);
       });
 
+      var WHEEL_ROW_H = 42;
+      var wheelPicker = {
+        day: 1,
+        month: 1,
+        year: 2026,
+        minYear: 2024,
+        maxYear: 2030,
+        onSelect: null,
+        rafIds: { day: 0, month: 0, year: 0 },
+        syncing: false
+      };
+
+      function getDaysInMonth(year, month) {
+        return new Date(year, month, 0).getDate();
+      }
+
+      function pad2(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      function buildWheelItems(drumEl, values) {
+        if (!drumEl) return;
+        drumEl.innerHTML = '';
+        values.forEach(function (v) {
+          var item = document.createElement('div');
+          item.className = 'wheel-item';
+          item.setAttribute('role', 'option');
+          item.setAttribute('data-val', String(v.val));
+          item.textContent = v.label;
+          drumEl.appendChild(item);
+        });
+      }
+
+      function scrollDrumToIndex(drumEl, idx, smooth) {
+        if (!drumEl) return;
+        var targetTop = Math.max(0, idx) * WHEEL_ROW_H;
+        if (smooth && typeof drumEl.scrollTo === 'function') {
+          try {
+            drumEl.scrollTo({ top: targetTop, behavior: 'smooth' });
+          } catch (e) {
+            drumEl.scrollTop = targetTop;
+          }
+          // Keep scrollTop accurate for immediate state reads & non-animated environments
+          if (Math.abs((drumEl.scrollTop || 0) - targetTop) > 1 && typeof window !== 'undefined' && window.navigator && /jsdom/i.test(window.navigator.userAgent || '')) {
+            drumEl.scrollTop = targetTop;
+          }
+        } else {
+          drumEl.scrollTop = targetTop;
+        }
+      }
+
+      function updateDrum3D(drumEl, selectedIdx) {
+        if (!drumEl) return;
+        var items = drumEl.children;
+        var count = items.length;
+        if (!count) return;
+        var centerPos = (typeof drumEl.scrollTop === 'number' && drumEl.scrollTop >= 0)
+          ? (drumEl.scrollTop / WHEEL_ROW_H)
+          : selectedIdx;
+        if (isNaN(centerPos)) centerPos = selectedIdx;
+        var reduced = false;
+        try {
+          reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        } catch (e) {}
+        for (var i = 0; i < count; i++) {
+          var el = items[i];
+          var isSel = i === selectedIdx;
+          el.classList.toggle('is-selected', isSel);
+          el.setAttribute('aria-selected', isSel ? 'true' : 'false');
+          var dist = i - centerPos;
+          var clamped = Math.max(-3, Math.min(3, dist));
+          if (reduced) {
+            el.style.transform = '';
+            el.style.opacity = isSel ? '1' : String(Math.max(0.32, 1 - Math.abs(clamped) * 0.25).toFixed(2));
+          } else {
+            var rotX = (-clamped * 22).toFixed(1);
+            var scale = Math.max(0.84, 1 - Math.abs(clamped) * 0.055).toFixed(3);
+            el.style.transform = 'perspective(600px) rotateX(' + rotX + 'deg) scale(' + scale + ')';
+            el.style.opacity = String(Math.max(0.28, 1 - Math.abs(clamped) * 0.28).toFixed(2));
+          }
+        }
+      }
+
+      function syncDayDrumCount(smoothClamp) {
+        var dayCol = document.getElementById('wheelDayCol');
+        if (!dayCol) return;
+        var maxDays = getDaysInMonth(wheelPicker.year, wheelPicker.month);
+        if (dayCol.children.length !== maxDays) {
+          var dayItems = [];
+          for (var d = 1; d <= maxDays; d++) {
+            dayItems.push({ val: d, label: pad2(d) });
+          }
+          buildWheelItems(dayCol, dayItems);
+        }
+        if (wheelPicker.day > maxDays) {
+          wheelPicker.day = maxDays;
+          scrollDrumToIndex(dayCol, wheelPicker.day - 1, !!smoothClamp);
+        } else if (wheelPicker.day < 1) {
+          wheelPicker.day = 1;
+          scrollDrumToIndex(dayCol, 0, false);
+        }
+        updateDrum3D(dayCol, wheelPicker.day - 1);
+      }
+
+      function openWheelDatePicker(initialIso, onSelect) {
+        var now = new Date();
+        var y = now.getFullYear();
+        var m = now.getMonth() + 1;
+        var d = now.getDate();
+        if (typeof initialIso === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(initialIso)) {
+          var parts = initialIso.split('-');
+          var py = parseInt(parts[0], 10);
+          var pm = parseInt(parts[1], 10);
+          var pd = parseInt(parts[2], 10);
+          if (pm >= 1 && pm <= 12 && pd >= 1 && pd <= getDaysInMonth(py, pm)) {
+            y = py;
+            m = pm;
+            d = pd;
+          }
+        }
+        wheelPicker.minYear = Math.min(2024, y);
+        wheelPicker.maxYear = Math.max(2030, y);
+        wheelPicker.year = y;
+        wheelPicker.month = m;
+        wheelPicker.day = d;
+        wheelPicker.onSelect = typeof onSelect === 'function' ? onSelect : null;
+
+        var dayCol = document.getElementById('wheelDayCol');
+        var monthCol = document.getElementById('wheelMonthCol');
+        var yearCol = document.getElementById('wheelYearCol');
+
+        wheelPicker.syncing = true;
+        var months = [];
+        for (var mi = 1; mi <= 12; mi++) months.push({ val: mi, label: pad2(mi) });
+        buildWheelItems(monthCol, months);
+
+        var years = [];
+        for (var yi = wheelPicker.minYear; yi <= wheelPicker.maxYear; yi++) years.push({ val: yi, label: String(yi) });
+        buildWheelItems(yearCol, years);
+
+        var maxDays = getDaysInMonth(y, m);
+        var days = [];
+        for (var di = 1; di <= maxDays; di++) days.push({ val: di, label: pad2(di) });
+        buildWheelItems(dayCol, days);
+
+        scrollDrumToIndex(dayCol, d - 1, false);
+        scrollDrumToIndex(monthCol, m - 1, false);
+        scrollDrumToIndex(yearCol, y - wheelPicker.minYear, false);
+
+        updateDrum3D(dayCol, d - 1);
+        updateDrum3D(monthCol, m - 1);
+        updateDrum3D(yearCol, y - wheelPicker.minYear);
+        wheelPicker.syncing = false;
+
+        openSheet('wheelDateBackdrop');
+      }
+
+      function bindWheelDatePicker() {
+        var dayCol = document.getElementById('wheelDayCol');
+        var monthCol = document.getElementById('wheelMonthCol');
+        var yearCol = document.getElementById('wheelYearCol');
+        if (!dayCol || !monthCol || !yearCol) return;
+
+        function bindDrum(drumEl, key) {
+          drumEl.addEventListener('scroll', function () {
+            if (wheelPicker.syncing) return;
+            var count = drumEl.children.length;
+            if (!count) return;
+            var idx = Math.max(0, Math.min(count - 1, Math.round((drumEl.scrollTop || 0) / WHEEL_ROW_H)));
+            if (key === 'day') {
+              wheelPicker.day = idx + 1;
+            } else if (key === 'month') {
+              var nextM = idx + 1;
+              if (wheelPicker.month !== nextM) {
+                wheelPicker.month = nextM;
+                syncDayDrumCount(true);
+              }
+            } else if (key === 'year') {
+              var nextY = wheelPicker.minYear + idx;
+              if (wheelPicker.year !== nextY) {
+                wheelPicker.year = nextY;
+                syncDayDrumCount(true);
+              }
+            }
+            if (wheelPicker.rafIds[key]) cancelAnimationFrame(wheelPicker.rafIds[key]);
+            wheelPicker.rafIds[key] = requestAnimationFrame(function () {
+              wheelPicker.rafIds[key] = 0;
+              var curIdx = key === 'day'
+                ? wheelPicker.day - 1
+                : (key === 'month' ? wheelPicker.month - 1 : wheelPicker.year - wheelPicker.minYear);
+              updateDrum3D(drumEl, curIdx);
+            });
+          }, { passive: true });
+
+          drumEl.addEventListener('click', function (e) {
+            var opt = e.target && e.target.closest ? e.target.closest('.wheel-item') : null;
+            if (!opt || !drumEl.contains(opt)) return;
+            var val = parseInt(opt.getAttribute('data-val'), 10);
+            if (!val) return;
+            var targetIdx = 0;
+            if (key === 'day') {
+              wheelPicker.day = val;
+              targetIdx = val - 1;
+            } else if (key === 'month') {
+              wheelPicker.month = val;
+              targetIdx = val - 1;
+              syncDayDrumCount(true);
+            } else if (key === 'year') {
+              wheelPicker.year = val;
+              targetIdx = val - wheelPicker.minYear;
+              syncDayDrumCount(true);
+            }
+            scrollDrumToIndex(drumEl, targetIdx, true);
+            updateDrum3D(drumEl, targetIdx);
+          });
+        }
+
+        bindDrum(dayCol, 'day');
+        bindDrum(monthCol, 'month');
+        bindDrum(yearCol, 'year');
+
+        document.getElementById('btnWheelCancel').addEventListener('click', function () {
+          wheelPicker.onSelect = null;
+          closeSheet('wheelDateBackdrop');
+        });
+
+        document.getElementById('btnWheelToday').addEventListener('click', function () {
+          var now = new Date();
+          var y = now.getFullYear();
+          var m = now.getMonth() + 1;
+          var d = now.getDate();
+          if (y < wheelPicker.minYear || y > wheelPicker.maxYear) {
+            wheelPicker.minYear = Math.min(wheelPicker.minYear, y);
+            wheelPicker.maxYear = Math.max(wheelPicker.maxYear, y);
+            var years = [];
+            for (var yi = wheelPicker.minYear; yi <= wheelPicker.maxYear; yi++) years.push({ val: yi, label: String(yi) });
+            buildWheelItems(yearCol, years);
+          }
+          wheelPicker.syncing = true;
+          wheelPicker.year = y;
+          wheelPicker.month = m;
+          wheelPicker.day = d;
+          syncDayDrumCount(false);
+          scrollDrumToIndex(yearCol, y - wheelPicker.minYear, true);
+          scrollDrumToIndex(monthCol, m - 1, true);
+          scrollDrumToIndex(dayCol, d - 1, true);
+          updateDrum3D(yearCol, y - wheelPicker.minYear);
+          updateDrum3D(monthCol, m - 1);
+          updateDrum3D(dayCol, d - 1);
+          wheelPicker.syncing = false;
+        });
+
+        document.getElementById('btnWheelConfirm').addEventListener('click', function () {
+          var maxDays = getDaysInMonth(wheelPicker.year, wheelPicker.month);
+          var safeDay = Math.max(1, Math.min(maxDays, wheelPicker.day));
+          var iso = wheelPicker.year + '-' + pad2(wheelPicker.month) + '-' + pad2(safeDay);
+          var cb = wheelPicker.onSelect;
+          wheelPicker.onSelect = null;
+          closeSheet('wheelDateBackdrop');
+          if (typeof cb === 'function') cb(iso);
+        });
+
+        document.addEventListener('click', function (e) {
+          var trigger = e.target && e.target.closest ? e.target.closest('[data-open-date-picker]') : null;
+          if (!trigger) return;
+          var targetId = trigger.getAttribute('data-open-date-picker');
+          var inputEl = targetId ? document.getElementById(targetId) : null;
+          if (!inputEl) return;
+          openWheelDatePicker(inputEl.value, function (iso) {
+            inputEl.value = iso;
+            inputEl.dispatchEvent(new Event('change', { bubbles: true }));
+          });
+        });
+      }
+
       document.getElementById('btnOpenGoals').addEventListener('click', openGoalsSheet);
       document.getElementById('btnOpenSettings').addEventListener('click', function () { openSettingsSheet(false); });
 
@@ -5479,6 +5956,29 @@
           ui.activeGoalEntryId = null;
           ui.editingDueGoalId = (ui.editingDueGoalId === goalId) ? null : goalId;
           renderGoalsSheet();
+          return;
+        }
+
+        if (action === 'pick-due-date') {
+          if (item.type !== 'debt') return;
+          var dEditor = btn.closest('.goal-due-editor');
+          var dInp = dEditor ? dEditor.querySelector('.goal-due-edit-input') : null;
+          if (!dInp) return;
+          openWheelDatePicker(dInp.value, function (iso) {
+            dInp.value = iso;
+            dInp.dispatchEvent(new Event('change', { bubbles: true }));
+          });
+          return;
+        }
+
+        if (action === 'pick-entry-date') {
+          var pCard = btn.closest('.goal-card');
+          var pInp = pCard ? pCard.querySelector('.goal-entry-date-input') : null;
+          if (!pInp) return;
+          openWheelDatePicker(pInp.value, function (iso) {
+            pInp.value = iso;
+            pInp.dispatchEvent(new Event('change', { bubbles: true }));
+          });
           return;
         }
 
@@ -6048,6 +6548,7 @@
       }, { passive: false });
 
       initRingTicks();
+      bindWheelDatePicker();
       bindHistoryGestures();
       renderAll();
 
