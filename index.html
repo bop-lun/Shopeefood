@@ -57,17 +57,34 @@
       padding: 0;
       background-color: var(--bg);
       color: var(--text);
-      font-family: "Coolvetica", -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif;
       font-size: 15px;
       line-height: 1.4;
       -webkit-font-smoothing: antialiased;
       font-synthesis: none;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
       min-height: 100dvh;
       overflow-x: clip;
       touch-action: manipulation;
     }
 
-    .tabular {
+    .tabular,
+    .header-sub,
+    .tx-time,
+    .date-group-meta,
+    .goal-hist-meta,
+    .goal-saved-time,
+    .composer-date-text,
+    .ring-pct,
+    .hero-amount,
+    .metric-value,
+    .metric-badge,
+    .goal-pct,
+    .goal-primary,
+    .goal-secondary,
+    .goal-due-pill {
       font-variant-numeric: tabular-nums;
     }
 
@@ -80,29 +97,56 @@
       padding: 0;
       margin: 0;
       touch-action: manipulation;
-      transition: transform var(--dur-med) var(--ease-spring), background-color var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
     }
 
-    button:active {
-      transform: scale(0.96);
-      opacity: 0.9;
+    @media (prefers-reduced-motion: no-preference) {
+      button {
+        transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
+      }
+
+      button:active {
+        transform: scale(0.90);
+        transition: transform 90ms cubic-bezier(0.22, 1, 0.36, 1), opacity 90ms ease;
+        opacity: 0.92;
+      }
+
+      .app {
+        transition: transform 380ms cubic-bezier(0.32, 0.72, 0, 1), border-radius 380ms cubic-bezier(0.32, 0.72, 0, 1);
+      }
     }
 
-    input {
+    input,
+    textarea {
       font-family: inherit;
       font-size: 16px;
       color: var(--text);
       touch-action: manipulation;
+      -webkit-user-select: text;
+      user-select: text;
+      -webkit-touch-callout: default;
     }
 
     .app {
       max-width: 460px;
       margin: 0 auto;
       min-height: 100dvh;
+      background-color: var(--bg);
       padding: max(14px, env(safe-area-inset-top, 14px)) 16px max(28px, env(safe-area-inset-bottom, 28px));
       display: flex;
       flex-direction: column;
       gap: 12px;
+      transform-origin: center top;
+      transform: scale(1) translateZ(0);
+      border-radius: 0;
+    }
+
+    body.sheet-open .app {
+      transform: scale(0.96) translateZ(0);
+      border-radius: 20px;
+      overflow: clip;
     }
 
     .card {
@@ -130,7 +174,7 @@
       margin: 0;
       font-size: 32px;
       font-weight: 800;
-      letter-spacing: -0.6px;
+      letter-spacing: -0.025em;
       line-height: 1.1;
       color: var(--text);
     }
@@ -154,11 +198,11 @@
     .settings-btn {
       position: relative;
       height: 38px;
-      background: rgba(255, 255, 255, 0.68);
-      -webkit-backdrop-filter: blur(16px) saturate(180%);
-      backdrop-filter: blur(16px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.82);
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.95), 0 4px 12px rgba(0, 0, 0, 0.05);
+      background: rgba(255, 255, 255, 0.72);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 4px 12px rgba(0, 0, 0, 0.05);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -167,7 +211,7 @@
       transform: translateZ(0);
       -webkit-backface-visibility: hidden;
       backface-visibility: hidden;
-      transition: transform var(--dur-med) var(--ease-spring), box-shadow var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
+      transition: transform 280ms var(--ease-spring), box-shadow var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
     }
 
     .goal-hdr-btn {
@@ -409,7 +453,7 @@
     .hero-amount {
       font-size: clamp(24px, 7vw, 30px);
       font-weight: 800;
-      letter-spacing: -0.7px;
+      letter-spacing: -0.025em;
       line-height: 1.1;
       color: var(--text);
       white-space: nowrap;
@@ -688,10 +732,10 @@
       padding: 6px 8px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.78);
-      -webkit-backdrop-filter: blur(16px);
-      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      backdrop-filter: blur(20px) saturate(180%);
       border: 1px solid rgba(0, 0, 0, 0.06);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.85);
       transform: translateZ(0);
       -webkit-backface-visibility: hidden;
       backface-visibility: hidden;
@@ -714,7 +758,6 @@
       transform: translateZ(0);
       -webkit-backface-visibility: hidden;
       backface-visibility: hidden;
-      transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
     }
 
     .action-glyph {
@@ -855,29 +898,46 @@
       backface-visibility: hidden;
     }
 
-    .btn-primary:active,
-    .btn-dark:active,
-    .btn-secondary:active {
-      transform: translateZ(0) scale(0.92);
-      opacity: 0.92;
+    @keyframes quickDelBump {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      20% { transform: translate3d(-3px, 0, 0); }
+      45% { transform: translate3d(3px, 0, 0); }
+      70% { transform: translate3d(-3px, 0, 0); }
+      88% { transform: translate3d(2px, 0, 0); }
     }
 
     .chip-btn:active,
     .chip-btn.is-tapped {
       background: rgba(255, 102, 0, 0.14);
       color: #FF6600;
-      transform: translateZ(0) scale(0.94);
+      transform: translateZ(0) scale(0.90);
       opacity: 1;
     }
 
-    @keyframes quickDelBump {
-      0%, 100% { transform: translate3d(0, 0, 0); }
-      25% { transform: translate3d(-4px, 0, 0); }
-      60% { transform: translate3d(4px, 0, 0); }
-      85% { transform: translate3d(-2px, 0, 0); }
-    }
-
     @media (prefers-reduced-motion: no-preference) {
+      .btn-primary,
+      .btn-dark,
+      .btn-secondary {
+        transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
+      }
+
+      .btn-primary:active,
+      .btn-dark:active,
+      .btn-secondary:active {
+        transform: translateZ(0) scale(0.90);
+        transition: transform 90ms cubic-bezier(0.22, 1, 0.36, 1), opacity 90ms ease;
+        opacity: 0.92;
+      }
+
+      #btnAddOrder .action-glyph-op {
+        transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      #btnAddOrder:active .action-glyph-op,
+      #btnAddOrder.is-spinning .action-glyph-op {
+        transform: translateY(-0.5px) rotate(90deg);
+      }
+
       .btn-dark.is-bumped {
         animation: quickDelBump 240ms cubic-bezier(0.22, 1, 0.36, 1);
       }
@@ -1571,12 +1631,12 @@
       max-height: 92dvh;
       overflow-y: auto;
       background: rgba(255, 255, 255, 0.84);
-      -webkit-backdrop-filter: blur(28px) saturate(180%);
-      backdrop-filter: blur(28px) saturate(180%);
-      border-top: 1px solid rgba(255, 255, 255, 0.75);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82), 0 -16px 44px rgba(0, 0, 0, 0.14);
-      border-radius: 28px 28px 0 0;
-      padding: 10px 18px max(26px, env(safe-area-inset-bottom, 26px));
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      backdrop-filter: blur(20px) saturate(180%);
+      border-top: 1px solid rgba(0, 0, 0, 0.06);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 -16px 44px rgba(0, 0, 0, 0.14);
+      border-radius: 36px 36px 0 0;
+      padding: 10px 12px max(24px, env(safe-area-inset-bottom, 24px));
       transform: translate3d(0, 104%, 0);
       -webkit-backface-visibility: hidden;
       backface-visibility: hidden;
@@ -1593,21 +1653,22 @@
       height: 4.5px;
       border-radius: 999px;
       background: rgba(60, 60, 67, 0.22);
-      margin: 0 auto 14px;
+      margin: 0 auto 12px;
     }
 
     .sheet-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 18px;
+      padding: 0 6px;
+      margin-bottom: 14px;
     }
 
     .sheet-title {
       margin: 0;
       font-size: 19px;
       font-weight: 800;
-      letter-spacing: -0.3px;
+      letter-spacing: -0.025em;
       color: var(--text);
     }
 
@@ -1615,9 +1676,9 @@
       width: 32px;
       height: 32px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.66);
-      border: 0.5px solid rgba(255, 255, 255, 0.86);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88), 0 2px 6px rgba(0, 0, 0, 0.05);
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 2px 6px rgba(0, 0, 0, 0.05);
       color: var(--text-secondary);
       font-size: 19px;
       display: flex;
@@ -1668,17 +1729,17 @@
     }
 
     .cat-btn {
-      height: 38px;
+      height: 36px;
       padding: 0 6px;
-      border-radius: 11px;
-      background: rgba(255, 255, 255, 0.72);
-      border: 0.5px solid rgba(255, 255, 255, 0.88);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 3px rgba(0, 0, 0, 0.05);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 1px 3px rgba(0, 0, 0, 0.04);
       color: var(--text-secondary);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       white-space: nowrap;
-      transition: transform var(--dur-med) var(--ease-spring), background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
+      transition: transform 280ms var(--ease-spring), background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
     }
 
     .cat-btn.active {
@@ -1689,104 +1750,296 @@
       box-shadow: 0 3px 8px rgba(17, 17, 17, 0.18);
     }
 
+    /* Unified Entry Sheet & Auto-Growing Composer Box */
     .sheet.entry-sheet {
-      min-height: 430px;
+      min-height: 280px;
       max-height: 88dvh;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      padding: 10px 18px max(24px, env(safe-area-inset-bottom, 24px));
-    }
-
-    .entry-sheet .sheet-grabber {
-      margin: 0 auto 14px;
-    }
-
-    .entry-sheet .sheet-head {
-      margin-bottom: 16px;
-    }
-
-    .entry-sheet .sheet-title {
-      font-size: 19px;
-    }
-
-    .entry-sheet .sheet-close {
-      width: 32px;
-      height: 32px;
-      font-size: 19px;
+      padding: 10px 12px max(24px, env(safe-area-inset-bottom, 24px));
     }
 
     .entry-sheet-form {
       flex: 1;
       display: flex;
       flex-direction: column;
+      justify-content: flex-end;
+      gap: 10px;
     }
 
-    .entry-sheet .field {
-      margin-bottom: 14px;
+    .composer-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px 14px 10px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.78);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 8px 24px rgba(0, 0, 0, 0.05);
     }
 
-    .entry-sheet .field-label {
-      font-size: 12.5px;
-      margin-bottom: 6px;
+    .goal-entry-composer {
+      margin-top: 12px;
+      background: rgba(255, 255, 255, 0.84);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
     }
 
-    .entry-sheet .input-box {
-      height: 48px;
-      border-radius: 14px;
-      padding: 0 14px;
+    .composer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 22px;
+    }
+
+    .composer-date-pill {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      margin-left: -8px;
+      border-radius: 999px;
+      background: transparent;
+      overflow: hidden;
+    }
+
+    .composer-date-text {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: rgba(0, 0, 0, 0.42);
+      font-variant-numeric: tabular-nums;
+      pointer-events: none;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .composer-tag-pill {
+      display: inline-flex;
+      align-items: center;
+      height: 20px;
+      padding: 0 8px;
+      border-radius: 999px;
+      background: rgba(118, 118, 128, 0.10);
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .composer-tag-pill.is-tip {
+      background: rgba(255, 102, 0, 0.12);
+      color: #D95300;
+    }
+
+    .composer-body {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .composer-textarea {
+      width: 100%;
+      min-height: 28px;
+      max-height: 160px;
+      overflow-y: auto;
+      resize: none;
+      background: transparent;
+      border: none;
+      outline: none;
+      padding: 0;
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: -0.015em;
+      color: var(--text);
+      font-family: inherit;
+    }
+
+    .composer-textarea.composer-text-field {
       font-size: 16.5px;
-      background: rgba(118, 118, 128, 0.08);
-      border: 1px solid rgba(0, 0, 0, 0.06);
-      box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.02);
+      font-weight: 600;
+      letter-spacing: -0.01em;
     }
 
-    .entry-sheet .dt-grid {
+    .composer-amount-row {
+      display: flex;
+      align-items: center;
       gap: 10px;
+      padding-top: 6px;
+      border-top: 0.5px solid rgba(60, 60, 67, 0.10);
     }
 
-    .entry-sheet .dt-grid .field {
-      margin-bottom: 0;
+    .composer-sub-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(0, 0, 0, 0.48);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
-    .entry-sheet .picker-box {
-      height: 48px;
-      border-radius: 14px;
-      background: rgba(118, 118, 128, 0.08);
-      border: 1px solid rgba(0, 0, 0, 0.06);
-      box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.02);
+    .composer-clean-input {
+      width: 100%;
+      min-width: 0;
+      height: 30px;
+      padding: 0;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
     }
 
-    .entry-sheet .picker-display {
-      font-size: 16px;
-    }
-
-    .entry-sheet .sheet-actions {
-      margin-top: auto;
-      padding-top: 16px;
-      gap: 9px;
-    }
-
-    .entry-sheet .btn-full {
-      height: 48px;
-      border-radius: 14px;
-      font-size: 15.5px;
-    }
-
-    /* Custom iOS-Safe Date & Time Pickers */
-    .dt-grid {
+    .composer-extra {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate3d(0, 4px, 0);
+    }
+
+    .composer-extra.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .composer-extra-inner {
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    .composer-extra-content {
+      margin-top: 2px;
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: rgba(118, 118, 128, 0.07);
+      border: 0.5px solid rgba(0, 0, 0, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .composer-extra-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 10px;
     }
 
+    .composer-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 4px;
+    }
+
+    .composer-controls-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .composer-plus-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(118, 118, 128, 0.10);
+      border: 0.5px solid rgba(0, 0, 0, 0.05);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .composer-plus-icon {
+      display: block;
+      transform: rotate(0deg) translateZ(0);
+    }
+
+    .composer-plus-btn.is-open {
+      background: rgba(17, 17, 17, 0.10);
+    }
+
+    .composer-plus-btn.is-open .composer-plus-icon {
+      transform: rotate(45deg) translateZ(0);
+    }
+
+    .composer-cancel-link {
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 999px;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .composer-send-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #1D4ED8;
+      color: #DBEAFE;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.28);
+    }
+
+    .composer-send-arrow {
+      display: block;
+      transform: translate3d(0, 0, 0);
+      opacity: 1;
+    }
+
+    @keyframes arrowLaunch {
+      0% { transform: translate3d(0, 0, 0); opacity: 1; }
+      42% { transform: translate3d(0, -14px, 0); opacity: 0; }
+      43% { transform: translate3d(0, 14px, 0); opacity: 0; }
+      100% { transform: translate3d(0, 0, 0); opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .composer-extra {
+        transition: grid-template-rows 280ms cubic-bezier(0.22, 1, 0.36, 1),
+                    opacity 240ms cubic-bezier(0.22, 1, 0.36, 1),
+                    transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .composer-plus-icon {
+        transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .composer-send-btn.is-launching .composer-send-arrow {
+        animation: arrowLaunch 420ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+    }
+
+    .composer-box .form-error {
+      margin-top: 2px;
+    }
+
+    /* Custom iOS-Safe Date Pickers */
     .picker-box {
       position: relative;
-      height: 50px;
-      border-radius: 14px;
+      height: 40px;
+      border-radius: 12px;
       border: 1px solid rgba(0, 0, 0, 0.06);
-      background: rgba(118, 118, 128, 0.08);
-      box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.02);
+      background: rgba(255, 255, 255, 0.72);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1958,7 +2211,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       background: rgba(118, 118, 128, 0.10);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 3px;
       margin-bottom: 14px;
     }
@@ -1969,7 +2222,7 @@
       left: 3px;
       width: calc(50% - 3px);
       height: calc(100% - 6px);
-      border-radius: 9.5px;
+      border-radius: 11px;
       background: rgba(255, 255, 255, 0.92);
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
       transition: transform var(--dur-med) var(--ease-out);
@@ -2189,6 +2442,15 @@
       color: var(--text-secondary);
     }
 
+    .goal-saved-time {
+      margin-top: 2px;
+      font-size: 11px;
+      font-weight: 500;
+      color: rgba(0, 0, 0, 0.42);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.25;
+    }
+
     .goal-quick-btn {
       height: 34px;
       padding: 0 12px;
@@ -2225,39 +2487,14 @@
     }
 
     .goal-chip {
-      height: 35px;
+      height: 34px;
       border-radius: 10px;
-      background: rgba(255, 255, 255, 0.82);
-      border: 0.5px solid rgba(255, 255, 255, 0.92);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 1px 3px rgba(0, 0, 0, 0.05);
+      background: rgba(255, 255, 255, 0.86);
+      border: 0.5px solid rgba(0, 0, 0, 0.06);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 3px rgba(0, 0, 0, 0.04);
       color: var(--text);
       font-size: 12.5px;
       font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .goal-custom-row {
-      display: flex;
-      gap: 8px;
-    }
-
-    .goal-custom-input {
-      height: 42px;
-      font-size: 16px;
-      flex: 1;
-      min-width: 0;
-    }
-
-    .goal-custom-save {
-      height: 42px;
-      padding: 0 16px;
-      border-radius: 12px;
-      background: var(--accent);
-      color: #FFFFFF;
-      font-size: 13.5px;
-      font-weight: 700;
-      box-shadow: 0 4px 12px rgba(255, 102, 0, 0.24);
-      flex-shrink: 0;
       white-space: nowrap;
     }
 
@@ -2322,11 +2559,10 @@
 
     .goal-create-form {
       display: none;
-      margin-top: 8px;
-      padding: 12px;
-      border-radius: 16px;
+      margin-top: 10px;
+      padding: 0;
+      border: none;
       background: transparent;
-      border: 1px solid rgba(0, 0, 0, 0.06);
       box-shadow: none;
     }
 
@@ -2334,103 +2570,13 @@
       display: block;
     }
 
-    .goal-type-switch {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .goal-type-btn {
-      height: 40px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.72);
-      border: 0.5px solid rgba(255, 255, 255, 0.88);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 3px rgba(0, 0, 0, 0.04);
-      color: var(--text-secondary);
-      font-size: 13.5px;
-      font-weight: 600;
-    }
-
-    .goal-type-btn.active {
-      background: #111111;
-      border-color: #111111;
-      color: #FFFFFF;
-      font-weight: 700;
-    }
-
-    .goal-create-form .field {
-      margin-bottom: 8px;
-    }
-
-    .goal-form-row2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .goal-form-row2 .field {
-      min-width: 0;
-      margin-bottom: 0;
-    }
-
-    .goal-form-row2 .field.is-debt-expanded {
-      grid-column: 1 / -1;
-      margin-top: 2px;
-    }
-
-    .goal-init-toggle {
-      display: inline-flex;
-      align-items: center;
-      margin-top: 7px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.58);
-      border: 0.5px solid rgba(0, 0, 0, 0.06);
-      color: var(--text-secondary);
-      font-size: 12px;
-      font-weight: 700;
-      line-height: 1.3;
-    }
-
-    .goal-create-form .field-label {
-      font-size: 12px;
-      margin-bottom: 4px;
-    }
-
-    .goal-create-form .input-box {
-      height: 41px;
-      border-radius: 12px;
-      padding: 0 12px;
-      font-size: 16px;
-      background: rgba(255, 255, 255, 0.72);
-      -webkit-backdrop-filter: blur(12px);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(0, 0, 0, 0.06);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
-    }
-
-    .goal-create-form .input-box:focus {
-      border-color: var(--accent);
-      background: rgba(255, 255, 255, 0.96);
-      box-shadow: 0 0 0 3px rgba(255, 102, 0, 0.14);
-    }
-
     .goal-create-form .picker-box {
-      height: 41px;
-      border-radius: 12px;
+      height: 36px;
+      border-radius: 10px;
       padding: 0 10px;
-      background: rgba(255, 255, 255, 0.72);
-      -webkit-backdrop-filter: blur(12px);
-      backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.82);
       border: 1px solid rgba(0, 0, 0, 0.06);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
-    }
-
-    .goal-create-form .picker-box:focus-within {
-      border-color: var(--accent);
-      background: rgba(255, 255, 255, 0.96);
-      box-shadow: 0 0 0 3px rgba(255, 102, 0, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
     }
 
     .goal-create-form .picker-box.has-value {
@@ -2438,37 +2584,11 @@
     }
 
     .goal-create-form .picker-display {
-      font-size: 14.5px;
+      font-size: 13.5px;
     }
 
     .goal-create-form .picker-display.is-placeholder {
-      font-size: 14px;
-    }
-
-    .goal-form-btns {
-      display: grid;
-      grid-template-columns: 1fr 1.35fr;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .goal-cancel-btn {
-      height: 41px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.68);
-      -webkit-backdrop-filter: blur(12px);
-      backdrop-filter: blur(12px);
-      border: 0.5px solid rgba(255, 255, 255, 0.88);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 1px 4px rgba(0, 0, 0, 0.05);
-      color: var(--text-secondary);
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    .goal-create-form .goal-save-btn {
-      height: 41px;
-      border-radius: 12px;
-      font-size: 14px;
+      font-size: 13px;
     }
 
     .goal-due-picker-row {
@@ -2799,38 +2919,44 @@
         <button type="button" class="sheet-close" data-close-sheet="orderSheetBackdrop" aria-label="Đóng">&times;</button>
       </div>
       <form id="orderForm" class="entry-sheet-form" novalidate>
-        <div class="field">
-          <label class="field-label" for="orderBaseInput">Tiền ship cơ bản (VNĐ)</label>
-          <input id="orderBaseInput" class="input-box tabular" type="text" inputmode="numeric" autocomplete="off" placeholder="">
-          <div id="orderFormError" class="form-error">Vui lòng nhập tiền ship hợp lệ.</div>
-        </div>
-
-        <div class="field">
-          <label class="field-label" for="orderTipInput">Tip khách (tùy chọn)</label>
-          <input id="orderTipInput" class="input-box tabular" type="text" inputmode="numeric" autocomplete="off" placeholder="">
-        </div>
-
-        <div class="dt-grid">
-          <div class="field">
-            <span class="field-label">Ngày</span>
-            <div class="picker-box">
-              <span id="orderDateDisplay" class="picker-display tabular">24/12/2026</span>
+        <div id="orderComposer" class="composer-box">
+          <div class="composer-top">
+            <label class="composer-date-pill">
+              <span id="orderDateDisplay" class="composer-date-text tabular">28/12/2026</span>
               <input id="orderDateInput" class="picker-native" type="date" aria-label="Chọn ngày">
+            </label>
+            <span id="orderTipIndicator" class="composer-tag-pill is-tip tabular" style="display:none;"></span>
+          </div>
+          <div class="composer-body">
+            <textarea id="orderBaseInput" class="composer-textarea tabular" rows="1" inputmode="numeric" autocomplete="off" placeholder="" aria-label="Tiền ship cơ bản"></textarea>
+            <div id="orderFormError" class="form-error">Vui lòng nhập tiền ship hợp lệ.</div>
+          </div>
+          <div id="orderTipDrawer" class="composer-extra" aria-hidden="true">
+            <div class="composer-extra-inner">
+              <div class="composer-extra-content">
+                <div class="composer-extra-row">
+                  <label class="composer-sub-label" for="orderTipInput">Tiền tip (VNĐ)</label>
+                  <input id="orderTipInput" class="composer-clean-input tabular" type="text" inputmode="numeric" autocomplete="off" placeholder="">
+                </div>
+              </div>
             </div>
           </div>
-          <div class="field">
-            <span class="field-label">Giờ</span>
-            <div class="picker-box">
-              <span id="orderTimeDisplay" class="picker-display tabular">00:00</span>
-              <input id="orderTimeInput" class="picker-native" type="time" aria-label="Chọn giờ">
-            </div>
+          <div class="composer-controls">
+            <button type="button" id="btnOrderToggleTip" class="composer-plus-btn" aria-expanded="false" aria-controls="orderTipDrawer" aria-label="Thêm tiền tip">
+              <svg class="composer-plus-icon" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+                <line x1="9" y1="3.5" x2="9" y2="14.5"></line>
+                <line x1="3.5" y1="9" x2="14.5" y2="9"></line>
+              </svg>
+            </button>
+            <button type="submit" id="btnOrderSend" class="composer-send-btn" aria-label="Lưu đơn">
+              <svg class="composer-send-arrow" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="9" y1="14" x2="9" y2="4.5"></line>
+                <polyline points="4.75 8.5 9 4.25 13.25 8.5"></polyline>
+              </svg>
+            </button>
           </div>
         </div>
-
-        <div class="sheet-actions">
-          <button type="submit" class="btn-full primary">Lưu đơn</button>
-          <button type="button" id="btnDeleteOrder" class="btn-full danger-outline" style="display:none;">Xóa đơn</button>
-        </div>
+        <button type="button" id="btnDeleteOrder" class="btn-full danger-outline" style="display:none;">Xóa đơn</button>
       </form>
     </div>
   </div>
@@ -2844,43 +2970,46 @@
         <button type="button" class="sheet-close" data-close-sheet="expenseSheetBackdrop" aria-label="Đóng">&times;</button>
       </div>
       <form id="expenseForm" class="entry-sheet-form" novalidate>
-        <div class="field">
-          <span class="field-label">Loại chi phí</span>
-          <div class="cat-grid" id="expenseCatGrid">
-            <button type="button" class="cat-btn active" data-cat="Xăng xe">Xăng xe</button>
-            <button type="button" class="cat-btn" data-cat="Gửi xe">Gửi xe</button>
-            <button type="button" class="cat-btn" data-cat="Ăn uống">Ăn uống</button>
-            <button type="button" class="cat-btn" data-cat="Khác">Khác</button>
-          </div>
-        </div>
-
-        <div class="field">
-          <label class="field-label" for="expenseAmountInput">Số tiền (VNĐ)</label>
-          <input id="expenseAmountInput" class="input-box tabular" type="text" inputmode="numeric" autocomplete="off" placeholder="">
-          <div id="expenseFormError" class="form-error">Vui lòng nhập số tiền hợp lệ.</div>
-        </div>
-
-        <div class="dt-grid">
-          <div class="field">
-            <span class="field-label">Ngày</span>
-            <div class="picker-box">
-              <span id="expenseDateDisplay" class="picker-display tabular">24/12/2026</span>
+        <div id="expenseComposer" class="composer-box">
+          <div class="composer-top">
+            <label class="composer-date-pill">
+              <span id="expenseDateDisplay" class="composer-date-text tabular">28/12/2026</span>
               <input id="expenseDateInput" class="picker-native" type="date" aria-label="Chọn ngày">
+            </label>
+            <span id="expenseCatBadge" class="composer-tag-pill">Xăng xe</span>
+          </div>
+          <div class="composer-body">
+            <textarea id="expenseAmountInput" class="composer-textarea tabular" rows="1" inputmode="numeric" autocomplete="off" placeholder="" aria-label="Số tiền chi phí"></textarea>
+            <div id="expenseFormError" class="form-error">Vui lòng nhập số tiền hợp lệ.</div>
+          </div>
+          <div id="expenseCatDrawer" class="composer-extra" aria-hidden="true">
+            <div class="composer-extra-inner">
+              <div class="composer-extra-content">
+                <div class="cat-grid" id="expenseCatGrid">
+                  <button type="button" class="cat-btn active" data-cat="Xăng xe">Xăng xe</button>
+                  <button type="button" class="cat-btn" data-cat="Gửi xe">Gửi xe</button>
+                  <button type="button" class="cat-btn" data-cat="Ăn uống">Ăn uống</button>
+                  <button type="button" class="cat-btn" data-cat="Khác">Khác</button>
+                </div>
+              </div>
             </div>
           </div>
-          <div class="field">
-            <span class="field-label">Giờ</span>
-            <div class="picker-box">
-              <span id="expenseTimeDisplay" class="picker-display tabular">00:00</span>
-              <input id="expenseTimeInput" class="picker-native" type="time" aria-label="Chọn giờ">
-            </div>
+          <div class="composer-controls">
+            <button type="button" id="btnExpenseToggleCat" class="composer-plus-btn" aria-expanded="false" aria-controls="expenseCatDrawer" aria-label="Chọn loại chi phí">
+              <svg class="composer-plus-icon" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+                <line x1="9" y1="3.5" x2="9" y2="14.5"></line>
+                <line x1="3.5" y1="9" x2="14.5" y2="9"></line>
+              </svg>
+            </button>
+            <button type="submit" id="btnExpenseSend" class="composer-send-btn" aria-label="Lưu chi phí">
+              <svg class="composer-send-arrow" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="9" y1="14" x2="9" y2="4.5"></line>
+                <polyline points="4.75 8.5 9 4.25 13.25 8.5"></polyline>
+              </svg>
+            </button>
           </div>
         </div>
-
-        <div class="sheet-actions">
-          <button type="submit" class="btn-full primary">Lưu chi phí</button>
-          <button type="button" id="btnDeleteExpense" class="btn-full danger-outline" style="display:none;">Xóa chi phí</button>
-        </div>
+        <button type="button" id="btnDeleteExpense" class="btn-full danger-outline" style="display:none;">Xóa chi phí</button>
       </form>
     </div>
   </div>
@@ -2951,46 +3080,58 @@
       <button type="button" id="btnToggleGoalForm" class="btn-full goal-add-trigger">+ Thêm khoản mới</button>
 
       <form id="goalCreateForm" class="goal-create-form" novalidate>
-        <div class="goal-type-switch">
-          <button type="button" class="goal-type-btn active" data-goal-form-type="debt">Trả nợ</button>
-          <button type="button" class="goal-type-btn" data-goal-form-type="goal">Mục tiêu</button>
-        </div>
-
-        <div class="field">
-          <label class="field-label" for="goalNameInput">Tên</label>
-          <input id="goalNameInput" class="input-box" type="text" maxlength="48" autocomplete="off" placeholder="">
-        </div>
-
-        <div class="goal-form-row2" id="goalFormRow2">
-          <div class="field">
-            <label class="field-label" for="goalTotalInput" id="goalTotalLabel">Số tiền</label>
-            <input id="goalTotalInput" class="input-box tabular" type="text" inputmode="numeric" autocomplete="off" placeholder="">
+        <div id="goalComposer" class="composer-box">
+          <div class="composer-top">
+            <label class="composer-date-pill">
+              <span id="goalDateDisplay" class="composer-date-text tabular">28/12/2026</span>
+              <input id="goalDateInput" class="picker-native" type="date" aria-label="Chọn ngày">
+            </label>
           </div>
-
-          <div class="field" id="goalDueField">
-            <label class="field-label" for="goalDueInput">Hạn trả</label>
-            <div class="goal-due-picker-row">
-              <div class="picker-box goal-due-picker" id="goalDuePickerBox">
-                <span id="goalDueDisplay" class="picker-display is-placeholder">Chọn ngày</span>
-                <input id="goalDueInput" class="picker-native" type="date" tabindex="-1" aria-label="Hạn trả">
+          <div class="composer-body">
+            <textarea id="goalNameInput" class="composer-textarea composer-text-field" rows="1" maxlength="240" autocomplete="off" placeholder="" aria-label="Tên khoản"></textarea>
+            <div class="composer-amount-row">
+              <label class="composer-sub-label" for="goalTotalInput" id="goalTotalLabel">Số tiền</label>
+              <input id="goalTotalInput" class="composer-clean-input tabular" type="text" inputmode="numeric" autocomplete="off" placeholder="">
+            </div>
+            <div id="goalFormError" class="form-error">Nhập tên và số tiền lớn hơn 0.</div>
+          </div>
+          <div id="goalExtraDrawer" class="composer-extra" aria-hidden="true">
+            <div class="composer-extra-inner">
+              <div class="composer-extra-content">
+                <div class="composer-extra-row" id="goalDueField">
+                  <label class="composer-sub-label" for="goalDueInput">Hạn trả</label>
+                  <div class="goal-due-picker-row">
+                    <div class="picker-box goal-due-picker" id="goalDuePickerBox">
+                      <span id="goalDueDisplay" class="picker-display is-placeholder">Chọn ngày</span>
+                      <input id="goalDueInput" class="picker-native" type="date" tabindex="-1" aria-label="Hạn trả">
+                    </div>
+                    <button type="button" id="btnClearGoalDue" class="goal-due-clear" aria-label="Xóa hạn trả" style="display:none;">&times;</button>
+                  </div>
+                </div>
+                <div class="composer-extra-row" id="goalInitField">
+                  <label class="composer-sub-label" for="goalInitInput" id="goalInitLabel">Đã trả</label>
+                  <input id="goalInitInput" class="composer-clean-input tabular" type="text" inputmode="numeric" autocomplete="off" placeholder="">
+                </div>
               </div>
-              <button type="button" id="btnClearGoalDue" class="goal-due-clear" aria-label="Xóa hạn trả" style="display:none;">&times;</button>
             </div>
           </div>
-
-          <div class="field" id="goalInitField">
-            <label class="field-label" for="goalInitInput" id="goalInitLabel">Đã trả</label>
-            <input id="goalInitInput" class="input-box tabular" type="text" inputmode="numeric" autocomplete="off" placeholder="">
+          <div class="composer-controls">
+            <div class="composer-controls-left">
+              <button type="button" id="btnGoalToggleExtra" class="composer-plus-btn" aria-expanded="false" aria-controls="goalExtraDrawer" aria-label="Tuỳ chọn thêm">
+                <svg class="composer-plus-icon" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+                  <line x1="9" y1="3.5" x2="9" y2="14.5"></line>
+                  <line x1="3.5" y1="9" x2="14.5" y2="9"></line>
+                </svg>
+              </button>
+              <button type="button" id="btnCancelNewGoal" class="composer-cancel-link">Huỷ</button>
+            </div>
+            <button type="submit" id="btnSaveNewGoal" class="composer-send-btn" aria-label="Lưu">
+              <svg class="composer-send-arrow" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="9" y1="14" x2="9" y2="4.5"></line>
+                <polyline points="4.75 8.5 9 4.25 13.25 8.5"></polyline>
+              </svg>
+            </button>
           </div>
-        </div>
-
-        <button type="button" id="btnToggleDebtInit" class="goal-init-toggle">+ Đã trả sẵn</button>
-
-        <div id="goalFormError" class="form-error">Nhập tên và số tiền lớn hơn 0.</div>
-
-        <div class="goal-form-btns">
-          <button type="button" id="btnCancelNewGoal" class="goal-cancel-btn">Huỷ</button>
-          <button type="submit" id="btnSaveNewGoal" class="btn-full primary goal-save-btn">Lưu</button>
         </div>
       </form>
     </div>
@@ -3053,6 +3194,11 @@
         tappedQuickAmt: null,
         tappedQuickTimer: null,
         quickDelBumpTimer: null,
+        addSpinTimer: null,
+        orderTipOpen: false,
+        expenseCatOpen: false,
+        goalExtraOpen: false,
+        goalEntryChipsOpen: true,
         editingOrderId: null,
         editingExpenseId: null,
         selectedCategory: 'Xăng xe',
@@ -3060,8 +3206,6 @@
         activeGoalEntryId: null,
         editingDueGoalId: null,
         goalFormOpen: false,
-        goalFormType: 'debt',
-        debtInitExpanded: false,
         armedGoalDeleteId: null,
         armedGoalDeleteTimer: null,
         pendingImport: null,
@@ -3197,7 +3341,7 @@
         var dailyGoal = Number(rs.dailyGoal);
         var jpyRate = Number(rs.jpyRate);
         var cleanOrders = Array.isArray(s.orders) ? s.orders.map(function (o) {
-          return {
+          var item = {
             id: (o && o.id) ? String(o.id) : makeId('o'),
             base: Math.max(0, Math.round(Number(o && o.base) || 0)),
             bonus: Math.max(0, Math.round(Number(o && o.bonus) || 0)),
@@ -3205,39 +3349,55 @@
             date: (o && /^\d{4}-\d{2}-\d{2}$/.test(o.date)) ? o.date : getLocalDateStr(new Date()),
             time: (o && /^\d{2}:\d{2}$/.test(o.time)) ? o.time : getLocalTimeStr(new Date())
           };
+          if (o && Number(o.timestamp) > 0 && isFinite(Number(o.timestamp))) {
+            item.timestamp = Math.round(Number(o.timestamp));
+          }
+          return item;
         }) : [];
         var cleanExpenses = Array.isArray(s.expenses) ? s.expenses.map(function (e) {
-          return {
+          var item = {
             id: (e && e.id) ? String(e.id) : makeId('e'),
             category: (e && e.category) ? String(e.category) : 'Khác',
             amount: Math.max(0, Math.round(Number(e && e.amount) || 0)),
             date: (e && /^\d{4}-\d{2}-\d{2}$/.test(e.date)) ? e.date : getLocalDateStr(new Date()),
             time: (e && /^\d{2}:\d{2}$/.test(e.time)) ? e.time : getLocalTimeStr(new Date())
           };
+          if (e && Number(e.timestamp) > 0 && isFinite(Number(e.timestamp))) {
+            item.timestamp = Math.round(Number(e.timestamp));
+          }
+          return item;
         }) : [];
         var cleanGoals = Array.isArray(s.goals) ? s.goals.filter(function (g) {
           return g && typeof g === 'object' && Number(g.total) > 0 && isFinite(Number(g.total));
         }).map(function (g) {
           var gType = g.type === 'goal' ? 'goal' : 'debt';
           var rawPaid = g.paid !== undefined ? g.paid : g.saved;
+          var createdTs = (Number(g.createdAt) > 0 && isFinite(Number(g.createdAt))) ? Math.round(Number(g.createdAt)) : Date.now();
+          var createdDt = new Date(createdTs);
           var cleanHistory = Array.isArray(g.history) ? g.history.filter(function (h) {
             return h && typeof h === 'object' && Number(h.amount) > 0 && isFinite(Number(h.amount));
           }).slice(0, 50).map(function (h) {
-            return {
+            var entry = {
               id: h.id ? String(h.id) : makeId('gh'),
               amount: Math.max(1, Math.round(Number(h.amount))),
               date: /^\d{4}-\d{2}-\d{2}$/.test(h.date) ? h.date : getLocalDateStr(new Date()),
               time: /^\d{2}:\d{2}$/.test(h.time) ? h.time : getLocalTimeStr(new Date())
             };
+            if (Number(h.timestamp) > 0 && isFinite(Number(h.timestamp))) {
+              entry.timestamp = Math.round(Number(h.timestamp));
+            }
+            return entry;
           }) : [];
           return {
             id: g.id ? String(g.id) : makeId('g'),
             type: gType,
-            name: String(g.name || '').trim().slice(0, 48) || (gType === 'goal' ? 'Mục tiêu' : 'Khoản nợ'),
+            name: String(g.name || '').trim().slice(0, 240) || (gType === 'goal' ? 'Mục tiêu' : 'Khoản nợ'),
             total: Math.max(1, Math.round(Number(g.total) || 0)),
             paid: Math.max(0, Math.round(Number(rawPaid) || 0)),
             dueDate: gType === 'debt' ? sanitizeDueDate(g.dueDate) : '',
-            createdAt: (Number(g.createdAt) > 0 && isFinite(Number(g.createdAt))) ? Math.round(Number(g.createdAt)) : Date.now(),
+            createdAt: createdTs,
+            createdDate: (typeof g.createdDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(g.createdDate)) ? g.createdDate : getLocalDateStr(createdDt),
+            createdTime: (typeof g.createdTime === 'string' && /^\d{2}:\d{2}$/.test(g.createdTime)) ? g.createdTime : getLocalTimeStr(createdDt),
             history: cleanHistory
           };
         }) : [];
@@ -3400,6 +3560,68 @@
         inputEl.addEventListener('input', function () {
           formatMoneyInputLive(inputEl);
         });
+      }
+
+      function autoGrowTextarea(el) {
+        if (!el) return;
+        el.style.height = 'auto';
+        var h = el.scrollHeight || 28;
+        el.style.height = Math.min(Math.max(h, 28), 160) + 'px';
+      }
+
+      function triggerSendArrowLaunch(btn) {
+        if (!btn) return;
+        btn.classList.remove('is-launching');
+        void btn.offsetWidth;
+        btn.classList.add('is-launching');
+        setTimeout(function () {
+          btn.classList.remove('is-launching');
+        }, 450);
+      }
+
+      function syncSheetDepthState() {
+        document.body.classList.toggle('sheet-open', !!document.querySelector('.sheet-backdrop.open'));
+      }
+
+      function setComposerExtraOpen(btnId, drawerId, open) {
+        var btn = document.getElementById(btnId);
+        var drawer = document.getElementById(drawerId);
+        var isOpen = !!open;
+        if (btn) {
+          btn.classList.toggle('is-open', isOpen);
+          btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        }
+        if (drawer) {
+          drawer.classList.toggle('is-open', isOpen);
+          drawer.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+        }
+      }
+
+      function syncOrderTipIndicator() {
+        var el = document.getElementById('orderTipIndicator');
+        var tipIn = document.getElementById('orderTipInput');
+        if (!el || !tipIn) return;
+        var tip = parseFormattedInt(tipIn.value);
+        if (tip > 0) {
+          el.textContent = '+Tip ' + formatVnd(tip);
+          el.style.display = 'inline-flex';
+        } else {
+          el.textContent = '';
+          el.style.display = 'none';
+        }
+      }
+
+      function syncExpenseCatBadge() {
+        var badge = document.getElementById('expenseCatBadge');
+        if (badge) badge.textContent = ui.selectedCategory || 'Xăng xe';
+      }
+
+      function formatGoalSavedTime(item) {
+        if (!item) return '';
+        var dt = (Number(item.createdAt) > 0 && isFinite(Number(item.createdAt))) ? new Date(Number(item.createdAt)) : new Date();
+        var d = (typeof item.createdDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(item.createdDate)) ? item.createdDate : getLocalDateStr(dt);
+        var t = (typeof item.createdTime === 'string' && /^\d{2}:\d{2}$/.test(item.createdTime)) ? item.createdTime : getLocalTimeStr(dt);
+        return 'Lưu ' + formatDisplayDate(d) + ' · ' + t;
       }
 
       function showToast(msg, undoCb) {
@@ -3710,37 +3932,22 @@
         if (!form || !trigger) return;
         trigger.style.display = ui.goalFormOpen ? 'none' : 'flex';
         form.classList.toggle('show', ui.goalFormOpen);
-        var isGoal = ui.goalFormType === 'goal';
-        document.querySelectorAll('[data-goal-form-type]').forEach(function (b) {
-          b.classList.toggle('active', b.getAttribute('data-goal-form-type') === ui.goalFormType);
-        });
+        var isGoal = ui.goalTab === 'goal';
         var nameIn = document.getElementById('goalNameInput');
         var totalLbl = document.getElementById('goalTotalLabel');
         var totalIn = document.getElementById('goalTotalInput');
         var initLbl = document.getElementById('goalInitLabel');
         var initIn = document.getElementById('goalInitInput');
-        var initField = document.getElementById('goalInitField');
         var dueField = document.getElementById('goalDueField');
-        var toggleDebtInit = document.getElementById('btnToggleDebtInit');
         if (nameIn) nameIn.placeholder = '';
         if (totalLbl) totalLbl.textContent = 'Số tiền';
         if (totalIn) totalIn.placeholder = '';
         if (initLbl) initLbl.textContent = isGoal ? 'Đã có' : 'Đã trả';
         if (initIn) initIn.placeholder = '';
-        if (dueField) dueField.style.display = isGoal ? 'none' : 'block';
-        if (initField) {
-          if (isGoal) {
-            initField.style.display = 'block';
-            initField.classList.remove('is-debt-expanded');
-          } else {
-            initField.style.display = ui.debtInitExpanded ? 'block' : 'none';
-            initField.classList.toggle('is-debt-expanded', !!ui.debtInitExpanded);
-          }
-        }
-        if (toggleDebtInit) {
-          toggleDebtInit.style.display = (!isGoal && !ui.debtInitExpanded) ? 'inline-flex' : 'none';
-        }
+        if (dueField) dueField.style.display = isGoal ? 'none' : 'flex';
+        setComposerExtraOpen('btnGoalToggleExtra', 'goalExtraDrawer', !!ui.goalExtraOpen);
         syncGoalDueDisplay();
+        if (ui.goalFormOpen && nameIn) autoGrowTextarea(nameIn);
       }
 
       function renderGoalsSheet() {
@@ -3832,17 +4039,35 @@
                     var shortDate = /^\d{4}-\d{2}-\d{2}$/.test(h.date) ? (h.date.slice(8, 10) + '/' + h.date.slice(5, 7)) : h.date;
                     return '<div class="goal-hist-row">' +
                       '<div class="tabular"><span class="goal-hist-amt">+' + formatVnd(h.amount) + '</span>' +
-                      '<span class="goal-hist-meta">' + escapeHtml(shortDate + ' ' + h.time) + '</span></div>' +
+                      '<span class="goal-hist-meta tabular">' + escapeHtml(shortDate + ' · ' + h.time) + '</span></div>' +
                       '<button type="button" class="goal-hist-del" data-goal-action="delete-history" data-id="' + safeId + '" data-hid="' + escapeHtml(h.id) + '" aria-label="Xóa lần nhập">&times;</button>' +
                       '</div>';
                   }).join('') +
                   '</div>';
               }
+              var entryToday = getLocalDateStr(new Date());
+              var chipsOpen = !!ui.goalEntryChipsOpen;
+              var plusSvg = '<svg class="composer-plus-icon" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><line x1="9" y1="3.5" x2="9" y2="14.5"></line><line x1="3.5" y1="9" x2="14.5" y2="9"></line></svg>';
+              var arrowSvg = '<svg class="composer-send-arrow" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="9" y1="14" x2="9" y2="4.5"></line><polyline points="4.75 8.5 9 4.25 13.25 8.5"></polyline></svg>';
               drawerHtml = '<div class="goal-entry-drawer">' +
+                '<div class="composer-box goal-entry-composer">' +
+                '<div class="composer-top">' +
+                '<label class="composer-date-pill">' +
+                '<span class="composer-date-text tabular" data-goal-entry-date-display="' + safeId + '">' + escapeHtml(formatDisplayDate(entryToday)) + '</span>' +
+                '<input type="date" class="picker-native goal-entry-date-input" data-goal-entry-date="' + safeId + '" value="' + escapeHtml(entryToday) + '" aria-label="Chọn ngày">' +
+                '</label>' +
+                '</div>' +
+                '<div class="composer-body">' +
+                '<textarea rows="1" inputmode="numeric" autocomplete="off" class="composer-textarea goal-custom-input tabular" data-goal-entry-input="' + safeId + '" placeholder="" aria-label="Số tiền"></textarea>' +
+                '</div>' +
+                '<div class="composer-extra' + (chipsOpen ? ' is-open' : '') + '" aria-hidden="' + (chipsOpen ? 'false' : 'true') + '">' +
+                '<div class="composer-extra-inner"><div class="composer-extra-content">' +
                 '<div class="goal-chip-grid">' + chipsHtml + '</div>' +
-                '<div class="goal-custom-row">' +
-                '<input type="text" inputmode="numeric" autocomplete="off" class="input-box goal-custom-input tabular" data-goal-entry-input="' + safeId + '" placeholder="Số tiền khác (đ)">' +
-                '<button type="button" class="goal-custom-save" data-goal-action="save-custom-pay" data-id="' + safeId + '">Ghi</button>' +
+                '</div></div></div>' +
+                '<div class="composer-controls">' +
+                '<button type="button" class="composer-plus-btn' + (chipsOpen ? ' is-open' : '') + '" data-goal-action="toggle-entry-chips" data-id="' + safeId + '" aria-expanded="' + (chipsOpen ? 'true' : 'false') + '" aria-label="Chọn mức nhanh">' + plusSvg + '</button>' +
+                '<button type="button" class="composer-send-btn" data-goal-action="save-custom-pay" data-id="' + safeId + '" aria-label="Ghi">' + arrowSvg + '</button>' +
+                '</div>' +
                 '</div>' +
                 histRows +
                 '</div>';
@@ -3862,6 +4087,7 @@
               '<div class="goal-stats">' +
               '<div class="goal-primary tabular">' + primaryText + '</div>' +
               '<div class="goal-secondary tabular">' + secondaryHtml + '</div>' +
+              '<div class="goal-saved-time tabular">' + escapeHtml(formatGoalSavedTime(item)) + '</div>' +
               '</div>' +
               '<button type="button" class="goal-quick-btn' + (isEntryOpen ? ' active' : '') + '" data-goal-action="toggle-entry" data-id="' + safeId + '">' + quickLabel + '</button>' +
               '</div>' +
@@ -4774,10 +5000,12 @@
         flushPendingDeletes();
         closeOpenSwipe();
         document.getElementById(id).classList.add('open');
+        syncSheetDepthState();
       }
 
       function closeSheet(id) {
         document.getElementById(id).classList.remove('open');
+        syncSheetDepthState();
       }
 
       function resetArm(btn, label, flagKey, timerKey) {
@@ -4798,24 +5026,25 @@
         var baseIn = document.getElementById('orderBaseInput');
         var tipIn = document.getElementById('orderTipInput');
         var dIn = document.getElementById('orderDateInput');
-        var tIn = document.getElementById('orderTimeInput');
         var now = new Date();
 
         if (order) {
           baseIn.value = order.base > 0 ? formatDots(order.base) : '';
           tipIn.value = order.tip > 0 ? formatDots(order.tip) : '';
           dIn.value = order.date;
-          tIn.value = order.time;
+          ui.orderTipOpen = Number(order.tip) > 0;
           delBtn.style.display = 'flex';
         } else {
           baseIn.value = '';
           tipIn.value = '';
           dIn.value = getLocalDateStr(now);
-          tIn.value = getLocalTimeStr(now);
+          ui.orderTipOpen = false;
           delBtn.style.display = 'none';
         }
         document.getElementById('orderDateDisplay').textContent = formatDisplayDate(dIn.value);
-        document.getElementById('orderTimeDisplay').textContent = tIn.value || '00:00';
+        setComposerExtraOpen('btnOrderToggleTip', 'orderTipDrawer', ui.orderTipOpen);
+        syncOrderTipIndicator();
+        autoGrowTextarea(baseIn);
         openSheet('orderSheetBackdrop');
       }
 
@@ -4830,25 +5059,25 @@
         document.querySelectorAll('#expenseCatGrid .cat-btn').forEach(function (b) {
           b.classList.toggle('active', b.getAttribute('data-cat') === ui.selectedCategory);
         });
+        syncExpenseCatBadge();
 
         var amtIn = document.getElementById('expenseAmountInput');
         var dIn = document.getElementById('expenseDateInput');
-        var tIn = document.getElementById('expenseTimeInput');
         var now = new Date();
 
         if (expense) {
           amtIn.value = expense.amount > 0 ? formatDots(expense.amount) : '';
           dIn.value = expense.date;
-          tIn.value = expense.time;
           delBtn.style.display = 'flex';
         } else {
           amtIn.value = '';
           dIn.value = getLocalDateStr(now);
-          tIn.value = getLocalTimeStr(now);
           delBtn.style.display = 'none';
         }
+        ui.expenseCatOpen = false;
         document.getElementById('expenseDateDisplay').textContent = formatDisplayDate(dIn.value);
-        document.getElementById('expenseTimeDisplay').textContent = tIn.value || '00:00';
+        setComposerExtraOpen('btnExpenseToggleCat', 'expenseCatDrawer', false);
+        autoGrowTextarea(amtIn);
         openSheet('expenseSheetBackdrop');
       }
 
@@ -4873,7 +5102,7 @@
       function openGoalsSheet() {
         resetGoalDeleteArm();
         ui.goalFormOpen = false;
-        ui.debtInitExpanded = false;
+        ui.goalExtraOpen = false;
         ui.activeGoalEntryId = null;
         ui.editingDueGoalId = null;
         var dueIn = document.getElementById('goalDueInput');
@@ -4889,23 +5118,25 @@
           var hasGoal = state.goals.some(function (g) { return g.type === 'goal'; });
           if (!hasDebt && hasGoal) ui.goalTab = 'goal';
         }
-        ui.goalFormType = ui.goalTab;
         renderGoalsSheet();
         openSheet('goalsSheetBackdrop');
       }
 
-      function recordGoalPayment(goalId, amount) {
+      function recordGoalPayment(goalId, amount, customDate, triggerBtn) {
         var cleanAmt = Math.round(Number(amount) || 0);
         if (!cleanAmt || cleanAmt <= 0) return;
         var item = state.goals.find(function (g) { return g.id === goalId; });
         if (!item) return;
         var now = new Date();
+        var payDate = (typeof customDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(customDate)) ? customDate : getLocalDateStr(now);
         var entry = {
           id: makeId('gh'),
           amount: cleanAmt,
-          date: getLocalDateStr(now),
-          time: getLocalTimeStr(now)
+          date: payDate,
+          time: getLocalTimeStr(now),
+          timestamp: now.getTime()
         };
+        if (triggerBtn) triggerSendArrowLaunch(triggerBtn);
         if (!Array.isArray(item.history)) item.history = [];
         item.paid = Math.max(0, (Number(item.paid) || 0) + cleanAmt);
         if (item.paid >= item.total && ui.editingDueGoalId === goalId) {
@@ -5022,24 +5253,66 @@
       }
 
       // ----- Events -----
-      bindMoneyInput(document.getElementById('orderBaseInput'));
-      bindMoneyInput(document.getElementById('orderTipInput'));
-      bindMoneyInput(document.getElementById('expenseAmountInput'));
+      var orderBaseEl = document.getElementById('orderBaseInput');
+      var orderTipEl = document.getElementById('orderTipInput');
+      var expenseAmtEl = document.getElementById('expenseAmountInput');
+      var goalNameEl = document.getElementById('goalNameInput');
+      bindMoneyInput(orderBaseEl);
+      bindMoneyInput(orderTipEl);
+      bindMoneyInput(expenseAmtEl);
       bindMoneyInput(document.getElementById('settingDailyGoal'));
       bindMoneyInput(document.getElementById('goalTotalInput'));
       bindMoneyInput(document.getElementById('goalInitInput'));
 
+      if (orderBaseEl) {
+        orderBaseEl.addEventListener('input', function () { autoGrowTextarea(orderBaseEl); });
+        orderBaseEl.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            document.getElementById('orderForm').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+          }
+        });
+      }
+      if (orderTipEl) {
+        orderTipEl.addEventListener('input', syncOrderTipIndicator);
+      }
+      if (expenseAmtEl) {
+        expenseAmtEl.addEventListener('input', function () { autoGrowTextarea(expenseAmtEl); });
+        expenseAmtEl.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            document.getElementById('expenseForm').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+          }
+        });
+      }
+      if (goalNameEl) {
+        goalNameEl.addEventListener('input', function () { autoGrowTextarea(goalNameEl); });
+      }
+
+      document.getElementById('btnOrderToggleTip').addEventListener('click', function () {
+        ui.orderTipOpen = !ui.orderTipOpen;
+        setComposerExtraOpen('btnOrderToggleTip', 'orderTipDrawer', ui.orderTipOpen);
+        if (ui.orderTipOpen) {
+          try { document.getElementById('orderTipInput').focus(); } catch (e) {}
+        }
+      });
+      document.getElementById('btnExpenseToggleCat').addEventListener('click', function () {
+        ui.expenseCatOpen = !ui.expenseCatOpen;
+        setComposerExtraOpen('btnExpenseToggleCat', 'expenseCatDrawer', ui.expenseCatOpen);
+      });
+      document.getElementById('btnGoalToggleExtra').addEventListener('click', function () {
+        ui.goalExtraOpen = !ui.goalExtraOpen;
+        setComposerExtraOpen('btnGoalToggleExtra', 'goalExtraDrawer', ui.goalExtraOpen);
+      });
+
       document.getElementById('orderDateInput').addEventListener('change', function () {
         document.getElementById('orderDateDisplay').textContent = formatDisplayDate(this.value);
-      });
-      document.getElementById('orderTimeInput').addEventListener('change', function () {
-        document.getElementById('orderTimeDisplay').textContent = this.value || '00:00';
       });
       document.getElementById('expenseDateInput').addEventListener('change', function () {
         document.getElementById('expenseDateDisplay').textContent = formatDisplayDate(this.value);
       });
-      document.getElementById('expenseTimeInput').addEventListener('change', function () {
-        document.getElementById('expenseTimeDisplay').textContent = this.value || '00:00';
+      document.getElementById('goalDateInput').addEventListener('change', function () {
+        document.getElementById('goalDateDisplay').textContent = formatDisplayDate(this.value);
       });
 
       document.getElementById('btnOpenGoals').addEventListener('click', openGoalsSheet);
@@ -5051,8 +5324,6 @@
         var nextTab = btn.getAttribute('data-goal-tab');
         if (nextTab !== 'debt' && nextTab !== 'goal') return;
         ui.goalTab = nextTab;
-        ui.goalFormType = nextTab;
-        ui.debtInitExpanded = false;
         ui.activeGoalEntryId = null;
         ui.editingDueGoalId = null;
         resetGoalDeleteArm();
@@ -5061,11 +5332,15 @@
 
       document.getElementById('btnToggleGoalForm').addEventListener('click', function () {
         ui.goalFormOpen = true;
-        ui.goalFormType = ui.goalTab;
-        ui.debtInitExpanded = false;
+        ui.goalExtraOpen = false;
         ui.activeGoalEntryId = null;
         ui.editingDueGoalId = null;
         resetGoalDeleteArm();
+        var now = new Date();
+        var gDateIn = document.getElementById('goalDateInput');
+        if (gDateIn) gDateIn.value = getLocalDateStr(now);
+        var gDateDisp = document.getElementById('goalDateDisplay');
+        if (gDateDisp) gDateDisp.textContent = formatDisplayDate(getLocalDateStr(now));
         document.getElementById('goalNameInput').value = '';
         document.getElementById('goalTotalInput').value = '';
         document.getElementById('goalInitInput').value = '';
@@ -5077,15 +5352,9 @@
 
       document.getElementById('btnCancelNewGoal').addEventListener('click', function () {
         ui.goalFormOpen = false;
-        ui.debtInitExpanded = false;
+        ui.goalExtraOpen = false;
         document.getElementById('goalFormError').classList.remove('show');
         renderGoalsSheet();
-      });
-
-      document.getElementById('btnToggleDebtInit').addEventListener('click', function () {
-        ui.debtInitExpanded = true;
-        syncGoalFormUI();
-        try { document.getElementById('goalInitInput').focus(); } catch (e) {}
       });
 
       document.getElementById('goalDueInput').addEventListener('change', syncGoalDueDisplay);
@@ -5100,21 +5369,9 @@
         syncGoalDueDisplay();
       });
 
-      document.querySelectorAll('[data-goal-form-type]').forEach(function (b) {
-        b.addEventListener('click', function () {
-          var nextType = b.getAttribute('data-goal-form-type') === 'goal' ? 'goal' : 'debt';
-          ui.goalFormType = nextType;
-          ui.goalTab = nextType;
-          ui.debtInitExpanded = false;
-          ui.activeGoalEntryId = null;
-          ui.editingDueGoalId = null;
-          renderGoalsSheet();
-        });
-      });
-
       document.getElementById('goalCreateForm').addEventListener('submit', function (e) {
         e.preventDefault();
-        var name = String(document.getElementById('goalNameInput').value || '').trim().slice(0, 48);
+        var name = String(document.getElementById('goalNameInput').value || '').trim().slice(0, 240);
         var total = parseFormattedInt(document.getElementById('goalTotalInput').value);
         var initVal = parseFormattedInt(document.getElementById('goalInitInput').value);
         var errEl = document.getElementById('goalFormError');
@@ -5123,9 +5380,12 @@
           return;
         }
         errEl.classList.remove('show');
-        var itemType = ui.goalFormType === 'goal' ? 'goal' : 'debt';
+        var now = new Date();
+        var itemType = ui.goalTab === 'goal' ? 'goal' : 'debt';
         var dueIn = document.getElementById('goalDueInput');
         var dueDate = itemType === 'debt' ? sanitizeDueDate(dueIn ? dueIn.value : '') : '';
+        var gDateIn = document.getElementById('goalDateInput');
+        var createdDate = (gDateIn && /^\d{4}-\d{2}-\d{2}$/.test(gDateIn.value)) ? gDateIn.value : getLocalDateStr(now);
         var newItem = {
           id: makeId('g'),
           type: itemType,
@@ -5133,13 +5393,16 @@
           total: total,
           paid: Math.max(0, initVal),
           dueDate: dueDate,
-          createdAt: Date.now(),
+          createdAt: now.getTime(),
+          createdDate: createdDate,
+          createdTime: getLocalTimeStr(now),
           history: []
         };
+        triggerSendArrowLaunch(document.getElementById('btnSaveNewGoal'));
         state.goals.push(newItem);
         ui.goalTab = newItem.type;
         ui.goalFormOpen = false;
-        ui.debtInitExpanded = false;
+        ui.goalExtraOpen = false;
         ui.activeGoalEntryId = null;
         ui.editingDueGoalId = null;
         document.getElementById('goalNameInput').value = '';
@@ -5156,15 +5419,30 @@
         var inp = e.target && e.target.closest ? e.target.closest('.goal-custom-input') : null;
         if (inp && this.contains(inp)) {
           formatMoneyInputLive(inp);
+          autoGrowTextarea(inp);
           return;
         }
         var dueIn = e.target && e.target.closest ? e.target.closest('.goal-due-edit-input') : null;
         if (dueIn && this.contains(dueIn)) {
           syncInlineDueDisplay(dueIn);
+          return;
+        }
+        var entryDateIn = e.target && e.target.closest ? e.target.closest('.goal-entry-date-input') : null;
+        if (entryDateIn && this.contains(entryDateIn)) {
+          var card = entryDateIn.closest('.goal-card');
+          var disp = card ? card.querySelector('.composer-date-text') : null;
+          if (disp && /^\d{4}-\d{2}-\d{2}$/.test(entryDateIn.value)) disp.textContent = formatDisplayDate(entryDateIn.value);
         }
       });
 
       document.getElementById('goalsList').addEventListener('change', function (e) {
+        var entryDateIn = e.target && e.target.closest ? e.target.closest('.goal-entry-date-input') : null;
+        if (entryDateIn && this.contains(entryDateIn)) {
+          var card = entryDateIn.closest('.goal-card');
+          var disp = card ? card.querySelector('.composer-date-text') : null;
+          if (disp && /^\d{4}-\d{2}-\d{2}$/.test(entryDateIn.value)) disp.textContent = formatDisplayDate(entryDateIn.value);
+          return;
+        }
         var dueIn = e.target && e.target.closest ? e.target.closest('.goal-due-edit-input') : null;
         if (!dueIn || !this.contains(dueIn)) return;
         syncInlineDueDisplay(dueIn);
@@ -5181,7 +5459,10 @@
           showToast('Nhập số tiền lớn hơn 0');
           return;
         }
-        recordGoalPayment(goalId, amt);
+        var card = inp.closest('.goal-card');
+        var dIn = card ? card.querySelector('.goal-entry-date-input') : null;
+        var sendBtn = card ? card.querySelector('[data-goal-action="save-custom-pay"]') : null;
+        recordGoalPayment(goalId, amt, dIn ? dIn.value : '', sendBtn);
       });
 
       document.getElementById('goalsList').addEventListener('click', function (e) {
@@ -5253,21 +5534,37 @@
           return;
         }
 
+        if (action === 'toggle-entry-chips') {
+          ui.goalEntryChipsOpen = !ui.goalEntryChipsOpen;
+          var entryCard = btn.closest('.goal-entry-composer');
+          var extra = entryCard ? entryCard.querySelector('.composer-extra') : null;
+          btn.classList.toggle('is-open', ui.goalEntryChipsOpen);
+          btn.setAttribute('aria-expanded', ui.goalEntryChipsOpen ? 'true' : 'false');
+          if (extra) {
+            extra.classList.toggle('is-open', ui.goalEntryChipsOpen);
+            extra.setAttribute('aria-hidden', ui.goalEntryChipsOpen ? 'false' : 'true');
+          }
+          return;
+        }
+
         if (action === 'quick-pay') {
           var qAmt = parseInt(btn.getAttribute('data-amount'), 10);
-          if (qAmt > 0) recordGoalPayment(goalId, qAmt);
+          var qCard = btn.closest('.goal-card');
+          var qDateIn = qCard ? qCard.querySelector('.goal-entry-date-input') : null;
+          if (qAmt > 0) recordGoalPayment(goalId, qAmt, qDateIn ? qDateIn.value : '', null);
           return;
         }
 
         if (action === 'save-custom-pay') {
           var card = btn.closest('.goal-card');
           var cInput = card ? card.querySelector('.goal-custom-input') : null;
+          var cDateIn = card ? card.querySelector('.goal-entry-date-input') : null;
           var cAmt = cInput ? parseFormattedInt(cInput.value) : 0;
           if (cAmt <= 0) {
             showToast('Nhập số tiền lớn hơn 0');
             return;
           }
-          recordGoalPayment(goalId, cAmt);
+          recordGoalPayment(goalId, cAmt, cDateIn ? cDateIn.value : '', btn);
           return;
         }
 
@@ -5399,6 +5696,14 @@
             e.stopPropagation();
             return;
           }
+          btnAdd.classList.remove('is-spinning');
+          void btnAdd.offsetWidth;
+          btnAdd.classList.add('is-spinning');
+          if (ui.addSpinTimer) clearTimeout(ui.addSpinTimer);
+          ui.addSpinTimer = setTimeout(function () {
+            btnAdd.classList.remove('is-spinning');
+            ui.addSpinTimer = null;
+          }, 280);
           openOrderSheet(null);
         });
       })();
@@ -5467,6 +5772,7 @@
         b.addEventListener('click', function () {
           ui.selectedCategory = b.getAttribute('data-cat');
           document.querySelectorAll('#expenseCatGrid .cat-btn').forEach(function (x) { x.classList.toggle('active', x === b); });
+          syncExpenseCatBadge();
         });
       });
 
@@ -5474,13 +5780,15 @@
         e.preventDefault();
         var base = parseFormattedInt(document.getElementById('orderBaseInput').value);
         var tip = parseFormattedInt(document.getElementById('orderTipInput').value);
-        var date = document.getElementById('orderDateInput').value || getLocalDateStr(new Date());
-        var time = document.getElementById('orderTimeInput').value || getLocalTimeStr(new Date());
+        var now = new Date();
+        var date = document.getElementById('orderDateInput').value || getLocalDateStr(now);
+        var realTime = getLocalTimeStr(now);
         if (base <= 0) {
           document.getElementById('orderFormError').classList.add('show');
           return;
         }
         document.getElementById('orderFormError').classList.remove('show');
+        triggerSendArrowLaunch(document.getElementById('btnOrderSend'));
 
         if (ui.editingOrderId) {
           var target = state.orders.find(function (o) { return o.id === ui.editingOrderId; });
@@ -5488,7 +5796,7 @@
             target.base = base;
             target.tip = tip;
             target.date = date;
-            target.time = time;
+            target.time = (typeof target.time === 'string' && /^\d{2}:\d{2}$/.test(target.time)) ? target.time : realTime;
             // Invisibly preserve legacy target.bonus
           }
           saveState();
@@ -5496,7 +5804,7 @@
           renderAll();
           showToast('Đã cập nhật đơn');
         } else {
-          var created = { id: makeId('o'), base: base, bonus: 0, tip: tip, date: date, time: time };
+          var created = { id: makeId('o'), base: base, bonus: 0, tip: tip, date: date, time: realTime, timestamp: now.getTime() };
           state.orders.push(created);
           ui.selectedChartDate = created.date;
           saveState();
@@ -5529,13 +5837,15 @@
       document.getElementById('expenseForm').addEventListener('submit', function (e) {
         e.preventDefault();
         var amt = parseFormattedInt(document.getElementById('expenseAmountInput').value);
-        var date = document.getElementById('expenseDateInput').value || getLocalDateStr(new Date());
-        var time = document.getElementById('expenseTimeInput').value || getLocalTimeStr(new Date());
+        var now = new Date();
+        var date = document.getElementById('expenseDateInput').value || getLocalDateStr(now);
+        var realTime = getLocalTimeStr(now);
         if (amt <= 0) {
           document.getElementById('expenseFormError').classList.add('show');
           return;
         }
         document.getElementById('expenseFormError').classList.remove('show');
+        triggerSendArrowLaunch(document.getElementById('btnExpenseSend'));
 
         if (ui.editingExpenseId) {
           var target = state.expenses.find(function (x) { return x.id === ui.editingExpenseId; });
@@ -5543,14 +5853,14 @@
             target.category = ui.selectedCategory;
             target.amount = amt;
             target.date = date;
-            target.time = time;
+            target.time = (typeof target.time === 'string' && /^\d{2}:\d{2}$/.test(target.time)) ? target.time : realTime;
           }
           saveState();
           closeSheet('expenseSheetBackdrop');
           renderAll();
           showToast('Đã cập nhật chi phí');
         } else {
-          var created = { id: makeId('e'), category: ui.selectedCategory, amount: amt, date: date, time: time };
+          var created = { id: makeId('e'), category: ui.selectedCategory, amount: amt, date: date, time: realTime, timestamp: now.getTime() };
           state.expenses.push(created);
           ui.selectedChartDate = created.date;
           saveState();
