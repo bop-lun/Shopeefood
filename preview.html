@@ -42,11 +42,11 @@
       --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04);
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
       --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-      --motion-scale: 2.5;
+      --motion-scale: 1;
       --btn-op-bg: #FF6600; /* Có thể đổi #FF9500 cho cam sáng */
-      --dur-fast: calc(160ms * var(--motion-scale));
-      --dur-med: calc(240ms * var(--motion-scale));
-      --dur-sync: calc(620ms * var(--motion-scale));
+      --dur-fast: 160ms;
+      --dur-med: 240ms;
+      --dur-sync: 620ms;
     }
 
     *, *::before, *::after {
@@ -106,17 +106,17 @@
 
     @media (prefers-reduced-motion: no-preference) {
       button {
-        transition: transform calc(280ms * var(--motion-scale)) cubic-bezier(0.34, 1.56, 0.64, 1), background-color var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
+        transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
       }
 
       button:active {
         transform: scale(0.90);
-        transition: transform calc(90ms * var(--motion-scale)) cubic-bezier(0.22, 1, 0.36, 1), opacity calc(90ms * var(--motion-scale)) ease;
+        transition: transform 90ms cubic-bezier(0.22, 1, 0.36, 1), opacity 90ms ease;
         opacity: 0.92;
       }
 
       .app {
-        transition: transform calc(380ms * var(--motion-scale)) cubic-bezier(0.32, 0.72, 0, 1), border-radius calc(380ms * var(--motion-scale)) cubic-bezier(0.32, 0.72, 0, 1);
+        transition: transform 380ms cubic-bezier(0.32, 0.72, 0, 1), border-radius 380ms cubic-bezier(0.32, 0.72, 0, 1);
       }
     }
 
@@ -136,7 +136,7 @@
       margin: 0 auto;
       min-height: 100dvh;
       background-color: var(--bg);
-      padding: max(14px, env(safe-area-inset-top, 14px)) 16px calc(164px + env(safe-area-inset-bottom, 20px));
+      padding: max(14px, env(safe-area-inset-top, 14px)) 16px calc(172px + env(safe-area-inset-bottom, 24px));
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -213,7 +213,7 @@
       transform: translateZ(0);
       -webkit-backface-visibility: hidden;
       backface-visibility: hidden;
-      transition: transform calc(280ms * var(--motion-scale)) var(--ease-spring), box-shadow var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
+      transition: transform 280ms var(--ease-spring), box-shadow var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
     }
 
     .goal-hdr-btn {
@@ -327,6 +327,7 @@
     /* 2. Hero Card — Apple Minimalist Progress Ring */
     .hero-card {
       padding: 16px 18px 18px;
+      overflow: visible;
     }
 
     .card-title {
@@ -340,22 +341,20 @@
     .hero-row {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
+      overflow: visible;
     }
 
     .ring-wrap {
       position: relative;
-      width: 112px;
-      height: 112px;
+      width: 96px;
+      height: 96px;
       flex-shrink: 0;
       border-radius: 50%;
+      overflow: visible;
       transform: translateZ(0);
       -webkit-backface-visibility: hidden;
       backface-visibility: hidden;
-    }
-
-    .ring-wrap.is-completed {
-      box-shadow: 0 0 0 4px rgba(255, 102, 0, 0.12), 0 0 22px rgba(255, 102, 0, 0.24);
     }
 
     .ring-svg {
@@ -364,7 +363,7 @@
       display: block;
       position: relative;
       z-index: 2;
-      overflow: hidden;
+      overflow: visible;
       transform: translateZ(0);
       -webkit-backface-visibility: hidden;
       backface-visibility: hidden;
@@ -386,8 +385,8 @@
     .ring-celebration-canvas {
       position: absolute;
       inset: -44px;
-      width: 200px;
-      height: 200px;
+      width: 184px;
+      height: 184px;
       pointer-events: none;
       z-index: 4;
       transform: translateZ(0);
@@ -395,9 +394,26 @@
       backface-visibility: hidden;
     }
 
+    .ring-cap-badge {
+      position: absolute;
+      top: 9%;
+      left: 50%;
+      width: 11.5px;
+      height: 11.5px;
+      transform: translate(-50%, -50%) translateZ(0);
+      z-index: 3;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
     .ring-cap-glyph {
-      transform-box: view-box;
-      transform-origin: 50px 11px;
+      position: absolute;
+      width: 9.5px;
+      height: 9.5px;
+      display: block;
+      transform-origin: center center;
     }
 
     .ring-cap-arrow {
@@ -422,7 +438,7 @@
 
     .ring-center {
       position: absolute;
-      inset: 21px;
+      inset: 18px;
       z-index: 3;
       border-radius: 50%;
       display: flex;
@@ -440,7 +456,7 @@
     .ring-pct {
       position: relative;
       z-index: 2;
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 800;
       letter-spacing: -0.4px;
       color: var(--text);
@@ -477,30 +493,26 @@
     }
 
     @media (prefers-reduced-motion: no-preference) {
-      .ring-wrap {
-        transition: box-shadow calc(360ms * var(--motion-scale)) var(--ease-out);
-      }
-
       .ring-wrap.is-celebrating {
-        animation: ringSpringPop calc(460ms * var(--motion-scale)) cubic-bezier(0.22, 1.2, 0.36, 1) calc(120ms * var(--motion-scale));
+        animation: ringSpringPop 460ms cubic-bezier(0.22, 1.2, 0.36, 1);
       }
 
       .ring-wrap.is-micro-pulsing {
-        animation: ringMicroPulse calc(300ms * var(--motion-scale)) cubic-bezier(0.22, 1.2, 0.36, 1);
+        animation: ringMicroPulse 300ms cubic-bezier(0.22, 1.2, 0.36, 1);
       }
 
       .ring-wave.is-active {
-        animation: ringWaveOut calc(620ms * var(--motion-scale)) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        animation: ringWaveOut 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
       }
 
       .ring-cap-glyph {
-        transition: opacity calc(240ms * var(--motion-scale)) var(--ease-out),
-                    transform calc(340ms * var(--motion-scale)) cubic-bezier(0.22, 1.2, 0.36, 1);
+        transition: opacity 240ms var(--ease-out),
+                    transform 340ms cubic-bezier(0.22, 1.2, 0.36, 1);
       }
 
       .ring-progress-arc {
-        transition: opacity calc(220ms * var(--motion-scale)) var(--ease-out),
-                    stroke-dashoffset calc(700ms * var(--motion-scale)) cubic-bezier(0.34, 1.38, 0.64, 1);
+        transition: opacity 220ms var(--ease-out),
+                    stroke-dashoffset 700ms cubic-bezier(0.34, 1.38, 0.64, 1);
       }
 
       .ring-wrap.is-complete .ring-progress-arc,
@@ -509,21 +521,21 @@
       }
 
       .goal-slot-wrap {
-        transition: width calc(360ms * var(--motion-scale)) cubic-bezier(0.32, 0.72, 0, 1);
+        transition: width 360ms cubic-bezier(0.32, 0.72, 0, 1);
       }
 
       .goal-slot-item {
-        transition: opacity calc(280ms * var(--motion-scale)) cubic-bezier(0.22, 1, 0.36, 1),
-                    transform calc(340ms * var(--motion-scale)) cubic-bezier(0.22, 1, 0.36, 1),
-                    filter calc(280ms * var(--motion-scale)) cubic-bezier(0.22, 1, 0.36, 1);
+        transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1),
+                    transform 340ms cubic-bezier(0.22, 1, 0.36, 1),
+                    filter 280ms cubic-bezier(0.22, 1, 0.36, 1);
       }
 
       .goal-slot-over.is-bouncing .goal-over-arrow {
-        animation: goalArrowBounce calc(420ms * var(--motion-scale)) cubic-bezier(0.22, 1.2, 0.36, 1);
+        animation: goalArrowBounce 420ms cubic-bezier(0.22, 1.2, 0.36, 1);
       }
 
       .goal-slot-over.is-sheen .goal-over-sheen {
-        animation: goalPillSheen calc(560ms * var(--motion-scale)) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        animation: goalPillSheen 560ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
       }
     }
 
@@ -544,7 +556,7 @@
     }
 
     .hero-amount {
-      font-size: clamp(24px, 7vw, 30px);
+      font-size: clamp(23px, 6.8vw, 30px);
       font-weight: 800;
       letter-spacing: -0.025em;
       line-height: 1.1;
@@ -556,16 +568,16 @@
     }
 
     .hero-unit {
-      font-size: 19px;
-      font-weight: 700;
-      color: var(--text-secondary);
-      margin-left: 2px;
+      font-size: inherit;
+      font-weight: inherit;
+      color: inherit;
+      margin-left: 3px;
     }
 
     .hero-goal-row {
       display: flex;
       align-items: center;
-      flex-wrap: nowrap;
+      flex-wrap: wrap;
       gap: 6px;
       margin-top: 1px;
       min-height: 26px;
@@ -577,6 +589,7 @@
       display: inline-flex;
       align-items: center;
       height: 26px;
+      max-width: 100%;
       overflow: hidden;
       flex-shrink: 0;
       vertical-align: middle;
@@ -633,20 +646,20 @@
       overflow: hidden;
       gap: 3px;
       height: 24px;
-      padding: 0 9px;
+      padding: 0 8px;
       border-radius: 999px;
       background: #2442B0;
       color: #EEF5FF;
-      font-size: 12px;
+      font-size: clamp(11px, 3.1vw, 12px);
       font-weight: 700;
       line-height: 1;
       letter-spacing: -0.1px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 4px 12px rgba(36, 66, 176, 0.22);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 4px 10px rgba(36, 66, 176, 0.18);
     }
 
     .goal-over-arrow {
-      width: 11px;
-      height: 11px;
+      width: 12px;
+      height: 12px;
       display: block;
       flex-shrink: 0;
       color: #EEF5FF;
@@ -667,7 +680,7 @@
     }
 
     .hero-goal-text {
-      font-size: 13.5px;
+      font-size: clamp(12.5px, 3.4vw, 13.5px);
       color: var(--text-secondary);
       white-space: nowrap;
       display: inline-flex;
@@ -678,7 +691,7 @@
     .goal-target-btn {
       background: rgba(60, 60, 67, 0.06);
       color: var(--text-secondary);
-      font-size: 12.5px;
+      font-size: clamp(11.5px, 3.2vw, 12.5px);
       font-weight: 700;
       padding: 2px 7px;
       border-radius: 999px;
@@ -690,7 +703,7 @@
     .jpy-pill {
       background: var(--surface-secondary);
       color: var(--text);
-      font-size: 12px;
+      font-size: clamp(11px, 3.1vw, 12px);
       font-weight: 600;
       padding: 3px 8px;
       border-radius: 999px;
@@ -712,6 +725,146 @@
       display: flex;
       flex-direction: column;
       min-width: 0;
+    }
+
+    .metric-card.is-interactive {
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 180ms cubic-bezier(0.32, 0.72, 0, 1), box-shadow 180ms ease;
+    }
+
+    .metric-card.is-interactive:active {
+      transform: scale(0.975);
+      transition-duration: 75ms;
+    }
+
+    .exp-sheet-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .exp-scope-seg {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px;
+      border-radius: 999px;
+      background: rgba(118, 118, 128, 0.12);
+      gap: 2px;
+    }
+
+    .exp-scope-btn {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 5px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background-color 180ms ease, color 180ms ease, transform 120ms cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
+    .exp-scope-btn.active {
+      background: #FFFFFF;
+      color: var(--text);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    .exp-sheet-total {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      background: rgba(118, 118, 128, 0.09);
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .exp-sheet-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .exp-sheet-empty {
+      text-align: center;
+      padding: 22px 12px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .exp-sheet-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 0.5px solid rgba(0, 0, 0, 0.06);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+    }
+
+    .exp-row-main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      cursor: pointer;
+    }
+
+    .exp-row-cat {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .exp-row-meta {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    .exp-row-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .exp-row-amt {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      margin-right: 2px;
+    }
+
+    .exp-row-btn {
+      height: 28px;
+      padding: 0 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: rgba(118, 118, 128, 0.12);
+      color: var(--text);
+      white-space: nowrap;
+      transition: transform 120ms cubic-bezier(0.32, 0.72, 0, 1), background-color 140ms ease;
+    }
+
+    .exp-row-btn:active {
+      transform: scale(0.92);
+    }
+
+    .exp-row-btn.is-del {
+      color: var(--danger);
+      background: rgba(217, 48, 37, 0.10);
     }
 
     .metric-head {
@@ -796,7 +949,7 @@
       height: 2px;
       border-radius: 999px;
       background: rgba(0, 0, 0, 0.08);
-      transition: height calc(420ms * var(--motion-scale)) var(--ease-out), background-color var(--dur-med) var(--ease-out);
+      transition: height 420ms var(--ease-out), background-color var(--dur-med) var(--ease-out);
     }
 
     .tick-svg {
@@ -823,7 +976,7 @@
     }
 
     .tick-endpoint-halo {
-      animation: tickHaloPulse calc(2.4s * var(--motion-scale)) ease-in-out infinite;
+      animation: tickHaloPulse 2.4s ease-in-out infinite;
     }
 
     .tick-axis {
@@ -844,13 +997,13 @@
 
     .op-fab-stack {
       position: fixed;
-      right: max(16px, calc((100vw - 460px) / 2 + 16px));
-      bottom: max(20px, calc(env(safe-area-inset-bottom, 0px) + 16px));
+      right: max(12px, calc((100vw - 460px) / 2 + 12px));
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 10px);
       z-index: 90;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 11px;
+      align-items: flex-end;
+      gap: 9px;
       pointer-events: none;
       opacity: 1;
       transform: translate3d(0, 0, 0) scale(1);
@@ -864,15 +1017,51 @@
       transform: translate3d(0, 10px, 0) scale(0.94);
     }
 
-    body.sheet-open .op-fab-stack .btn-op-glass {
+    body.sheet-open .op-fab-stack .btn-op-glass,
+    body.sheet-open .op-fab-stack .op-fab-label {
       pointer-events: none;
+    }
+
+    .op-fab-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .op-fab-label {
+      pointer-events: auto;
+      cursor: pointer;
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.1px;
+      color: #1C1C1E;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.86);
+      -webkit-backdrop-filter: blur(14px) saturate(180%);
+      backdrop-filter: blur(14px) saturate(180%);
+      border: 0.5px solid rgba(0, 0, 0, 0.06);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      white-space: nowrap;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-user-select: none;
+      user-select: none;
+      touch-action: manipulation;
+      transition: transform 140ms cubic-bezier(0.32, 0.72, 0, 1), opacity 140ms ease;
+    }
+
+    .op-fab-label:active {
+      transform: scale(0.94);
+      opacity: 0.85;
     }
 
     .btn-op-glass {
       pointer-events: auto;
       position: relative;
-      width: 58px;
-      height: 58px;
+      width: 52px;
+      height: 52px;
       aspect-ratio: 1 / 1;
       padding: 0;
       border: none;
@@ -915,8 +1104,8 @@
     }
 
     .btn-op-icon {
-      width: 24px;
-      height: 24px;
+      width: 22px;
+      height: 22px;
       display: block;
       pointer-events: none;
       flex-shrink: 0;
@@ -1042,19 +1231,19 @@
       }
 
       .quick-strip-drawer {
-        transition: grid-template-rows calc(280ms * var(--motion-scale)) cubic-bezier(0.22, 1, 0.36, 1),
-                    opacity calc(280ms * var(--motion-scale)) cubic-bezier(0.22, 1, 0.36, 1),
-                    transform calc(280ms * var(--motion-scale)) cubic-bezier(0.22, 1, 0.36, 1);
+        transition: grid-template-rows 280ms cubic-bezier(0.22, 1, 0.36, 1),
+                    opacity 280ms cubic-bezier(0.22, 1, 0.36, 1),
+                    transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
       }
 
       .quick-strip-chevron {
-        transition: transform calc(280ms * var(--motion-scale)) cubic-bezier(0.22, 1, 0.36, 1), opacity calc(200ms * var(--motion-scale)) var(--ease-out);
+        transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms var(--ease-out);
       }
 
       .chip-btn {
-        transition: transform calc(180ms * var(--motion-scale)) cubic-bezier(0.22, 1, 0.36, 1),
-                    background-color calc(180ms * var(--motion-scale)) cubic-bezier(0.22, 1, 0.36, 1),
-                    color calc(180ms * var(--motion-scale)) cubic-bezier(0.22, 1, 0.36, 1);
+        transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+                    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+                    color 180ms cubic-bezier(0.22, 1, 0.36, 1);
       }
     }
 
@@ -1642,23 +1831,23 @@
     @media (prefers-reduced-motion: no-preference) {
       .seg-indicator,
       .kind-seg-indicator {
-        transition: transform calc(280ms * var(--motion-scale)) cubic-bezier(0.22, 1, 0.36, 1);
+        transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
       }
 
       .tx-wrap {
-        transition: transform calc(220ms * var(--motion-scale)) cubic-bezier(0.22, 1, 0.36, 1), opacity calc(220ms * var(--motion-scale)) cubic-bezier(0.22, 1, 0.36, 1);
+        transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms cubic-bezier(0.22, 1, 0.36, 1);
       }
 
       .tx-wrap.is-entering {
-        animation: historyRowEnter calc(320ms * var(--motion-scale)) cubic-bezier(0.22, 1, 0.36, 1) both;
+        animation: historyRowEnter 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
       }
 
       .tx-front {
-        transition: transform calc(120ms * var(--motion-scale)) cubic-bezier(0.22, 1, 0.36, 1), opacity calc(120ms * var(--motion-scale)) cubic-bezier(0.22, 1, 0.36, 1);
+        transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1), opacity 120ms cubic-bezier(0.22, 1, 0.36, 1);
       }
 
       .tx-front.is-swiping-snap {
-        transition: transform calc(240ms * var(--motion-scale)) cubic-bezier(0.22, 1, 0.36, 1);
+        transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
       }
 
       .tx-front.dragging {
@@ -1667,7 +1856,7 @@
 
       .tx-del-btn,
       .history-more-btn {
-        transition: transform calc(120ms * var(--motion-scale)) cubic-bezier(0.22, 1, 0.36, 1), opacity calc(120ms * var(--motion-scale)) cubic-bezier(0.22, 1, 0.36, 1);
+        transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1), opacity 120ms cubic-bezier(0.22, 1, 0.36, 1);
       }
 
       .tx-del-btn:active {
@@ -1765,19 +1954,19 @@
 
     @media (prefers-reduced-motion: no-preference) {
       .sheet-backdrop {
-        transition: opacity calc(220ms * var(--motion-scale)) cubic-bezier(0.4, 0, 1, 1);
+        transition: opacity 220ms cubic-bezier(0.4, 0, 1, 1);
       }
 
       .sheet-backdrop.open {
-        transition: opacity calc(240ms * var(--motion-scale)) cubic-bezier(0.22, 1, 0.36, 1);
+        transition: opacity 240ms cubic-bezier(0.22, 1, 0.36, 1);
       }
 
       .sheet {
-        transition: transform calc(220ms * var(--motion-scale)) cubic-bezier(0.4, 0, 1, 1), opacity calc(220ms * var(--motion-scale)) cubic-bezier(0.4, 0, 1, 1);
+        transition: transform 220ms cubic-bezier(0.4, 0, 1, 1), opacity 220ms cubic-bezier(0.4, 0, 1, 1);
       }
 
       .sheet-backdrop.open .sheet {
-        transition: transform calc(380ms * var(--motion-scale)) cubic-bezier(0.22, 1.12, 0.36, 1), opacity calc(260ms * var(--motion-scale)) cubic-bezier(0.22, 1, 0.36, 1);
+        transition: transform 380ms cubic-bezier(0.22, 1.12, 0.36, 1), opacity 260ms cubic-bezier(0.22, 1, 0.36, 1);
       }
     }
 
@@ -1872,7 +2061,7 @@
       font-size: 12.5px;
       font-weight: 600;
       white-space: nowrap;
-      transition: transform calc(280ms * var(--motion-scale)) var(--ease-spring), background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
+      transition: transform 280ms var(--ease-spring), background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
     }
 
     .cat-btn.active {
@@ -2149,17 +2338,17 @@
 
     @media (prefers-reduced-motion: no-preference) {
       .composer-extra {
-        transition: grid-template-rows calc(280ms * var(--motion-scale)) cubic-bezier(0.22, 1, 0.36, 1),
-                    opacity calc(240ms * var(--motion-scale)) cubic-bezier(0.22, 1, 0.36, 1),
-                    transform calc(280ms * var(--motion-scale)) cubic-bezier(0.22, 1, 0.36, 1);
+        transition: grid-template-rows 280ms cubic-bezier(0.22, 1, 0.36, 1),
+                    opacity 240ms cubic-bezier(0.22, 1, 0.36, 1),
+                    transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
       }
 
       .composer-plus-icon {
-        transition: transform calc(280ms * var(--motion-scale)) cubic-bezier(0.34, 1.56, 0.64, 1);
+        transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1);
       }
 
       .composer-send-btn.is-launching .composer-send-arrow {
-        animation: arrowLaunch calc(420ms * var(--motion-scale)) cubic-bezier(0.22, 1, 0.36, 1);
+        animation: arrowLaunch 420ms cubic-bezier(0.22, 1, 0.36, 1);
       }
     }
 
@@ -2395,14 +2584,14 @@
       .backup-btn,
       .btn-full,
       .mini-btn {
-        transition: transform calc(280ms * var(--motion-scale)) cubic-bezier(0.34, 1.56, 0.64, 1), background-color var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
+        transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
       }
 
       .backup-btn:active,
       .btn-full:active,
       .mini-btn:active {
         transform: scale(0.92);
-        transition: transform calc(90ms * var(--motion-scale)) cubic-bezier(0.22, 1, 0.36, 1), opacity calc(90ms * var(--motion-scale)) ease;
+        transition: transform 90ms cubic-bezier(0.22, 1, 0.36, 1), opacity 90ms ease;
       }
     }
 
@@ -3044,36 +3233,36 @@
     @media (prefers-reduced-motion: no-preference) {
       .wheel-circle-btn,
       .wheel-today-btn {
-        transition: transform calc(280ms * var(--motion-scale)) cubic-bezier(0.34, 1.56, 0.64, 1), opacity calc(140ms * var(--motion-scale)) ease, background-color calc(140ms * var(--motion-scale)) ease;
+        transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 140ms ease, background-color 140ms ease;
       }
 
       .wheel-circle-btn:active,
       .wheel-today-btn:active {
         transform: scale(0.92);
-        transition: transform calc(90ms * var(--motion-scale)) cubic-bezier(0.22, 1, 0.36, 1), opacity calc(90ms * var(--motion-scale)) ease;
+        transition: transform 90ms cubic-bezier(0.22, 1, 0.36, 1), opacity 90ms ease;
       }
     }
 
     @media (prefers-reduced-motion: no-preference) {
       .sheet-backdrop.open .sheet-head {
-        animation: sheetRevealUp calc(280ms * var(--motion-scale)) cubic-bezier(0.22, 1, 0.36, 1) calc(40ms * var(--motion-scale)) backwards;
+        animation: sheetRevealUp 280ms cubic-bezier(0.22, 1, 0.36, 1) 40ms backwards;
       }
 
       .sheet-backdrop.open .composer-box,
       .sheet-backdrop.open .goal-tabs,
       .sheet-backdrop.open #settingsForm,
       .sheet-backdrop.open .wheel-picker-frame {
-        animation: sheetRevealUp calc(300ms * var(--motion-scale)) cubic-bezier(0.22, 1, 0.36, 1) calc(80ms * var(--motion-scale)) backwards;
+        animation: sheetRevealUp 300ms cubic-bezier(0.22, 1, 0.36, 1) 80ms backwards;
       }
 
       .sheet-backdrop.open .composer-controls,
       .sheet-backdrop.open .wheel-controls {
-        animation: sheetRevealUp calc(300ms * var(--motion-scale)) cubic-bezier(0.22, 1, 0.36, 1) calc(120ms * var(--motion-scale)) backwards;
+        animation: sheetRevealUp 300ms cubic-bezier(0.22, 1, 0.36, 1) 120ms backwards;
       }
 
       .sheet-backdrop.open .composer-plus-btn,
       .sheet-backdrop.open .composer-send-btn {
-        animation: sheetRevealPop calc(320ms * var(--motion-scale)) cubic-bezier(0.22, 1.12, 0.36, 1) calc(120ms * var(--motion-scale)) backwards;
+        animation: sheetRevealPop 320ms cubic-bezier(0.22, 1.12, 0.36, 1) 120ms backwards;
       }
     }
 
@@ -3081,7 +3270,7 @@
     .toast {
       position: fixed;
       left: 50%;
-      bottom: max(20px, env(safe-area-inset-bottom, 20px));
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 132px);
       transform: translate(-50%, 14px);
       background: #1C1C1E;
       color: #FFFFFF;
@@ -3224,10 +3413,6 @@
         <button type="button" class="preview-pill-btn" data-preview-pct="105">105%</button>
         <button type="button" class="preview-pill-btn" data-preview-pct="125">125%</button>
       </div>
-      <button type="button" id="previewToneBtn" class="preview-tone-btn" aria-label="Đổi sắc cam nút">
-        <span class="preview-tone-dot" aria-hidden="true"></span>
-        <span id="previewToneLabel">#FF6600</span>
-      </button>
     </nav>
 
     <!-- 1. Apple Large Title Header -->
@@ -3270,26 +3455,30 @@
       <div class="hero-row">
         <div id="ringWrap" class="ring-wrap" aria-label="Vòng tiến độ mục tiêu">
           <span id="ringWave" class="ring-wave" aria-hidden="true"></span>
-          <canvas id="ringCelebrationCanvas" class="ring-celebration-canvas" width="200" height="200" aria-hidden="true"></canvas>
-          <svg class="ring-svg" width="112" height="112" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+          <canvas id="ringCelebrationCanvas" class="ring-celebration-canvas" width="184" height="184" aria-hidden="true"></canvas>
+          <svg class="ring-svg" width="96" height="96" viewBox="0 0 100 100" fill="none" aria-hidden="true">
             <defs>
-              <linearGradient id="ringOrangeGrad" gradientUnits="userSpaceOnUse" x1="50" y1="11" x2="50" y2="89">
+              <linearGradient id="ringOrangeGrad" gradientUnits="userSpaceOnUse" x1="50" y1="9" x2="50" y2="91">
                 <stop offset="0%" stop-color="#FF6600"></stop>
                 <stop offset="55%" stop-color="#FF7A1A"></stop>
                 <stop offset="100%" stop-color="#FF5500"></stop>
               </linearGradient>
             </defs>
-            <circle class="ring-glass-track" cx="50" cy="50" r="39" fill="none" stroke="rgba(255, 102, 0, 0.14)" stroke-width="15"></circle>
-            <circle id="ringProgress" class="ring-progress-arc" cx="50" cy="50" r="39" fill="none" stroke="url(#ringOrangeGrad)" stroke-width="15" stroke-linecap="round" transform="rotate(-90 50 50)" stroke-dasharray="245.04 245.04" stroke-dashoffset="245.04" style="stroke-dashoffset:245.04;opacity:0"></circle>
+            <circle class="ring-glass-track" cx="50" cy="50" r="41" fill="none" stroke="rgba(255, 102, 0, 0.14)" stroke-width="12"></circle>
+            <circle id="ringProgress" class="ring-progress-arc" cx="50" cy="50" r="41" fill="none" stroke="url(#ringOrangeGrad)" stroke-width="12" stroke-linecap="round" transform="rotate(-90 50 50)" stroke-dasharray="257.61 257.61" stroke-dashoffset="257.61" style="stroke-dashoffset:257.61;opacity:0"></circle>
             <g id="ringStartCap" class="ring-start-cap" aria-hidden="true">
-              <circle id="ringStartDot" cx="50" cy="11" r="7.5" fill="#FF6600"></circle>
-              <g id="ringCapArrow" class="ring-cap-glyph ring-cap-arrow">
-                <line x1="47.2" y1="11" x2="52.6" y2="11" stroke="#FFFFFF" stroke-width="1.75" stroke-linecap="round"></line>
-                <polyline points="50.3 8.6 52.8 11 50.3 13.4" fill="none" stroke="#FFFFFF" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></polyline>
-              </g>
-              <path id="ringCapCheck" class="ring-cap-glyph ring-cap-check" d="M 46.8 11.2 L 49.2 13.5 L 53.5 8.8" fill="none" stroke="#FFFFFF" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"></path>
+              <circle id="ringStartDot" cx="50" cy="9" r="6" fill="#FF6600"></circle>
             </g>
           </svg>
+          <span class="ring-cap-badge" aria-hidden="true">
+            <svg id="ringCapArrow" class="ring-cap-glyph ring-cap-arrow" viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="13 6 19 12 13 18"></polyline>
+            </svg>
+            <svg id="ringCapCheck" class="ring-cap-glyph ring-cap-check" viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="5 12.5 10 17.5 19.5 7"></polyline>
+            </svg>
+          </span>
           <div class="ring-center">
             <span id="ringPercent" class="ring-pct tabular">0%</span>
           </div>
@@ -3306,9 +3495,9 @@
                 <button type="button" id="goalTargetBtn" class="goal-target-btn tabular" aria-label="Chạm để đổi nhanh mục tiêu ngày">/ <span id="goalTarget">300k</span></button>
               </span>
               <span id="goalSlotOver" class="goal-slot-item goal-slot-over tabular" aria-hidden="true">
-                <svg class="goal-over-arrow" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="6" y1="10" x2="6" y2="2"></line>
-                  <polyline points="2.75 5.25 6 2 9.25 5.25"></polyline>
+                <svg class="goal-over-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="12" y1="19" x2="12" y2="5"></line>
+                  <polyline points="6 11 12 5 18 11"></polyline>
                 </svg>
                 <span id="goalOverAmount"></span>
                 <span class="goal-over-sheen" aria-hidden="true"></span>
@@ -3338,7 +3527,7 @@
         </div>
       </div>
 
-      <div class="card metric-card">
+      <div id="expenseMetricCard" class="card metric-card is-interactive" role="button" tabindex="0" aria-label="Xem chi tiết các khoản chi phí">
         <div class="metric-head">
           <span class="metric-title">Chi phí</span>
           <span id="expenseRatioBadge" class="metric-badge tabular">0%</span>
@@ -3419,17 +3608,23 @@
 
   <!-- Floating Right-Thumb Liquid Glass Operator Pair (− Expense / + Add Order) -->
   <div id="opFabStack" class="op-fab-stack" role="group" aria-label="Thao tác thu chi">
-    <button type="button" id="btnAddExpense" class="btn-op-glass" aria-label="Trừ chi phí">
-      <svg class="btn-op-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <line x1="6" y1="12" x2="18" y2="12"></line>
-      </svg>
-    </button>
-    <button type="button" id="btnAddOrder" class="btn-op-glass" aria-label="Thêm đơn">
-      <svg class="btn-op-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <line x1="12" y1="6" x2="12" y2="18"></line>
-        <line x1="6" y1="12" x2="18" y2="12"></line>
-      </svg>
-    </button>
+    <div class="op-fab-row">
+      <span class="op-fab-label" data-fab-target="btnAddExpense">Chi phí</span>
+      <button type="button" id="btnAddExpense" class="btn-op-glass" aria-label="Trừ chi phí">
+        <svg class="btn-op-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="6" y1="12" x2="18" y2="12"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="op-fab-row">
+      <span class="op-fab-label" data-fab-target="btnAddOrder">Thêm đơn</span>
+      <button type="button" id="btnAddOrder" class="btn-op-glass" aria-label="Thêm đơn">
+        <svg class="btn-op-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="12" y1="6" x2="12" y2="18"></line>
+          <line x1="6" y1="12" x2="18" y2="12"></line>
+        </svg>
+      </button>
+    </div>
   </div>
 
   <!-- Order Bottom Sheet -->
@@ -3533,6 +3728,28 @@
         </div>
         <button type="button" id="btnDeleteExpense" class="btn-full danger-outline" style="display:none;">Xóa chi phí</button>
       </form>
+    </div>
+  </div>
+
+  <!-- Expense Detail List Bottom Sheet -->
+  <div id="expenseListSheetBackdrop" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="expenseListSheetTitle">
+    <div class="sheet">
+      <div class="sheet-grabber"></div>
+      <div class="sheet-head">
+        <h3 id="expenseListSheetTitle" class="sheet-title">Khoản chi phí</h3>
+        <button type="button" class="sheet-close" data-close-sheet="expenseListSheetBackdrop" aria-label="Đóng">&times;</button>
+      </div>
+      <div class="sheet-scroll">
+        <div class="exp-sheet-toolbar">
+          <div id="expenseListScopeBar" class="exp-scope-seg" role="tablist" aria-label="Phạm vi chi phí">
+            <button type="button" class="exp-scope-btn active" data-exp-scope="today" role="tab" aria-selected="true">Hôm nay</button>
+            <button type="button" class="exp-scope-btn" data-exp-scope="all" role="tab" aria-selected="false">Tất cả</button>
+          </div>
+          <span id="expenseListTotal" class="exp-sheet-total tabular">0 đ</span>
+        </div>
+        <div id="expenseSheetList" class="exp-sheet-list"></div>
+        <button type="button" id="btnAddExpenseFromList" class="btn-full primary">+ Ghi chi phí mới</button>
+      </div>
     </div>
   </div>
 
@@ -3713,11 +3930,11 @@
 
       var STORAGE_KEY = 'shopeefood_minimal_v1_preview';
       var LEGACY_KEY = 'shopeefood_pro_v2_preview';
-      var RING_CIRCUMFERENCE = 2 * Math.PI * 39; // 245.0442269...
+      var RING_CIRCUMFERENCE = 2 * Math.PI * 41; // 257.6105975...
       var SWIPE_WIDTH = 124;
       var TODAY_HISTORY_LIMIT = 6;
-      const MOTION_SCALE = 2.5;
-      var ANIM_MS = Math.round(620 * MOTION_SCALE);
+      const MOTION_SCALE = 1;
+      var ANIM_MS = 620;
       var DAY_MS = 86400000;
       var GOAL_PRESETS = [
         { label: 'Nhẹ', value: 200000 },
@@ -3765,6 +3982,7 @@
         addSpinTimer: null,
         orderTipOpen: false,
         expenseCatOpen: false,
+        expenseListScope: 'today',
         goalExtraOpen: false,
         goalEntryChipsOpen: true,
         editingOrderId: null,
@@ -4193,7 +4411,7 @@
         btn.classList.add('is-launching');
         setTimeout(function () {
           btn.classList.remove('is-launching');
-        }, Math.round(450 * MOTION_SCALE));
+        }, 450);
       }
 
       function syncSheetDepthState() {
@@ -4396,30 +4614,75 @@
           return (BAR_W / 2) + (hr * (VIEW_W - BAR_W) / 23);
         }
 
-        // 2. Curved spline overlay & glowing endpoint dot
+        // 2. Smooth monotone cubic Bezier spline overlay & subtle gradient area fill
         if (lastActiveHour === -1 || maxVal <= 0) {
           var startX = hourX(0).toFixed(2);
           var endX = hourX(23).toFixed(2);
           svg.innerHTML =
-            '<path class="tick-trend-path is-empty" d="M ' + startX + ' ' + EMPTY_Y.toFixed(2) + ' L ' + endX + ' ' + EMPTY_Y.toFixed(2) + '" stroke="' + lineColor + '" stroke-width="1.2" stroke-opacity="0.18" stroke-linecap="round" vector-effect="non-scaling-stroke" />' +
+            '<path class="tick-trend-path is-empty" d="M ' + startX + ' ' + EMPTY_Y.toFixed(2) + ' C ' + hourX(8).toFixed(2) + ' ' + EMPTY_Y.toFixed(2) + ', ' + hourX(15).toFixed(2) + ' ' + EMPTY_Y.toFixed(2) + ', ' + endX + ' ' + EMPTY_Y.toFixed(2) + '" stroke="' + lineColor + '" stroke-width="1.2" stroke-opacity="0.18" stroke-linecap="round" vector-effect="non-scaling-stroke" />' +
             '<circle class="tick-endpoint-dot ' + dotClass + ' is-empty" cx="' + startX + '" cy="' + EMPTY_Y.toFixed(2) + '" r="2" fill="' + lineColor + '" fill-opacity="0.38" />';
           return;
         }
 
-        var pts = [];
-        for (var p = 0; p <= lastActiveHour; p++) {
-          pts.push({
-            x: hourX(p),
-            y: BASELINE_Y - heights[p]
-          });
+        var activePts = [];
+        for (var p = 0; p < 24; p++) {
+          if ((Number(hourlyTotals[p]) || 0) > 0) {
+            activePts.push({
+              hr: p,
+              x: hourX(p),
+              y: BASELINE_Y - heights[p]
+            });
+          }
         }
-        var pathD = buildSmoothSplinePath(pts, MIN_Y, EMPTY_Y);
+
+        var pts = [];
+        var firstAct = activePts[0];
+        if (firstAct.hr > 0) {
+          pts.push({ x: hourX(0), y: EMPTY_Y });
+          if (firstAct.hr >= 4) {
+            pts.push({ x: hourX(firstAct.hr - 3), y: EMPTY_Y });
+          }
+        }
+        for (var a = 0; a < activePts.length; a++) {
+          var curPt = activePts[a];
+          if (a > 0) {
+            var prevPt = activePts[a - 1];
+            if (curPt.hr - prevPt.hr >= 6) {
+              var midHr = (prevPt.hr + curPt.hr) / 2;
+              pts.push({ x: hourX(midHr), y: EMPTY_Y - 3 });
+            }
+          }
+          pts.push({ x: curPt.x, y: curPt.y });
+        }
+
+        var pathD;
+        if (pts.length === 1) {
+          var only = pts[0];
+          var xLead = (only.x + 10).toFixed(2);
+          pathD = 'M ' + only.x.toFixed(2) + ' ' + EMPTY_Y.toFixed(2) +
+                  ' C ' + only.x.toFixed(2) + ' ' + (EMPTY_Y - 6).toFixed(2) + ', ' +
+                  only.x.toFixed(2) + ' ' + only.y.toFixed(2) + ', ' +
+                  only.x.toFixed(2) + ' ' + only.y.toFixed(2) +
+                  ' C ' + xLead + ' ' + only.y.toFixed(2) + ', ' + xLead + ' ' + only.y.toFixed(2) + ', ' + xLead + ' ' + only.y.toFixed(2);
+        } else {
+          pathD = buildSmoothSplinePath(pts, MIN_Y, EMPTY_Y);
+        }
+        var firstPt = pts[0];
         var lastPt = pts[pts.length - 1];
+        var fx = firstPt.x.toFixed(2);
         var lx = lastPt.x.toFixed(2);
         var ly = lastPt.y.toFixed(2);
+        var areaD = pathD + ' L ' + lx + ' ' + BASELINE_Y.toFixed(2) + ' L ' + fx + ' ' + BASELINE_Y.toFixed(2) + ' Z';
+        var gradId = svgId + 'AreaGrad';
+        var topOpacity = isExpense ? '0.13' : '0.18';
 
         svg.innerHTML =
-          '<path class="tick-trend-path" d="' + pathD + '" stroke="' + lineColor + '" stroke-width="1.5" stroke-opacity="0.78" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />' +
+          '<defs><linearGradient id="' + gradId + '" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0%" stop-color="' + lineColor + '" stop-opacity="' + topOpacity + '" />' +
+          '<stop offset="100%" stop-color="' + lineColor + '" stop-opacity="0" />' +
+          '</linearGradient></defs>' +
+          '<path class="tick-area-fill" d="' + areaD + '" fill="url(#' + gradId + ')" stroke="none" />' +
+          '<path class="tick-trend-path" d="' + pathD + '" stroke="' + lineColor + '" stroke-width="1.5" stroke-opacity="0.82" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />' +
           '<circle class="tick-endpoint-halo ' + dotClass + '" cx="' + lx + '" cy="' + ly + '" r="4.5" fill="' + lineColor + '" />' +
           '<circle class="tick-endpoint-dot ' + dotClass + '" cx="' + lx + '" cy="' + ly + '" r="2.5" fill="' + lineColor + '" />';
       }
@@ -4790,7 +5053,7 @@
         }
         if (!ctx) return;
 
-        var cssSize = 200;
+        var cssSize = 184;
         var dpr = Math.min(window.devicePixelRatio || 1, 2);
         canvas.width = Math.round(cssSize * dpr);
         canvas.height = Math.round(cssSize * dpr);
@@ -4798,7 +5061,7 @@
 
         var cx = cssSize / 2;
         var cy = cssSize / 2;
-        var baseRadius = 56;
+        var baseRadius = 48;
         var palette = ['#FF6600', '#FF9500', '#FFD166'];
         var count = 26;
         var particles = [];
@@ -4818,7 +5081,7 @@
           });
         }
 
-        var durationMs = Math.round(760 * MOTION_SCALE);
+        var durationMs = 760;
         var startTs = performance.now();
 
         function frame(now) {
@@ -4893,7 +5156,7 @@
           ui.ringCelebrationTimer = setTimeout(function () {
             ringWrap.classList.remove('is-celebrating');
             ui.ringCelebrationTimer = null;
-          }, Math.round(620 * MOTION_SCALE));
+          }, 480);
         }
         if (ringWave && !prefersReducedMotion()) {
           ringWave.classList.remove('is-active');
@@ -4903,7 +5166,7 @@
           ui.ringWaveTimer = setTimeout(function () {
             ringWave.classList.remove('is-active');
             ui.ringWaveTimer = null;
-          }, Math.round(640 * MOTION_SCALE));
+          }, 640);
         }
         spawnRingParticles();
         playGoalCrystalChime();
@@ -4919,7 +5182,7 @@
         ui.ringMicroPulseTimer = setTimeout(function () {
           ringWrap.classList.remove('is-micro-pulsing');
           ui.ringMicroPulseTimer = null;
-        }, Math.round(320 * MOTION_SCALE));
+        }, 320);
       }
 
       function updateProgressRing(pct) {
@@ -4964,6 +5227,9 @@
         } else if (prevPct >= 100 && cleanPct >= 100 && cleanPct > prevPct) {
           triggerRingMicroPulse();
         } else if (cleanPct < 100) {
+          if (ui.ringCelebrationTimer) { clearTimeout(ui.ringCelebrationTimer); ui.ringCelebrationTimer = null; }
+          if (ui.ringWaveTimer) { clearTimeout(ui.ringWaveTimer); ui.ringWaveTimer = null; }
+          if (ui.ringMicroPulseTimer) { clearTimeout(ui.ringMicroPulseTimer); ui.ringMicroPulseTimer = null; }
           if (ringWrap) ringWrap.classList.remove('is-celebrating', 'is-micro-pulsing');
           var ringWave = document.getElementById('ringWave');
           if (ringWave) ringWave.classList.remove('is-active');
@@ -4981,12 +5247,12 @@
         ui.goalBounceTimer = setTimeout(function () {
           overEl.classList.remove('is-bouncing');
           ui.goalBounceTimer = null;
-        }, Math.round(440 * MOTION_SCALE));
+        }, 440);
         if (ui.goalSheenTimer) clearTimeout(ui.goalSheenTimer);
         ui.goalSheenTimer = setTimeout(function () {
           overEl.classList.remove('is-sheen');
           ui.goalSheenTimer = null;
-        }, Math.round(580 * MOTION_SCALE));
+        }, 580);
       }
 
       function syncGoalSlotWidth(mode, net) {
@@ -5014,6 +5280,12 @@
         }
       }
 
+      function formatOverdriveCompact(amt) {
+        var v = Math.round(Number(amt) || 0);
+        if (v >= 100000) return formatK(v);
+        return formatDots(v) + ' đ';
+      }
+
       function updateGoalSlotSwap(net, goal) {
         var cleanNet = Math.round(Number(net) || 0);
         var cleanGoal = Math.max(1, Number(goal) || 300000);
@@ -5031,7 +5303,7 @@
         var prevOver = ui.lastGoalOverAmount;
 
         if (isOver && overAmt > 0) {
-          overAmtEl.textContent = formatDots(overAmt) + ' đ';
+          overAmtEl.textContent = formatOverdriveCompact(overAmt);
         } else if (!isOver) {
           overAmtEl.textContent = '';
         }
@@ -5289,7 +5561,7 @@
           front.style.transform = px === 0 ? '' : ('translateX(' + px + 'px)');
           setTimeout(function () {
             front.classList.remove('is-swiping-snap');
-          }, Math.round(260 * MOTION_SCALE));
+          }, 260);
         }
 
         list.addEventListener('animationend', function (e) {
@@ -5614,7 +5886,7 @@
               (gIdx === groupItems.length - 1 ? ' is-group-last' : '') +
               (animateEntry ? ' is-entering' : '');
             if (animateEntry) {
-              wrap.style.animationDelay = Math.round(Math.min(globalRowIdx, 8) * 25 * MOTION_SCALE) + 'ms';
+              wrap.style.animationDelay = (Math.min(globalRowIdx, 8) * 25) + 'ms';
             }
             globalRowIdx++;
             wrap.setAttribute('data-tx-kind', item.kind);
@@ -5789,6 +6061,67 @@
         }
       }
 
+      function renderExpenseListSheet() {
+        var listEl = document.getElementById('expenseSheetList');
+        var totalEl = document.getElementById('expenseListTotal');
+        var scopeBar = document.getElementById('expenseListScopeBar');
+        if (!listEl || !totalEl) return;
+
+        var scope = ui.expenseListScope === 'all' ? 'all' : 'today';
+        if (scopeBar) {
+          scopeBar.querySelectorAll('[data-exp-scope]').forEach(function (btn) {
+            var active = btn.getAttribute('data-exp-scope') === scope;
+            btn.classList.toggle('active', active);
+            btn.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+        }
+
+        var today = getLocalDateStr(new Date());
+        var items = state.expenses
+          .filter(function (ex) { return scope === 'all' || ex.date === today; })
+          .slice()
+          .sort(function (a, b) {
+            var da = String(a.date || '') + ' ' + String(a.time || '00:00');
+            var db = String(b.date || '') + ' ' + String(b.time || '00:00');
+            if (db !== da) return db.localeCompare(da);
+            return (Number(b.timestamp) || 0) - (Number(a.timestamp) || 0);
+          });
+
+        var totalAmt = items.reduce(function (acc, ex) { return acc + (Number(ex.amount) || 0); }, 0);
+        totalEl.textContent = formatVnd(totalAmt);
+
+        if (items.length === 0) {
+          listEl.innerHTML = '<div class="exp-sheet-empty">' +
+            (scope === 'today' ? 'Hôm nay chưa có khoản chi nào' : 'Chưa có khoản chi phí nào') +
+            '</div>';
+          return;
+        }
+
+        listEl.innerHTML = items.map(function (ex) {
+          var safeId = escapeHtml(ex.id);
+          var safeCat = escapeHtml(ex.category || 'Khác');
+          var timeMeta = scope === 'all'
+            ? (formatDisplayDate(ex.date) + ' · ' + escapeHtml(ex.time || '00:00'))
+            : escapeHtml(ex.time || '00:00');
+          return '<div class="exp-sheet-row" data-exp-id="' + safeId + '">' +
+            '<div class="exp-row-main" data-exp-action="edit" data-id="' + safeId + '">' +
+              '<div class="exp-row-cat">' + safeCat + '</div>' +
+              '<div class="exp-row-meta tabular">' + timeMeta + '</div>' +
+            '</div>' +
+            '<div class="exp-row-right">' +
+              '<span class="exp-row-amt tabular">-' + formatVnd(ex.amount) + '</span>' +
+              '<button type="button" class="exp-row-btn" data-exp-action="edit" data-id="' + safeId + '" aria-label="Sửa ' + safeCat + '">Sửa</button>' +
+              '<button type="button" class="exp-row-btn is-del" data-exp-action="delete" data-id="' + safeId + '" aria-label="Xóa ' + safeCat + '">Xóa</button>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      function openExpenseListSheet() {
+        renderExpenseListSheet();
+        openSheet('expenseListSheetBackdrop');
+      }
+
       function renderAll(opts) {
         renderHeaderAndBanner();
         renderHeroAndMetrics();
@@ -5797,6 +6130,8 @@
         renderHistory({ skipStagger: !!(opts && opts.skipHistoryStagger) });
         var gs = document.getElementById('goalsSheetBackdrop');
         if (gs && gs.classList.contains('open')) renderGoalsSheet();
+        var es = document.getElementById('expenseListSheetBackdrop');
+        if (es && es.classList.contains('open')) renderExpenseListSheet();
       }
 
       // ----- Sheet Controls -----
@@ -6002,7 +6337,7 @@
         entry.timer = setTimeout(function () {
           ui.pendingDeletes = ui.pendingDeletes.filter(function (p) { return p !== entry; });
           deleteRecord(kind, id, { skipHistoryStagger: true });
-        }, Math.round(220 * MOTION_SCALE));
+        }, 220);
         ui.pendingDeletes.push(entry);
       }
 
@@ -6925,7 +7260,7 @@
             ui.quickDelBumpTimer = setTimeout(function () {
               btn.classList.remove('is-bumped');
               ui.quickDelBumpTimer = null;
-            }, Math.round(260 * MOTION_SCALE));
+            }, 260);
             showToast('Hôm nay không còn đơn để xoá');
             return;
           }
@@ -6963,7 +7298,7 @@
               el.classList.remove('is-tapped');
             });
           }
-        }, Math.round(200 * MOTION_SCALE));
+        }, 200);
         showToast('Đã thêm +' + formatVnd(amt), function () {
           state.orders = state.orders.filter(function (o) { return o.id !== ord.id; });
           saveState();
@@ -7341,66 +7676,113 @@
       bindHistoryGestures();
       renderAll();
 
+      // Interactive Chi phí metric card -> Expense Detail List Sheet
+      var expMetricCard = document.getElementById('expenseMetricCard');
+      if (expMetricCard) {
+        expMetricCard.addEventListener('click', openExpenseListSheet);
+        expMetricCard.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openExpenseListSheet();
+          }
+        });
+      }
+
+      // Clicking pill caption next to − / + triggers the matching button
+      var opFabStackEl = document.getElementById('opFabStack');
+      if (opFabStackEl) {
+        opFabStackEl.addEventListener('click', function (e) {
+          var lbl = e.target && e.target.closest ? e.target.closest('[data-fab-target]') : null;
+          if (!lbl || !opFabStackEl.contains(lbl)) return;
+          var targetBtn = document.getElementById(lbl.getAttribute('data-fab-target'));
+          if (targetBtn) targetBtn.click();
+        });
+      }
+
+      // Expense Detail List Sheet controls
+      var expScopeBar = document.getElementById('expenseListScopeBar');
+      if (expScopeBar) {
+        expScopeBar.addEventListener('click', function (e) {
+          var btn = e.target && e.target.closest ? e.target.closest('[data-exp-scope]') : null;
+          if (!btn || !expScopeBar.contains(btn)) return;
+          ui.expenseListScope = btn.getAttribute('data-exp-scope') === 'all' ? 'all' : 'today';
+          renderExpenseListSheet();
+        });
+      }
+      var expSheetListEl = document.getElementById('expenseSheetList');
+      if (expSheetListEl) {
+        expSheetListEl.addEventListener('click', function (e) {
+          var actEl = e.target && e.target.closest ? e.target.closest('[data-exp-action]') : null;
+          if (!actEl || !expSheetListEl.contains(actEl)) return;
+          var action = actEl.getAttribute('data-exp-action');
+          var id = actEl.getAttribute('data-id');
+          if (!id) return;
+          var exp = state.expenses.find(function (item) { return item.id === id; });
+          if (!exp) return;
+          if (action === 'edit') {
+            closeSheet('expenseListSheetBackdrop');
+            openExpenseSheet(exp);
+          } else if (action === 'delete') {
+            deleteRecord('expense', exp.id, { skipHistoryStagger: true });
+          }
+        });
+      }
+      var btnAddExpFromList = document.getElementById('btnAddExpenseFromList');
+      if (btnAddExpFromList) {
+        btnAddExpFromList.addEventListener('click', function () {
+          closeSheet('expenseListSheetBackdrop');
+          openExpenseSheet(null);
+        });
+      }
+
       // Temporary Preview Test Bar handlers (removed when promoting to index.html)
       (function bindPreviewTestBar() {
         var bar = document.getElementById('previewTestBar');
         if (!bar) return;
         bar.addEventListener('click', function (e) {
           var pctBtn = e.target && e.target.closest ? e.target.closest('[data-preview-pct]') : null;
-          if (pctBtn) {
-            var targetPct = Number(pctBtn.getAttribute('data-preview-pct'));
-            if (!isFinite(targetPct) || targetPct < 0) return;
-            flushPendingDeletes();
-            var now = new Date();
-            var today = getLocalDateStr(now);
-            var goal = Math.max(1, Number(state.settings.dailyGoal) || 300000);
-            var expTotal = state.expenses
-              .filter(function (ex) { return ex.date === today; })
-              .reduce(function (acc, ex) { return acc + (Number(ex.amount) || 0); }, 0);
-            var targetNet = Math.round((goal * targetPct) / 100);
-            var neededGross = Math.max(0, targetNet + expTotal);
+          if (!pctBtn) return;
+          var targetPct = Number(pctBtn.getAttribute('data-preview-pct'));
+          if (!isFinite(targetPct) || targetPct < 0) return;
+          flushPendingDeletes();
+          var now = new Date();
+          var today = getLocalDateStr(now);
+          var goal = Math.max(1, Number(state.settings.dailyGoal) || 300000);
+          var expTotal = state.expenses
+            .filter(function (ex) { return ex.date === today; })
+            .reduce(function (acc, ex) { return acc + (Number(ex.amount) || 0); }, 0);
+          var targetNet = Math.round((goal * targetPct) / 100);
+          var neededGross = Math.max(0, targetNet + expTotal);
 
-            state.orders = state.orders.filter(function (o) { return o.date !== today; });
-            if (neededGross > 0) {
-              var parts = [0.22, 0.28, 0.24, 0.26];
-              var times = ['09:10', '11:35', '13:05', '15:20'];
-              var assigned = 0;
-              for (var i = 0; i < parts.length; i++) {
-                var amt = (i === parts.length - 1)
-                  ? (neededGross - assigned)
-                  : Math.round(neededGross * parts[i]);
-                assigned += amt;
-                if (amt > 0) {
-                  state.orders.push({
-                    id: makeId('pv_o'),
-                    base: amt,
-                    bonus: 0,
-                    tip: 0,
-                    date: today,
-                    time: times[i],
-                    timestamp: now.getTime() - (parts.length - i) * 1800000
-                  });
-                }
+          state.orders = state.orders.filter(function (o) { return o.date !== today; });
+          if (neededGross > 0) {
+            var parts = [0.22, 0.28, 0.24, 0.26];
+            var times = ['09:10', '11:35', '13:05', '15:20'];
+            var assigned = 0;
+            for (var i = 0; i < parts.length; i++) {
+              var amt = (i === parts.length - 1)
+                ? (neededGross - assigned)
+                : Math.round(neededGross * parts[i]);
+              assigned += amt;
+              if (amt > 0) {
+                state.orders.push({
+                  id: makeId('pv_o'),
+                  base: amt,
+                  bonus: 0,
+                  tip: 0,
+                  date: today,
+                  time: times[i],
+                  timestamp: now.getTime() - (parts.length - i) * 1800000
+                });
               }
             }
-
-            bar.querySelectorAll('[data-preview-pct]').forEach(function (b) {
-              b.classList.toggle('is-active', b === pctBtn);
-            });
-            saveState();
-            renderAll({ skipHistoryStagger: true });
-            return;
           }
 
-          var toneBtn = e.target && e.target.closest ? e.target.closest('#previewToneBtn') : null;
-          if (toneBtn) {
-            var root = document.documentElement;
-            var cur = (root.style.getPropertyValue('--btn-op-bg') || '#FF6600').trim().toUpperCase();
-            var next = cur === '#FF9500' ? '#FF6600' : '#FF9500';
-            root.style.setProperty('--btn-op-bg', next);
-            var labelEl = document.getElementById('previewToneLabel');
-            if (labelEl) labelEl.textContent = next;
-          }
+          bar.querySelectorAll('[data-preview-pct]').forEach(function (b) {
+            b.classList.toggle('is-active', b === pctBtn);
+          });
+          saveState();
+          renderAll({ skipHistoryStagger: true });
         });
       })();
     });
