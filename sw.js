@@ -1,4 +1,4 @@
-var CACHE_NAME = 'shopeefood-pwa-v2';
+var CACHE_NAME = 'shopeefood-pwa-v3';
 var PRECACHE_URLS = [
   './',
   './index.html',
@@ -102,7 +102,7 @@ self.addEventListener('fetch', function (event) {
   if (isStaticAsset(url)) {
     event.respondWith(
       caches.open(CACHE_NAME).then(function (cache) {
-        return cache.match(req).then(function (cached) {
+        return cache.match(req, { ignoreSearch: true }).then(function (cached) {
           var networkFetch = fetch(req).then(function (res) {
             if (res && res.ok) {
               cache.put(req, res.clone());
@@ -129,7 +129,7 @@ self.addEventListener('fetch', function (event) {
       }
       return res;
     }).catch(function () {
-      return caches.match(req);
+      return caches.match(req, { ignoreSearch: true });
     })
   );
 });
