@@ -1,4 +1,4 @@
-var CACHE_NAME = 'shopeefood-pwa-v1';
+var CACHE_NAME = 'shopeefood-pwa-v2';
 var PRECACHE_URLS = [
   './',
   './index.html',
@@ -65,16 +65,28 @@ self.addEventListener('fetch', function (event) {
   // Network-First, fallback to Cache for ./ and index.html
   if (isNavigationOrIndex(req, url)) {
     event.respondWith(
-      fetch(req).then(function (res) {
-        if (res && res.ok && res.type === 'basic') {
-          var copyA = res.clone();
-          var copyB = res.clone();
-          caches.open(CACHE_NAME).then(function (cache) {
-            cache.put(req, copyA);
-            cache.put('./index.html', copyB);
-          });
-        }
-        return res;
+      fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }).then(function (res) {
+        if (!res || !res.ok) return res;
+        var cleanPromise = res.redirected
+          ? res.blob().then(function (body) {
+              return new Response(body, {
+                status: res.status,
+                statusText: res.statusText,
+                headers: res.headers
+              });
+            })
+          : Promise.resolve(res);
+        return cleanPromise.then(function (cleanRes) {
+          if (cleanRes.type === 'basic' || cleanRes.type === 'default') {
+            var copyA = cleanRes.clone();
+            var copyB = cleanRes.clone();
+            caches.open(CACHE_NAME).then(function (cache) {
+              cache.put(req, copyA);
+              cache.put('./index.html', copyB);
+            });
+          }
+          return cleanRes;
+        });
       }).catch(function () {
         return caches.match(req).then(function (hit) {
           return hit || caches.match('./index.html');

@@ -1319,7 +1319,7 @@
       top: 0;
       right: 0;
       bottom: 0;
-      width: 124px;
+      width: 152px;
       display: flex;
       opacity: 0;
       pointer-events: none;
@@ -1339,6 +1339,11 @@
       display: flex;
       align-items: center;
       justify-content: center;
+    }
+
+    .tx-action-btn:active {
+      transform: none;
+      opacity: 0.88;
     }
 
     .tx-action-edit {
@@ -1370,7 +1375,7 @@
     .tx-wrap.is-swiping-left .tx-front,
     .tx-wrap.is-swiping-right .tx-front,
     .tx-wrap.is-swipe-open .tx-front {
-      background: rgba(255, 255, 255, 0.96);
+      background: #FFFFFF;
     }
 
     .tx-front.is-pressed:not(.dragging) {
@@ -2301,12 +2306,13 @@
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.92);
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      transform: translateX(0%) translateZ(0);
       transition: transform var(--dur-med) var(--ease-out);
       pointer-events: none;
     }
 
     .goal-tabs[data-tab="goal"] .goal-tab-indicator {
-      transform: translateX(100%);
+      transform: translateX(100%) translateZ(0);
     }
 
     .goal-tab-btn {
@@ -2657,7 +2663,7 @@
     }
 
     .goal-create-form .picker-box.has-value {
-      padding-right: 32px;
+      padding-right: 38px;
     }
 
     .goal-create-form .picker-display {
@@ -2690,8 +2696,8 @@
       right: 0;
       top: 0;
       z-index: 2;
-      width: 34px;
-      height: 41px;
+      width: 36px;
+      height: 36px;
       border-radius: 999px;
       background: rgba(118, 118, 128, 0.12);
       color: var(--text-secondary);
@@ -3579,14 +3585,6 @@
         return p[2] + '/' + p[1];
       }
 
-      function formatHistoryWeekdayDate(iso) {
-        if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return '--/--';
-        var p = iso.split('-');
-        var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
-        var days = ['CN', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'];
-        return days[d.getDay()] + ', ' + p[2] + '/' + p[1];
-      }
-
       function formatDots(num) {
         var n = Math.round(Number(num) || 0);
         var sign = n < 0 ? '-' : '';
@@ -3615,7 +3613,7 @@
       }
 
       function parseFormattedInt(str) {
-        var d = String(str || '').replace(/\D+/g, '');
+        var d = String(str || '').replace(/\D+/g, '').slice(0, 12);
         return d ? parseInt(d, 10) : 0;
       }
 
@@ -3650,19 +3648,24 @@
         return trimmed;
       }
 
+      function isValidTime24(val) {
+        return typeof val === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(val);
+      }
+
       function sanitizeState(raw) {
         var s = (raw && typeof raw === 'object') ? raw : {};
         var rs = (s.settings && typeof s.settings === 'object') ? s.settings : {};
         var dailyGoal = Number(rs.dailyGoal);
         var jpyRate = Number(rs.jpyRate);
         var cleanOrders = Array.isArray(s.orders) ? s.orders.map(function (o) {
+          var oDate = o ? sanitizeDueDate(o.date) : '';
           var item = {
             id: (o && o.id) ? String(o.id) : makeId('o'),
             base: Math.max(0, Math.round(Number(o && o.base) || 0)),
             bonus: Math.max(0, Math.round(Number(o && o.bonus) || 0)),
             tip: Math.max(0, Math.round(Number(o && o.tip) || 0)),
-            date: (o && /^\d{4}-\d{2}-\d{2}$/.test(o.date)) ? o.date : getLocalDateStr(new Date()),
-            time: (o && /^\d{2}:\d{2}$/.test(o.time)) ? o.time : getLocalTimeStr(new Date())
+            date: oDate || getLocalDateStr(new Date()),
+            time: (o && isValidTime24(o.time)) ? o.time : getLocalTimeStr(new Date())
           };
           if (o && Number(o.timestamp) > 0 && isFinite(Number(o.timestamp))) {
             item.timestamp = Math.round(Number(o.timestamp));
@@ -3670,12 +3673,13 @@
           return item;
         }) : [];
         var cleanExpenses = Array.isArray(s.expenses) ? s.expenses.map(function (e) {
+          var eDate = e ? sanitizeDueDate(e.date) : '';
           var item = {
             id: (e && e.id) ? String(e.id) : makeId('e'),
             category: (e && e.category) ? String(e.category) : 'Khác',
             amount: Math.max(0, Math.round(Number(e && e.amount) || 0)),
-            date: (e && /^\d{4}-\d{2}-\d{2}$/.test(e.date)) ? e.date : getLocalDateStr(new Date()),
-            time: (e && /^\d{2}:\d{2}$/.test(e.time)) ? e.time : getLocalTimeStr(new Date())
+            date: eDate || getLocalDateStr(new Date()),
+            time: (e && isValidTime24(e.time)) ? e.time : getLocalTimeStr(new Date())
           };
           if (e && Number(e.timestamp) > 0 && isFinite(Number(e.timestamp))) {
             item.timestamp = Math.round(Number(e.timestamp));
@@ -3689,14 +3693,16 @@
           var rawPaid = g.paid !== undefined ? g.paid : g.saved;
           var createdTs = (Number(g.createdAt) > 0 && isFinite(Number(g.createdAt))) ? Math.round(Number(g.createdAt)) : Date.now();
           var createdDt = new Date(createdTs);
+          var gCreatedDate = sanitizeDueDate(g.createdDate);
           var cleanHistory = Array.isArray(g.history) ? g.history.filter(function (h) {
             return h && typeof h === 'object' && Number(h.amount) > 0 && isFinite(Number(h.amount));
           }).slice(0, 50).map(function (h) {
+            var hDate = sanitizeDueDate(h.date);
             var entry = {
               id: h.id ? String(h.id) : makeId('gh'),
               amount: Math.max(1, Math.round(Number(h.amount))),
-              date: /^\d{4}-\d{2}-\d{2}$/.test(h.date) ? h.date : getLocalDateStr(new Date()),
-              time: /^\d{2}:\d{2}$/.test(h.time) ? h.time : getLocalTimeStr(new Date())
+              date: hDate || getLocalDateStr(new Date()),
+              time: isValidTime24(h.time) ? h.time : getLocalTimeStr(new Date())
             };
             if (Number(h.timestamp) > 0 && isFinite(Number(h.timestamp))) {
               entry.timestamp = Math.round(Number(h.timestamp));
@@ -3711,8 +3717,8 @@
             paid: Math.max(0, Math.round(Number(rawPaid) || 0)),
             dueDate: gType === 'debt' ? sanitizeDueDate(g.dueDate) : '',
             createdAt: createdTs,
-            createdDate: (typeof g.createdDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(g.createdDate)) ? g.createdDate : getLocalDateStr(createdDt),
-            createdTime: (typeof g.createdTime === 'string' && /^\d{2}:\d{2}$/.test(g.createdTime)) ? g.createdTime : getLocalTimeStr(createdDt),
+            createdDate: gCreatedDate || getLocalDateStr(createdDt),
+            createdTime: isValidTime24(g.createdTime) ? g.createdTime : getLocalTimeStr(createdDt),
             history: cleanHistory
           };
         }) : [];
@@ -3881,6 +3887,7 @@
         if (!el) return;
         el.style.height = 'auto';
         var h = el.scrollHeight || 28;
+        el.style.overflowY = h > 160 ? 'auto' : 'hidden';
         el.style.height = Math.min(Math.max(h, 28), 160) + 'px';
       }
 
@@ -4655,6 +4662,7 @@
       }
 
       function duplicateOrder(id) {
+        flushPendingDeletes();
         var src = state.orders.find(function (o) { return o.id === id; });
         if (!src) return;
         var now = new Date();
@@ -4664,7 +4672,8 @@
           bonus: src.bonus || 0,
           tip: src.tip || 0,
           date: getLocalDateStr(now),
-          time: getLocalTimeStr(now)
+          time: getLocalTimeStr(now),
+          timestamp: now.getTime()
         };
         state.orders.push(dup);
         ui.selectedChartDate = dup.date;
@@ -4705,7 +4714,7 @@
           suppressTimer = setTimeout(function () {
             suppressNextClick = false;
             suppressTimer = null;
-          }, 80);
+          }, 350);
         }
 
         function markPointerTap() {
@@ -4714,7 +4723,7 @@
           tapTimer = setTimeout(function () {
             justTappedViaPointer = false;
             tapTimer = null;
-          }, 80);
+          }, 350);
         }
 
         function openRecordEditor(kind, id) {
@@ -4791,6 +4800,8 @@
           if (!front || !list.contains(front)) return;
           var wrap = front.closest('.tx-wrap');
           if (!wrap || wrap.classList.contains('is-deleting')) return;
+          justTappedViaPointer = false;
+          if (tapTimer) { clearTimeout(tapTimer); tapTimer = null; }
           if (ui.openSwipeEl && ui.openSwipeEl !== front) closeOpenSwipe();
           activeFront = front;
           activeWrap = wrap;
@@ -4906,8 +4917,8 @@
           }
         }
 
-        list.addEventListener('pointerup', finishSwipe);
-        list.addEventListener('pointercancel', cancelSwipe);
+        window.addEventListener('pointerup', finishSwipe);
+        window.addEventListener('pointercancel', cancelSwipe);
       }
 
       function renderHistory(opts) {
@@ -5249,7 +5260,24 @@
       }
 
       function closeSheet(id) {
-        document.getElementById(id).classList.remove('open');
+        var el = document.getElementById(id);
+        if (el) el.classList.remove('open');
+        if (id === 'wheelDateBackdrop' && typeof wheelPicker === 'object' && wheelPicker) {
+          wheelPicker.onSelect = null;
+          if (wheelPicker.syncTimer) {
+            clearTimeout(wheelPicker.syncTimer);
+            wheelPicker.syncTimer = null;
+          }
+          wheelPicker.syncing = false;
+        } else if (id === 'orderSheetBackdrop') {
+          resetArm(document.getElementById('btnDeleteOrder'), 'Xóa đơn', 'deleteOrderArmed', 'deleteOrderTimer');
+        } else if (id === 'expenseSheetBackdrop') {
+          resetArm(document.getElementById('btnDeleteExpense'), 'Xóa chi phí', 'deleteExpenseArmed', 'deleteExpenseTimer');
+        } else if (id === 'settingsSheetBackdrop') {
+          resetArm(document.getElementById('btnClearAll'), 'Xóa toàn bộ dữ liệu', 'clearAllArmed', 'clearAllTimer');
+        } else if (id === 'goalsSheetBackdrop') {
+          resetGoalDeleteArm();
+        }
         syncSheetDepthState();
       }
 
@@ -5543,6 +5571,17 @@
       }
       if (goalNameEl) {
         goalNameEl.addEventListener('input', function () { autoGrowTextarea(goalNameEl); });
+        goalNameEl.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            var totIn = document.getElementById('goalTotalInput');
+            if (totIn && parseFormattedInt(totIn.value) > 0) {
+              document.getElementById('goalCreateForm').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+            } else if (totIn) {
+              try { totIn.focus(); } catch (err) {}
+            }
+          }
+        });
       }
 
       document.getElementById('btnOrderToggleTip').addEventListener('click', function () {
@@ -5580,8 +5619,26 @@
         maxYear: 2030,
         onSelect: null,
         rafIds: { day: 0, month: 0, year: 0 },
-        syncing: false
+        syncing: false,
+        syncTimer: null
       };
+
+      function lockWheelSync(ms) {
+        wheelPicker.syncing = true;
+        if (wheelPicker.syncTimer) clearTimeout(wheelPicker.syncTimer);
+        wheelPicker.syncTimer = setTimeout(function () {
+          wheelPicker.syncing = false;
+          wheelPicker.syncTimer = null;
+        }, ms || 380);
+      }
+
+      function unlockWheelSync() {
+        if (wheelPicker.syncTimer) {
+          clearTimeout(wheelPicker.syncTimer);
+          wheelPicker.syncTimer = null;
+        }
+        wheelPicker.syncing = false;
+      }
 
       function getDaysInMonth(year, month) {
         return new Date(year, month, 0).getDate();
@@ -5657,6 +5714,10 @@
       function syncDayDrumCount(smoothClamp) {
         var dayCol = document.getElementById('wheelDayCol');
         if (!dayCol) return;
+        var prevSyncing = wheelPicker.syncing;
+        wheelPicker.syncing = true;
+        var rebuilt = false;
+        var clamped = false;
         var maxDays = getDaysInMonth(wheelPicker.year, wheelPicker.month);
         if (dayCol.children.length !== maxDays) {
           var dayItems = [];
@@ -5664,18 +5725,33 @@
             dayItems.push({ val: d, label: pad2(d) });
           }
           buildWheelItems(dayCol, dayItems);
+          rebuilt = true;
         }
         if (wheelPicker.day > maxDays) {
           wheelPicker.day = maxDays;
-          scrollDrumToIndex(dayCol, wheelPicker.day - 1, !!smoothClamp);
+          clamped = true;
         } else if (wheelPicker.day < 1) {
           wheelPicker.day = 1;
-          scrollDrumToIndex(dayCol, 0, false);
+          clamped = true;
+        }
+        if (rebuilt || clamped) {
+          scrollDrumToIndex(dayCol, wheelPicker.day - 1, clamped && !!smoothClamp);
         }
         updateDrum3D(dayCol, wheelPicker.day - 1);
+        var targetTop = (wheelPicker.day - 1) * WHEEL_ROW_H;
+        if (clamped && smoothClamp && Math.abs((dayCol.scrollTop || 0) - targetTop) > 1) {
+          lockWheelSync(380);
+        } else {
+          wheelPicker.syncing = prevSyncing;
+        }
       }
 
       function openWheelDatePicker(initialIso, onSelect) {
+        try {
+          if (document.activeElement && typeof document.activeElement.blur === 'function') {
+            document.activeElement.blur();
+          }
+        } catch (e) {}
         var now = new Date();
         var y = now.getFullYear();
         var m = now.getMonth() + 1;
@@ -5702,6 +5778,7 @@
         var monthCol = document.getElementById('wheelMonthCol');
         var yearCol = document.getElementById('wheelYearCol');
 
+        unlockWheelSync();
         wheelPicker.syncing = true;
         var months = [];
         for (var mi = 1; mi <= 12; mi++) months.push({ val: mi, label: pad2(mi) });
@@ -5735,6 +5812,9 @@
         if (!dayCol || !monthCol || !yearCol) return;
 
         function bindDrum(drumEl, key) {
+          drumEl.addEventListener('pointerdown', unlockWheelSync, { passive: true });
+          drumEl.addEventListener('touchstart', unlockWheelSync, { passive: true });
+
           drumEl.addEventListener('scroll', function () {
             if (wheelPicker.syncing) return;
             var count = drumEl.children.length;
@@ -5771,6 +5851,7 @@
             var val = parseInt(opt.getAttribute('data-val'), 10);
             if (!val) return;
             var targetIdx = 0;
+            wheelPicker.syncing = true;
             if (key === 'day') {
               wheelPicker.day = val;
               targetIdx = val - 1;
@@ -5785,6 +5866,11 @@
             }
             scrollDrumToIndex(drumEl, targetIdx, true);
             updateDrum3D(drumEl, targetIdx);
+            if (Math.abs((drumEl.scrollTop || 0) - targetIdx * WHEEL_ROW_H) > 1) {
+              lockWheelSync(380);
+            } else {
+              unlockWheelSync();
+            }
           });
         }
 
@@ -5814,13 +5900,24 @@
           wheelPicker.month = m;
           wheelPicker.day = d;
           syncDayDrumCount(false);
-          scrollDrumToIndex(yearCol, y - wheelPicker.minYear, true);
-          scrollDrumToIndex(monthCol, m - 1, true);
-          scrollDrumToIndex(dayCol, d - 1, true);
-          updateDrum3D(yearCol, y - wheelPicker.minYear);
-          updateDrum3D(monthCol, m - 1);
-          updateDrum3D(dayCol, d - 1);
-          wheelPicker.syncing = false;
+          var yiIdx = y - wheelPicker.minYear;
+          var miIdx = m - 1;
+          var diIdx = d - 1;
+          scrollDrumToIndex(yearCol, yiIdx, true);
+          scrollDrumToIndex(monthCol, miIdx, true);
+          scrollDrumToIndex(dayCol, diIdx, true);
+          updateDrum3D(yearCol, yiIdx);
+          updateDrum3D(monthCol, miIdx);
+          updateDrum3D(dayCol, diIdx);
+          if (
+            Math.abs((yearCol.scrollTop || 0) - yiIdx * WHEEL_ROW_H) > 1 ||
+            Math.abs((monthCol.scrollTop || 0) - miIdx * WHEEL_ROW_H) > 1 ||
+            Math.abs((dayCol.scrollTop || 0) - diIdx * WHEEL_ROW_H) > 1
+          ) {
+            lockWheelSync(380);
+          } else {
+            unlockWheelSync();
+          }
         });
 
         document.getElementById('btnWheelConfirm').addEventListener('click', function () {
@@ -6297,10 +6394,11 @@
         if (!b || !this.contains(b)) return;
         var amt = parseInt(b.getAttribute('data-quick'), 10);
         if (!amt || amt <= 0) return;
+        flushPendingDeletes();
         ui.tappedQuickAmt = amt;
         if (ui.tappedQuickTimer) clearTimeout(ui.tappedQuickTimer);
         var now = new Date();
-        var ord = { id: makeId('o'), base: amt, bonus: 0, tip: 0, date: getLocalDateStr(now), time: getLocalTimeStr(now) };
+        var ord = { id: makeId('o'), base: amt, bonus: 0, tip: 0, date: getLocalDateStr(now), time: getLocalTimeStr(now), timestamp: now.getTime() };
         state.orders.push(ord);
         ui.selectedChartDate = ord.date;
         saveState();
@@ -6528,7 +6626,14 @@
             showToast('Không thể đọc file JSON');
           }
         };
-        reader.readAsText(file);
+        reader.onerror = function () {
+          showToast('Không thể đọc file JSON');
+        };
+        try {
+          reader.readAsText(file);
+        } catch (err) {
+          showToast('Không thể đọc file JSON');
+        }
         e.target.value = '';
       });
 
@@ -6556,6 +6661,9 @@
 
       document.getElementById('btnImportOverwrite').addEventListener('click', function () {
         if (!ui.pendingImport) return;
+        ui.undoFn = null;
+        if (ui.toastTimer) clearTimeout(ui.toastTimer);
+        document.getElementById('toast').classList.remove('show');
         state = sanitizeState(ui.pendingImport);
         ui.pendingImport = null;
         document.getElementById('importChoiceBox').classList.remove('show');
@@ -6580,6 +6688,9 @@
           ui.clearAllTimer = setTimeout(function () { resetArm(btn, 'Xóa toàn bộ dữ liệu', 'clearAllArmed', 'clearAllTimer'); }, 4000);
           return;
         }
+        ui.undoFn = null;
+        if (ui.toastTimer) clearTimeout(ui.toastTimer);
+        document.getElementById('toast').classList.remove('show');
         state = sanitizeState(DEFAULT_STATE);
         saveState();
         resetArm(btn, 'Xóa toàn bộ dữ liệu', 'clearAllArmed', 'clearAllTimer');
@@ -6587,6 +6698,35 @@
         renderAll();
         showToast('Đã xóa toàn bộ dữ liệu');
       });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') return;
+        var wheel = document.getElementById('wheelDateBackdrop');
+        if (wheel && wheel.classList.contains('open')) {
+          closeSheet('wheelDateBackdrop');
+          return;
+        }
+        var openSheets = document.querySelectorAll('.sheet-backdrop.open');
+        if (openSheets.length > 0) {
+          closeSheet(openSheets[openSheets.length - 1].id);
+        }
+      });
+
+      var lastRenderedDay = getLocalDateStr(new Date());
+      function checkDateRollover() {
+        var curDay = getLocalDateStr(new Date());
+        if (curDay !== lastRenderedDay) {
+          if (ui.selectedChartDate === lastRenderedDay) {
+            ui.selectedChartDate = curDay;
+          }
+          lastRenderedDay = curDay;
+          renderAll({ skipHistoryStagger: true });
+        }
+      }
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'visible') checkDateRollover();
+      });
+      window.addEventListener('focus', checkDateRollover);
 
       function preventSafariPinch(e) {
         if (e && typeof e.preventDefault === 'function') {
