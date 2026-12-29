@@ -364,19 +364,9 @@
       backface-visibility: hidden;
     }
 
-    .ring-tick {
-      stroke: rgba(118, 118, 128, 0.18);
-      opacity: 1;
-    }
-
-    .ring-tick.is-lit {
-      stroke: #00D67E;
-      opacity: 1;
-    }
-
     .ring-center {
       position: absolute;
-      inset: 25px;
+      inset: 21px;
       z-index: 2;
       border-radius: 50%;
       display: flex;
@@ -394,15 +384,10 @@
     .ring-pct {
       position: relative;
       z-index: 2;
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 800;
       letter-spacing: -0.4px;
       color: var(--text);
-    }
-
-    .ring-wrap.is-complete .ring-pct,
-    .ring-wrap.is-overdrive .ring-pct {
-      color: #047857;
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -410,19 +395,9 @@
         transition: opacity 220ms var(--ease-out), stroke-dashoffset 700ms cubic-bezier(0.34, 1.38, 0.64, 1);
       }
 
-      .ring-emerald-arc {
-        transition: opacity 320ms ease, stroke-dashoffset 700ms cubic-bezier(0.34, 1.38, 0.64, 1);
-      }
-
       .ring-wrap.is-complete .ring-progress-arc,
-      .ring-wrap.is-overdrive .ring-progress-arc,
-      .ring-wrap.is-complete .ring-emerald-arc,
-      .ring-wrap.is-overdrive .ring-emerald-arc {
+      .ring-wrap.is-overdrive .ring-progress-arc {
         transition-timing-function: ease, cubic-bezier(0.22, 1, 0.36, 1);
-      }
-
-      .ring-tick {
-        transition: stroke 250ms cubic-bezier(0.22, 1, 0.36, 1), opacity 250ms cubic-bezier(0.22, 1, 0.36, 1);
       }
 
       .hero-trend-arrow {
@@ -781,10 +756,10 @@
       font-size: 26px;
     }
 
-    .action-glyph-dong {
-      font-size: 19px;
-      font-weight: 500;
-      transform: translateY(1px);
+    .btn-secondary svg {
+      display: block;
+      pointer-events: none;
+      flex-shrink: 0;
     }
 
     .btn-primary {
@@ -3057,23 +3032,21 @@
       <h2 class="card-title">Tiến độ ngày</h2>
       <div class="hero-row">
         <div id="ringWrap" class="ring-wrap" aria-label="Vòng tiến độ mục tiêu">
-          <svg class="ring-svg" width="112" height="112" viewBox="0 0 140 140" fill="none" aria-hidden="true">
+          <svg class="ring-svg" width="112" height="112" viewBox="0 0 100 100" fill="none" aria-hidden="true">
             <defs>
-              <linearGradient id="ringOrangeGrad" gradientUnits="userSpaceOnUse" x1="70" y1="20" x2="70" y2="120">
-                <stop offset="0%" stop-color="#FF8533"></stop>
+              <linearGradient id="ringOrangeGrad" gradientUnits="userSpaceOnUse" x1="50" y1="11" x2="50" y2="89">
+                <stop offset="0%" stop-color="#FF6600"></stop>
+                <stop offset="55%" stop-color="#FF7A1A"></stop>
                 <stop offset="100%" stop-color="#FF5500"></stop>
               </linearGradient>
-              <linearGradient id="ringEmeraldGrad" gradientUnits="userSpaceOnUse" x1="70" y1="20" x2="70" y2="120">
-                <stop offset="0%" stop-color="#00D67E"></stop>
-                <stop offset="100%" stop-color="#00FF99"></stop>
-              </linearGradient>
             </defs>
-            <!-- Tier 2: Swiss Precision Ticks (36 lines, r=56..61, 10deg intervals from 12h) -->
-            <g id="ringTicks" class="ring-ticks"></g>
-            <!-- Tier 1: Main Progress Ring (r=46, stroke-width=8) -->
-            <circle class="ring-glass-track" cx="70" cy="70" r="46" fill="none" stroke="rgba(118, 118, 128, 0.14)" stroke-width="8"></circle>
-            <circle id="ringProgress" class="ring-progress-arc" cx="70" cy="70" r="46" fill="none" stroke="url(#ringOrangeGrad)" stroke-width="8" stroke-linecap="round" transform="rotate(-90 70 70)" stroke-dasharray="289.03 289.03" stroke-dashoffset="289.03" style="stroke-dashoffset:289.03;opacity:0"></circle>
-            <circle id="ringProgressEmerald" class="ring-emerald-arc" cx="70" cy="70" r="46" fill="none" stroke="url(#ringEmeraldGrad)" stroke-width="8.2" stroke-linecap="round" transform="rotate(-90 70 70)" stroke-dasharray="289.03 289.03" stroke-dashoffset="289.03" style="stroke-dashoffset:289.03;opacity:0"></circle>
+            <circle class="ring-glass-track" cx="50" cy="50" r="39" fill="none" stroke="rgba(255, 102, 0, 0.14)" stroke-width="15"></circle>
+            <circle id="ringProgress" class="ring-progress-arc" cx="50" cy="50" r="39" fill="none" stroke="url(#ringOrangeGrad)" stroke-width="15" stroke-linecap="round" transform="rotate(-90 50 50)" stroke-dasharray="245.04 245.04" stroke-dashoffset="245.04" style="stroke-dashoffset:245.04;opacity:0"></circle>
+            <g id="ringStartCap" class="ring-start-cap" aria-hidden="true">
+              <circle id="ringStartDot" cx="50" cy="11" r="7.5" fill="#FF6600"></circle>
+              <line x1="47.2" y1="11" x2="52.6" y2="11" stroke="#FFFFFF" stroke-width="1.75" stroke-linecap="round"></line>
+              <polyline points="50.3 8.6 52.8 11 50.3 13.4" fill="none" stroke="#FFFFFF" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></polyline>
+            </g>
           </svg>
           <div class="ring-center">
             <span id="ringPercent" class="ring-pct tabular">0%</span>
@@ -3143,7 +3116,15 @@
         <div class="action-dock">
           <button type="button" id="btnQuickDeleteOrder" class="btn-dark" aria-label="Xoá đơn nhanh"><span class="action-glyph action-glyph-op" aria-hidden="true">−</span></button>
           <button type="button" id="btnAddOrder" class="btn-primary" aria-label="Thêm đơn"><span class="action-glyph action-glyph-op" aria-hidden="true">+</span></button>
-          <button type="button" id="btnAddExpense" class="btn-secondary" aria-label="Ghi chi phí"><span class="action-glyph action-glyph-dong" aria-hidden="true">₫</span></button>
+          <button type="button" id="btnAddExpense" class="btn-secondary" aria-label="Ghi chi phí">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+              <rect x="2.5" y="4" width="19" height="16" rx="4" fill="#F2F2F7" stroke="rgba(0,0,0,0.08)" stroke-width="0.8"/>
+              <rect x="4" y="5.5" width="16" height="5" rx="1.8" fill="#2196F3"/>
+              <rect x="4" y="8" width="16" height="5" rx="1.8" fill="#FBC02D"/>
+              <rect x="4" y="10.5" width="16" height="5.5" rx="1.8" fill="#FF5A4E"/>
+              <path d="M2.5 12.2h5.2c.8 0 1.4 2.6 4.3 2.6s3.5-2.6 4.3-2.6h5.2v3.8a4 4 0 0 1-4 4h-11a4 4 0 0 1-4-4v-3.8z" fill="rgba(255,255,255,0.92)" stroke="rgba(0,0,0,0.06)" stroke-width="0.6"/>
+            </svg>
+          </button>
         </div>
       </div>
       <div class="quick-trigger-row">
@@ -3487,9 +3468,7 @@
 
       var STORAGE_KEY = 'shopeefood_minimal_v1';
       var LEGACY_KEY = 'shopeefood_pro_v2';
-      var RING_CIRCUMFERENCE = 2 * Math.PI * 46; // 289.0265241...
-      var RING_TICK_COUNT = 36;
-      var ringTickEls = [];
+      var RING_CIRCUMFERENCE = 2 * Math.PI * 39; // 245.0442269...
       var SWIPE_WIDTH = 124;
       var TODAY_HISTORY_LIMIT = 6;
       var ANIM_MS = 620;
@@ -3521,10 +3500,8 @@
         todayExpanded: false,
         selectedChartDate: getLocalDateStr(new Date()),
         lastRenderedPct: null,
-        lastActiveTicks: null,
         lastTrendState: null,
         lastTrendOverAmount: null,
-        lastGoalMet: null,
         lastRingDashOffset: null,
         lastRingVisible: null,
         pendingDeletes: [],
@@ -4450,97 +4427,34 @@
         showToast('Mục tiêu ' + next.label + ': ' + formatVnd(next.value));
       }
 
-      function initRingTicks() {
-        var group = document.getElementById('ringTicks');
-        if (!group) return;
-        group.innerHTML = '';
-        ringTickEls = [];
-        var ns = 'http://www.w3.org/2000/svg';
-        for (var i = 0; i < RING_TICK_COUNT; i++) {
-          var rad = (-90 + i * 10) * Math.PI / 180;
-          var cos = Math.cos(rad);
-          var sin = Math.sin(rad);
-          var line = document.createElementNS(ns, 'line');
-          line.setAttribute('class', 'ring-tick');
-          line.setAttribute('x1', (70 + 56 * cos).toFixed(2));
-          line.setAttribute('y1', (70 + 56 * sin).toFixed(2));
-          line.setAttribute('x2', (70 + 61 * cos).toFixed(2));
-          line.setAttribute('y2', (70 + 61 * sin).toFixed(2));
-          line.setAttribute('stroke-width', '1.5');
-          line.setAttribute('stroke-linecap', 'round');
-          group.appendChild(line);
-          ringTickEls.push(line);
-        }
-      }
-
       function updateProgressRing(pct) {
         var cleanPct = Math.max(0, Number(pct) || 0);
         var ringPct = Math.min(Math.max(cleanPct, 0), 100);
         var isComplete = cleanPct === 100;
         var isOverdrive = cleanPct > 100;
-        var isGoalMet = cleanPct >= 100;
-        var activeTicks = isOverdrive
-          ? Math.min(RING_TICK_COUNT, Math.max(1, Math.round(((cleanPct - 100) / 100) * RING_TICK_COUNT)))
-          : 0;
 
-        var pctChanged = ui.lastRenderedPct !== cleanPct;
-        var ticksChanged = ui.lastActiveTicks !== activeTicks;
-        if (!pctChanged && !ticksChanged) {
+        if (ui.lastRenderedPct === cleanPct) {
           return;
         }
+        ui.lastRenderedPct = cleanPct;
 
-        if (pctChanged) {
-          ui.lastRenderedPct = cleanPct;
-          var dashOffset = Math.max(0, RING_CIRCUMFERENCE * (1 - ringPct / 100)).toFixed(2);
-          var orangeVisible = ringPct > 0;
-          var goalMetChanged = ui.lastGoalMet !== isGoalMet;
+        var dashOffset = Math.max(0, RING_CIRCUMFERENCE * (1 - ringPct / 100)).toFixed(2);
+        var arcVisible = ringPct > 0;
 
-          var ringWrap = document.getElementById('ringWrap');
-          if (ringWrap) {
-            ringWrap.classList.toggle('is-complete', isComplete);
-            ringWrap.classList.toggle('is-overdrive', isOverdrive);
-            if (goalMetChanged) {
-              ringWrap.setAttribute('data-tone', isGoalMet ? 'emerald' : 'orange');
-            }
-          }
-
-          var ring = document.getElementById('ringProgress');
-          var emeraldRing = document.getElementById('ringProgressEmerald');
-
-          if (ui.lastRingDashOffset !== dashOffset) {
-            ui.lastRingDashOffset = dashOffset;
-            if (ring) ring.style.strokeDashoffset = dashOffset;
-            if (emeraldRing) emeraldRing.style.strokeDashoffset = dashOffset;
-          }
-
-          if (ui.lastRingVisible !== orangeVisible) {
-            ui.lastRingVisible = orangeVisible;
-            if (ring) ring.style.opacity = orangeVisible ? '1' : '0';
-          }
-
-          if (goalMetChanged) {
-            ui.lastGoalMet = isGoalMet;
-            if (emeraldRing) emeraldRing.style.opacity = isGoalMet ? '1' : '0';
-          }
+        var ringWrap = document.getElementById('ringWrap');
+        if (ringWrap) {
+          ringWrap.classList.toggle('is-complete', isComplete);
+          ringWrap.classList.toggle('is-overdrive', isOverdrive);
         }
 
-        if (ticksChanged) {
-          if (!ringTickEls.length) {
-            initRingTicks();
-          }
-          for (var i = 0; i < ringTickEls.length; i++) {
-            var tick = ringTickEls[i];
-            var shouldLight = i < activeTicks;
-            var isLit = tick.classList.contains('is-lit');
-            if (shouldLight && !isLit) {
-              tick.style.transitionDelay = (i * 12) + 'ms';
-              tick.classList.add('is-lit');
-            } else if (!shouldLight && isLit) {
-              tick.style.transitionDelay = '0ms';
-              tick.classList.remove('is-lit');
-            }
-          }
-          ui.lastActiveTicks = activeTicks;
+        var ring = document.getElementById('ringProgress');
+        if (ui.lastRingDashOffset !== dashOffset) {
+          ui.lastRingDashOffset = dashOffset;
+          if (ring) ring.style.strokeDashoffset = dashOffset;
+        }
+        if (ui.lastRingVisible !== arcVisible) {
+          ui.lastRingVisible = arcVisible;
+          if (ring) ring.style.opacity = arcVisible ? '1' : '0';
         }
       }
 
@@ -6731,7 +6645,6 @@
         window.addEventListener('orientationchange', applyViewport);
       }
 
-      initRingTicks();
       bindWheelDatePicker();
       bindKeyboardViewport();
       bindHistoryGestures();
