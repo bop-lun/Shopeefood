@@ -427,13 +427,12 @@
       position: absolute;
       top: 10%;
       left: 50%;
-      width: 17px;
-      height: 17px;
+      width: 16.5px;
+      height: 16.5px;
       border-radius: 50%;
-      background: linear-gradient(180deg, #D94E00 0%, #B83D00 100%);
-      box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.38),
-                  inset 0 -0.5px 0.5px rgba(96, 26, 0, 0.35),
-                  0 0 0 0.75px rgba(128, 36, 0, 0.28);
+      background: #E04F00;
+      box-shadow: inset 0 0.75px 0.5px rgba(255, 255, 255, 0.32),
+                  inset 0 -0.5px 0.5px rgba(140, 40, 0, 0.24);
       transform: translate(-50%, -50%) scale(1) translateZ(0);
       display: flex;
       align-items: center;
@@ -712,61 +711,6 @@
       will-change: opacity, transform;
       transform: translate3d(0, 0, 0) scale(1);
       opacity: 1;
-    }
-
-    /* Apple SwiftUI numericText-style per-digit blur + fade transition */
-    .num-slot {
-      position: relative;
-      display: inline-grid;
-      align-items: baseline;
-      justify-items: center;
-      overflow: visible;
-    }
-
-    .num-ch {
-      grid-area: 1 / 1;
-      display: inline-block;
-      will-change: transform, opacity, filter;
-      transform: translate3d(0, 0, 0) scale(1);
-      opacity: 1;
-      filter: blur(0px);
-    }
-
-    .num-ch.is-out {
-      pointer-events: none;
-      animation: numBlurOutUp 340ms var(--bento-ease-spring) var(--nd, 0ms) forwards;
-    }
-
-    .num-ch.is-in {
-      animation: numBlurInUp 420ms var(--bento-ease-spring) var(--nd, 0ms) both;
-    }
-
-    .num-ch.is-out.is-down {
-      animation-name: numBlurOutDown;
-    }
-
-    .num-ch.is-in.is-down {
-      animation-name: numBlurInDown;
-    }
-
-    @keyframes numBlurOutUp {
-      0% { opacity: 1; filter: blur(0px); transform: translate3d(0, 0, 0) scale(1); }
-      100% { opacity: 0; filter: blur(3.5px); transform: translate3d(0, -42%, 0) scale(0.92); }
-    }
-
-    @keyframes numBlurInUp {
-      0% { opacity: 0; filter: blur(3.5px); transform: translate3d(0, 42%, 0) scale(0.92); }
-      100% { opacity: 1; filter: blur(0px); transform: translate3d(0, 0, 0) scale(1); }
-    }
-
-    @keyframes numBlurOutDown {
-      0% { opacity: 1; filter: blur(0px); transform: translate3d(0, 0, 0) scale(1); }
-      100% { opacity: 0; filter: blur(3.5px); transform: translate3d(0, 42%, 0) scale(0.92); }
-    }
-
-    @keyframes numBlurInDown {
-      0% { opacity: 0; filter: blur(3.5px); transform: translate3d(0, -42%, 0) scale(0.92); }
-      100% { opacity: 1; filter: blur(0px); transform: translate3d(0, 0, 0) scale(1); }
     }
 
     .goal-slot-wrap[data-mode="normal"] .goal-slot-normal {
@@ -1156,14 +1100,21 @@
 
     .op-fab-stack {
       position: fixed;
-      right: max(12px, calc((100vw - 460px) / 2 + 12px));
-      bottom: calc(env(safe-area-inset-bottom, 0px) + 8px);
+      right: max(10px, calc((100vw - 460px) / 2 + 10px));
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
       z-index: 90;
       display: flex;
       flex-direction: column;
-      align-items: flex-end;
-      gap: 8px;
-      pointer-events: none;
+      align-items: center;
+      gap: 6px;
+      padding: 5px;
+      border-radius: var(--bento-radius-pill);
+      background: rgba(255, 255, 255, 0.74);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      backdrop-filter: blur(20px) saturate(180%);
+      border: 0.5px solid rgba(0, 0, 0, 0.07);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 8px 24px rgba(0, 0, 0, 0.09);
+      pointer-events: auto;
       opacity: 1;
       transform: translate3d(0, 0, 0) scale(1);
       -webkit-backface-visibility: hidden;
@@ -1176,51 +1127,15 @@
       transform: translate3d(0, 10px, 0) scale(0.94);
     }
 
-    body.sheet-open .op-fab-stack .btn-op-glass,
-    body.sheet-open .op-fab-stack .op-fab-label {
+    body.sheet-open .op-fab-stack .btn-op-glass {
       pointer-events: none;
-    }
-
-    .op-fab-row {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 7px;
-    }
-
-    .op-fab-label {
-      pointer-events: auto;
-      cursor: pointer;
-      font-size: 11px;
-      font-weight: 600;
-      line-height: 1;
-      letter-spacing: -0.1px;
-      color: #1C1C1E;
-      padding: 4px 8px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.90);
-      -webkit-backdrop-filter: blur(14px) saturate(180%);
-      backdrop-filter: blur(14px) saturate(180%);
-      border: 0.5px solid rgba(0, 0, 0, 0.06);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-      white-space: nowrap;
-      -webkit-tap-highlight-color: transparent;
-      -webkit-user-select: none;
-      user-select: none;
-      touch-action: manipulation;
-      transition: transform 140ms cubic-bezier(0.32, 0.72, 0, 1), opacity 140ms ease;
-    }
-
-    .op-fab-label:active {
-      transform: scale(0.94);
-      opacity: 0.85;
     }
 
     .btn-op-glass {
       pointer-events: auto;
       position: relative;
-      width: 46px;
-      height: 46px;
+      width: 42px;
+      height: 42px;
       aspect-ratio: 1 / 1;
       padding: 0;
       border: none;
@@ -3510,7 +3425,7 @@
       pointer-events: none;
       transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-med) var(--ease-out);
       white-space: nowrap;
-      max-width: calc(min(100vw, 460px) - 166px);
+      max-width: calc(min(100vw, 460px) - 86px);
       overflow: hidden;
     }
 
@@ -3674,8 +3589,7 @@
         <div id="ringWrap" class="ring-wrap" aria-label="Vòng tiến độ mục tiêu">
           <svg class="ring-svg" width="104" height="104" viewBox="0 0 100 100" fill="none" aria-hidden="true">
             <circle class="ring-glass-track" cx="50" cy="50" r="40" fill="none" stroke="rgba(255, 102, 0, 0.14)" stroke-width="16"></circle>
-            <circle id="ringProgress" class="ring-progress-arc" cx="50" cy="50" r="40" fill="none" stroke="rgba(255, 102, 0, 0.94)" stroke-width="16" stroke-linecap="round" transform="rotate(-90 50 50)" stroke-dasharray="251.33 251.33" stroke-dashoffset="251.33" style="stroke-dashoffset:251.33;opacity:0"></circle>
-            <circle id="ringGlassGloss" class="ring-progress-arc" cx="50" cy="50" r="40" fill="none" stroke="rgba(255, 255, 255, 0.22)" stroke-width="5.5" stroke-linecap="round" transform="rotate(-90 50 50)" stroke-dasharray="251.33 251.33" stroke-dashoffset="251.33" style="stroke-dashoffset:251.33;opacity:0"></circle>
+            <circle id="ringProgress" class="ring-progress-arc" cx="50" cy="50" r="40" fill="none" stroke="#FF6600" stroke-width="16" stroke-linecap="round" transform="rotate(-90 50 50)" stroke-dasharray="251.33 251.33" stroke-dashoffset="251.33" style="stroke-dashoffset:251.33;opacity:0"></circle>
             <circle cx="50" cy="50" r="47.8" fill="none" stroke="rgba(255, 255, 255, 0.72)" stroke-width="0.9"></circle>
             <circle cx="50" cy="50" r="32.2" fill="none" stroke="rgba(255, 255, 255, 0.72)" stroke-width="0.9"></circle>
           </svg>
@@ -3819,32 +3733,23 @@
 
   <!-- Floating Right-Thumb Liquid Glass Operator Column (+ Add / − Expense / × Quick Delete) -->
   <div id="opFabStack" class="op-fab-stack" role="group" aria-label="Thao tác thu chi">
-    <div class="op-fab-row">
-      <span class="op-fab-label" data-fab-target="btnAddOrder">Thêm đơn</span>
-      <button type="button" id="btnAddOrder" class="btn-op-glass" aria-label="Thêm đơn">
-        <svg class="btn-op-icon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="12" y1="6" x2="12" y2="18"></line>
-          <line x1="6" y1="12" x2="18" y2="12"></line>
-        </svg>
-      </button>
-    </div>
-    <div class="op-fab-row">
-      <span class="op-fab-label" data-fab-target="btnAddExpense">Chi phí</span>
-      <button type="button" id="btnAddExpense" class="btn-op-glass" aria-label="Trừ chi phí">
-        <svg class="btn-op-icon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="6" y1="12" x2="18" y2="12"></line>
-        </svg>
-      </button>
-    </div>
-    <div class="op-fab-row">
-      <span class="op-fab-label" data-fab-target="btnQuickDeleteOrder">Xoá đơn</span>
-      <button type="button" id="btnQuickDeleteOrder" class="btn-op-glass is-dark" aria-label="Xoá đơn nhanh">
-        <svg class="btn-op-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="7" y1="7" x2="17" y2="17"></line>
-          <line x1="17" y1="7" x2="7" y2="17"></line>
-        </svg>
-      </button>
-    </div>
+    <button type="button" id="btnAddOrder" class="btn-op-glass" aria-label="Thêm đơn">
+      <svg class="btn-op-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="12" y1="6" x2="12" y2="18"></line>
+        <line x1="6" y1="12" x2="18" y2="12"></line>
+      </svg>
+    </button>
+    <button type="button" id="btnAddExpense" class="btn-op-glass" aria-label="Trừ chi phí">
+      <svg class="btn-op-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="6" y1="12" x2="18" y2="12"></line>
+      </svg>
+    </button>
+    <button type="button" id="btnQuickDeleteOrder" class="btn-op-glass is-dark" aria-label="Xoá đơn nhanh">
+      <svg class="btn-op-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="7" y1="7" x2="17" y2="17"></line>
+        <line x1="17" y1="7" x2="7" y2="17"></line>
+      </svg>
+    </button>
   </div>
 
   <!-- Order Bottom Sheet -->
@@ -4195,7 +4100,6 @@
         ringMicroPulseTimer: null,
         goalPillPulseTimer: null,
         jpyFlipTimer: null,
-        numBlurTimers: {},
         quickDelBumpTimer: null,
         audioCtx: null,
         pendingDeletes: [],
@@ -4583,70 +4487,6 @@
           }
         }
         rafIds.set(key, requestAnimationFrame(step));
-      }
-
-      // Apple SwiftUI numericText-style per-digit blur + fade + vertical glide
-      function animateNumericBlurFade(key, el, target, formatter) {
-        if (!el) return;
-        var nextVal = Math.round(Number(target) || 0);
-        var nextText = formatter(nextVal);
-        if (!prevValues.has(key)) {
-          prevValues.set(key, nextVal);
-          el.textContent = nextText;
-          return;
-        }
-        var fromVal = prevValues.get(key);
-        if (fromVal === nextVal) return;
-
-        prevValues.set(key, nextVal);
-        if (ui.numBlurTimers[key]) {
-          clearTimeout(ui.numBlurTimers[key]);
-          delete ui.numBlurTimers[key];
-        }
-        if (prefersReducedMotion()) {
-          el.textContent = nextText;
-          return;
-        }
-        var prevText = formatter(fromVal);
-        if (prevText === nextText) {
-          el.textContent = nextText;
-          return;
-        }
-        var isDown = nextVal < fromVal;
-        var maxLen = Math.max(prevText.length, nextText.length);
-        var prevPad = prevText.length < maxLen ? new Array(maxLen - prevText.length + 1).join('\u0000') + prevText : prevText;
-        var nextPad = nextText.length < maxLen ? new Array(maxLen - nextText.length + 1).join('\u0000') + nextText : nextText;
-        var html = '';
-        var changedIdx = 0;
-        var maxDelay = 0;
-        for (var i = 0; i < maxLen; i++) {
-          var oc = prevPad.charAt(i);
-          var nc = nextPad.charAt(i);
-          var hasOld = oc !== '\u0000';
-          var hasNew = nc !== '\u0000';
-          if (hasOld && hasNew && oc === nc) {
-            html += '<span class="num-ch">' + escapeHtml(nc) + '</span>';
-          } else {
-            var delay = Math.min(changedIdx * 16, 112);
-            if (delay > maxDelay) maxDelay = delay;
-            changedIdx++;
-            var dirCls = isDown ? ' is-down' : '';
-            html += '<span class="num-slot">';
-            if (hasOld) {
-              html += '<span class="num-ch is-out' + dirCls + '" style="--nd:' + delay + 'ms" aria-hidden="true">' + escapeHtml(oc) + '</span>';
-            }
-            if (hasNew) {
-              html += '<span class="num-ch is-in' + dirCls + '" style="--nd:' + delay + 'ms">' + escapeHtml(nc) + '</span>';
-            }
-            html += '</span>';
-          }
-        }
-        el.innerHTML = html;
-        el.setAttribute('data-value', nextText);
-        ui.numBlurTimers[key] = setTimeout(function () {
-          el.textContent = nextText;
-          delete ui.numBlurTimers[key];
-        }, 460 + maxDelay);
       }
 
       // Live dot thousands separator with caret preservation
@@ -5351,7 +5191,6 @@
 
         var ringWrap = document.getElementById('ringWrap');
         var ring = document.getElementById('ringProgress');
-        var gloss = document.getElementById('ringGlassGloss');
         var tipOrbit = document.getElementById('ringTipOrbit');
 
         if (ringWrap) {
@@ -5360,10 +5199,6 @@
         if (ring) {
           ring.style.strokeDashoffset = dashOffset;
           ring.style.opacity = arcVisible ? '1' : '0';
-        }
-        if (gloss) {
-          gloss.style.strokeDashoffset = dashOffset;
-          gloss.style.opacity = arcVisible ? '1' : '0';
         }
         if (tipOrbit) {
           tipOrbit.style.transform = 'rotate(' + tipDeg + 'deg) translateZ(0)';
@@ -5530,7 +5365,7 @@
           prevValues.set('goalOverAmt', overAmt);
           overAmtEl.textContent = formatOverdriveCompact(overAmt);
         } else {
-          animateNumericBlurFade('goalOverAmt', overAmtEl, overAmt, formatOverdriveCompact);
+          animateNumber('goalOverAmt', overAmtEl, overAmt, formatOverdriveCompact);
         }
 
         wrap.setAttribute('data-mode', mode);
@@ -5589,7 +5424,7 @@
         updateProgressRing(pct);
 
         animateNumber('ringPct', document.getElementById('ringPercent'), pct, function (v) { return v + '%'; });
-        animateNumericBlurFade('netAmt', document.getElementById('netAmount'), sum.net, formatDots);
+        animateNumber('netAmt', document.getElementById('netAmount'), sum.net, formatDots);
         var prevGoalCur = prevValues.has('goalCur') ? prevValues.get('goalCur') : Math.max(0, sum.net);
         var goalCurTarget = Math.max(0, sum.net);
         var goalCurWholeK = (prevGoalCur % 1000 === 0) && (goalCurTarget % 1000 === 0);
