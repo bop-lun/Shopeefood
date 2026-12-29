@@ -1038,15 +1038,12 @@
       white-space: nowrap;
     }
 
-    .chart-meta {
-      margin-top: 3px;
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--text-secondary);
+    .seven-day-card {
+      padding-bottom: 14px;
     }
 
     .bars-grid {
-      margin-top: 14px;
+      margin-top: 10px;
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
       gap: 6px;
@@ -3017,7 +3014,7 @@
     </section>
 
     <!-- 5. Compact 7-Day Card + Split Month/Day Summary -->
-    <section class="card" aria-label="7 ngày gần nhất">
+    <section class="card seven-day-card" aria-label="7 ngày gần nhất">
       <div class="chart-head">
         <h2 class="card-title">7 ngày gần nhất</h2>
         <span id="chartSelectedVal" class="chart-pill tabular">0 đ</span>
@@ -3034,7 +3031,6 @@
           <div id="revDaySub" class="rev-sub tabular">0 đơn</div>
         </div>
       </div>
-      <div id="chartSelectedMeta" class="chart-meta tabular">Hôm nay • 0 đơn • Chạm cột xem chi tiết</div>
       <div id="sevenDayBars" class="bars-grid"></div>
     </section>
 
@@ -4533,8 +4529,6 @@
         }
 
         document.getElementById('chartSelectedVal').textContent = formatVnd(sel.net);
-        var dayName = sel.isToday ? 'Hôm nay' : formatGroupDate(sel.iso);
-        document.getElementById('chartSelectedMeta').textContent = dayName + ' • ' + sel.orderCount + ' đơn • Chạm cột xem chi tiết';
 
         // Split summary: Tháng (left) / Ngày (right)
         var ym = sel.iso.slice(0, 7);
