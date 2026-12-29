@@ -144,7 +144,7 @@
     }
 
     body.sheet-open .app {
-      transform: scale(0.96) translateZ(0);
+      transform: scale(0.955) translateZ(0);
       border-radius: 20px;
       overflow: clip;
     }
@@ -1582,15 +1582,15 @@
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.28);
-      -webkit-backdrop-filter: blur(4px);
-      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
       z-index: 100;
       display: flex;
       align-items: flex-end;
       justify-content: center;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 320ms cubic-bezier(0.32, 0.72, 0, 1);
+      will-change: opacity;
     }
 
     .sheet-backdrop.open {
@@ -1599,26 +1599,82 @@
     }
 
     .sheet {
-      width: 100%;
-      max-width: 460px;
-      max-height: 92dvh;
-      overflow-y: auto;
-      background: rgba(255, 255, 255, 0.84);
+      position: fixed;
+      left: 10px;
+      right: 10px;
+      bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+      width: calc(100% - 20px);
+      max-width: 440px;
+      margin: 0 auto;
+      max-height: calc(var(--vvh, 100dvh) - 24px - env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      isolation: isolate;
+      background: rgba(255, 255, 255, 0.88);
       -webkit-backdrop-filter: blur(20px) saturate(180%);
       backdrop-filter: blur(20px) saturate(180%);
-      border-top: 1px solid rgba(0, 0, 0, 0.06);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 -16px 44px rgba(0, 0, 0, 0.14);
-      border-radius: 36px 36px 0 0;
-      padding: 10px 12px max(24px, env(safe-area-inset-bottom, 24px));
-      transform: translate3d(0, 104%, 0);
+      border: none;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.16), 0 0 0 1px rgba(0, 0, 0, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      border-radius: 28px;
+      padding: 10px 14px 14px;
+      opacity: 0;
+      transform: translate3d(0, calc(56px - var(--kb-offset, 0px)), 0) scale(0.93);
+      transform-origin: center bottom;
       -webkit-backface-visibility: hidden;
       backface-visibility: hidden;
-      will-change: transform;
-      transition: transform 380ms cubic-bezier(0.32, 0.72, 0, 1);
+      will-change: transform, opacity;
+    }
+
+    body.kb-open .sheet {
+      bottom: 10px;
+      max-height: calc(var(--vvh, 100dvh) - 20px);
     }
 
     .sheet-backdrop.open .sheet {
-      transform: translate3d(0, 0, 0);
+      opacity: 1;
+      transform: translate3d(0, calc(-1 * var(--kb-offset, 0px)), 0) scale(1);
+    }
+
+    body.is-kb-syncing .sheet {
+      transition: none !important;
+    }
+
+    .sheet-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      padding-bottom: 2px;
+    }
+
+    @keyframes sheetRevealUp {
+      from { opacity: 0; transform: translate3d(0, 10px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    @keyframes sheetRevealPop {
+      from { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.85); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .sheet-backdrop {
+        transition: opacity 220ms cubic-bezier(0.4, 0, 1, 1);
+      }
+
+      .sheet-backdrop.open {
+        transition: opacity 240ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .sheet {
+        transition: transform 220ms cubic-bezier(0.4, 0, 1, 1), opacity 220ms cubic-bezier(0.4, 0, 1, 1);
+      }
+
+      .sheet-backdrop.open .sheet {
+        transition: transform 380ms cubic-bezier(0.22, 1.12, 0.36, 1), opacity 260ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
     }
 
     .sheet-grabber {
@@ -1725,20 +1781,22 @@
 
     /* Unified Entry Sheet & Auto-Growing Composer Box */
     .sheet.entry-sheet {
-      min-height: 280px;
-      max-height: 88dvh;
-      overflow-y: auto;
       display: flex;
       flex-direction: column;
-      padding: 10px 12px max(24px, env(safe-area-inset-bottom, 24px));
+      overflow: hidden;
     }
 
     .entry-sheet-form {
       flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
       gap: 10px;
+      padding-bottom: 2px;
     }
 
     .composer-box {
@@ -2657,11 +2715,10 @@
       background: rgba(255, 255, 255, 0.90);
       -webkit-backdrop-filter: blur(24px) saturate(180%);
       backdrop-filter: blur(24px) saturate(180%);
-      border-top: 1px solid rgba(0, 0, 0, 0.06);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 -16px 44px rgba(0, 0, 0, 0.16);
-      border-radius: 32px 32px 0 0;
-      padding: 10px 18px max(26px, env(safe-area-inset-bottom, 26px));
-      transition: transform 380ms cubic-bezier(0.32, 0.72, 0, 1);
+      border: none;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18), 0 0 0 1px rgba(0, 0, 0, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      border-radius: 28px;
+      padding: 10px 18px 18px;
     }
 
     .wheel-picker-frame {
@@ -2819,6 +2876,29 @@
       .wheel-today-btn:active {
         transform: scale(0.92);
         transition: transform 90ms cubic-bezier(0.22, 1, 0.36, 1), opacity 90ms ease;
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .sheet-backdrop.open .sheet-head {
+        animation: sheetRevealUp 280ms cubic-bezier(0.22, 1, 0.36, 1) 40ms backwards;
+      }
+
+      .sheet-backdrop.open .composer-box,
+      .sheet-backdrop.open .goal-tabs,
+      .sheet-backdrop.open #settingsForm,
+      .sheet-backdrop.open .wheel-picker-frame {
+        animation: sheetRevealUp 300ms cubic-bezier(0.22, 1, 0.36, 1) 80ms backwards;
+      }
+
+      .sheet-backdrop.open .composer-controls,
+      .sheet-backdrop.open .wheel-controls {
+        animation: sheetRevealUp 300ms cubic-bezier(0.22, 1, 0.36, 1) 120ms backwards;
+      }
+
+      .sheet-backdrop.open .composer-plus-btn,
+      .sheet-backdrop.open .composer-send-btn {
+        animation: sheetRevealPop 320ms cubic-bezier(0.22, 1.12, 0.36, 1) 120ms backwards;
       }
     }
 
@@ -3168,40 +3248,42 @@
         <h3 id="settingsSheetTitle" class="sheet-title">Cài đặt</h3>
         <button type="button" class="sheet-close" data-close-sheet="settingsSheetBackdrop" aria-label="Đóng">&times;</button>
       </div>
-      <form id="settingsForm" novalidate>
-        <div class="field">
-          <label class="field-label" for="settingDailyGoal">Mục tiêu ngày (VNĐ)</label>
-          <input id="settingDailyGoal" class="input-box tabular" type="text" inputmode="numeric" autocomplete="off" placeholder="">
-        </div>
-        <div class="field">
-          <label class="field-label" for="settingJpyRate">Tỷ giá ¥ Nhật (VNĐ / 1 ¥)</label>
-          <input id="settingJpyRate" class="input-box tabular" type="number" step="0.1" min="0.1" inputmode="decimal" autocomplete="off" placeholder="">
-        </div>
-        <button type="submit" class="btn-full primary">Lưu cài đặt</button>
-      </form>
+      <div class="sheet-scroll">
+        <form id="settingsForm" novalidate>
+          <div class="field">
+            <label class="field-label" for="settingDailyGoal">Mục tiêu ngày (VNĐ)</label>
+            <input id="settingDailyGoal" class="input-box tabular" type="text" inputmode="numeric" autocomplete="off" placeholder="">
+          </div>
+          <div class="field">
+            <label class="field-label" for="settingJpyRate">Tỷ giá ¥ Nhật (VNĐ / 1 ¥)</label>
+            <input id="settingJpyRate" class="input-box tabular" type="number" step="0.1" min="0.1" inputmode="decimal" autocomplete="off" placeholder="">
+          </div>
+          <button type="submit" class="btn-full primary">Lưu cài đặt</button>
+        </form>
 
-      <div class="settings-section">
-        <div class="settings-label">Sao lưu & Khôi phục</div>
-        <div class="backup-grid">
-          <button type="button" id="btnExportJson" class="backup-btn">Xuất JSON</button>
-          <button type="button" id="btnImportJsonTrigger" class="backup-btn">Nhập JSON</button>
-          <button type="button" id="btnExportCsv" class="backup-btn">Xuất CSV</button>
-        </div>
-        <input id="importJsonInput" type="file" accept=".json,application/json" style="display:none;">
+        <div class="settings-section">
+          <div class="settings-label">Sao lưu & Khôi phục</div>
+          <div class="backup-grid">
+            <button type="button" id="btnExportJson" class="backup-btn">Xuất JSON</button>
+            <button type="button" id="btnImportJsonTrigger" class="backup-btn">Nhập JSON</button>
+            <button type="button" id="btnExportCsv" class="backup-btn">Xuất CSV</button>
+          </div>
+          <input id="importJsonInput" type="file" accept=".json,application/json" style="display:none;">
 
-        <div id="importChoiceBox" class="import-box">
-          <div id="importChoiceText" class="import-text">Tìm thấy 0 bản ghi trong file sao lưu.</div>
-          <div class="import-btns">
-            <button type="button" id="btnImportMerge" class="mini-btn dark">Gộp dữ liệu</button>
-            <button type="button" id="btnImportOverwrite" class="mini-btn accent">Ghi đè</button>
-            <button type="button" id="btnImportCancel" class="mini-btn gray">Hủy</button>
+          <div id="importChoiceBox" class="import-box">
+            <div id="importChoiceText" class="import-text">Tìm thấy 0 bản ghi trong file sao lưu.</div>
+            <div class="import-btns">
+              <button type="button" id="btnImportMerge" class="mini-btn dark">Gộp dữ liệu</button>
+              <button type="button" id="btnImportOverwrite" class="mini-btn accent">Ghi đè</button>
+              <button type="button" id="btnImportCancel" class="mini-btn gray">Hủy</button>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="settings-section">
-        <div class="settings-label">Dữ liệu</div>
-        <button type="button" id="btnClearAll" class="btn-full danger-outline">Xóa toàn bộ dữ liệu</button>
+        <div class="settings-section">
+          <div class="settings-label">Dữ liệu</div>
+          <button type="button" id="btnClearAll" class="btn-full danger-outline">Xóa toàn bộ dữ liệu</button>
+        </div>
       </div>
     </div>
   </div>
@@ -3214,72 +3296,73 @@
         <h2 id="goalsSheetTitle" class="sheet-title">Mục tiêu &amp; Trả nợ</h2>
         <button type="button" class="sheet-close" data-close-sheet="goalsSheetBackdrop" aria-label="Đóng">&times;</button>
       </div>
+      <div class="sheet-scroll">
+        <div id="goalTabs" class="goal-tabs" data-tab="debt" role="tablist">
+          <div class="goal-tab-indicator" aria-hidden="true"></div>
+          <button type="button" class="goal-tab-btn active" data-goal-tab="debt" role="tab" aria-selected="true">Trả nợ</button>
+          <button type="button" class="goal-tab-btn" data-goal-tab="goal" role="tab" aria-selected="false">Mục tiêu</button>
+        </div>
 
-      <div id="goalTabs" class="goal-tabs" data-tab="debt" role="tablist">
-        <div class="goal-tab-indicator" aria-hidden="true"></div>
-        <button type="button" class="goal-tab-btn active" data-goal-tab="debt" role="tab" aria-selected="true">Trả nợ</button>
-        <button type="button" class="goal-tab-btn" data-goal-tab="goal" role="tab" aria-selected="false">Mục tiêu</button>
-      </div>
+        <div id="goalsList" class="goals-list"></div>
 
-      <div id="goalsList" class="goals-list"></div>
+        <button type="button" id="btnToggleGoalForm" class="btn-full goal-add-trigger">+ Thêm khoản mới</button>
 
-      <button type="button" id="btnToggleGoalForm" class="btn-full goal-add-trigger">+ Thêm khoản mới</button>
-
-      <form id="goalCreateForm" class="goal-create-form" novalidate>
-        <div id="goalComposer" class="composer-box">
-          <div class="composer-top">
-            <button type="button" class="composer-date-pill" data-open-date-picker="goalDateInput" aria-label="Chọn ngày">
-              <span id="goalDateDisplay" class="composer-date-text tabular">28/12/2026</span>
-            </button>
-            <input id="goalDateInput" type="hidden" value="">
-          </div>
-          <div class="composer-body">
-            <textarea id="goalNameInput" class="composer-textarea composer-text-field" rows="1" maxlength="240" autocomplete="off" placeholder="" aria-label="Tên khoản"></textarea>
-            <div class="composer-amount-row">
-              <label class="composer-sub-label" for="goalTotalInput" id="goalTotalLabel">Số tiền</label>
-              <input id="goalTotalInput" class="composer-clean-input tabular" type="text" inputmode="numeric" autocomplete="off" placeholder="">
+        <form id="goalCreateForm" class="goal-create-form" novalidate>
+          <div id="goalComposer" class="composer-box">
+            <div class="composer-top">
+              <button type="button" class="composer-date-pill" data-open-date-picker="goalDateInput" aria-label="Chọn ngày">
+                <span id="goalDateDisplay" class="composer-date-text tabular">28/12/2026</span>
+              </button>
+              <input id="goalDateInput" type="hidden" value="">
             </div>
-            <div id="goalFormError" class="form-error">Nhập tên và số tiền lớn hơn 0.</div>
-          </div>
-          <div id="goalExtraDrawer" class="composer-extra" aria-hidden="true">
-            <div class="composer-extra-inner">
-              <div class="composer-extra-content">
-                <div class="composer-extra-row" id="goalDueField">
-                  <label class="composer-sub-label" for="goalDueInput">Hạn trả</label>
-                  <div class="goal-due-picker-row">
-                    <button type="button" class="picker-box goal-due-picker" id="goalDuePickerBox" data-open-date-picker="goalDueInput" aria-label="Hạn trả">
-                      <span id="goalDueDisplay" class="picker-display is-placeholder">Chọn ngày</span>
-                    </button>
-                    <input id="goalDueInput" type="hidden" value="">
-                    <button type="button" id="btnClearGoalDue" class="goal-due-clear" aria-label="Xóa hạn trả" style="display:none;">&times;</button>
+            <div class="composer-body">
+              <textarea id="goalNameInput" class="composer-textarea composer-text-field" rows="1" maxlength="240" autocomplete="off" placeholder="" aria-label="Tên khoản"></textarea>
+              <div class="composer-amount-row">
+                <label class="composer-sub-label" for="goalTotalInput" id="goalTotalLabel">Số tiền</label>
+                <input id="goalTotalInput" class="composer-clean-input tabular" type="text" inputmode="numeric" autocomplete="off" placeholder="">
+              </div>
+              <div id="goalFormError" class="form-error">Nhập tên và số tiền lớn hơn 0.</div>
+            </div>
+            <div id="goalExtraDrawer" class="composer-extra" aria-hidden="true">
+              <div class="composer-extra-inner">
+                <div class="composer-extra-content">
+                  <div class="composer-extra-row" id="goalDueField">
+                    <label class="composer-sub-label" for="goalDueInput">Hạn trả</label>
+                    <div class="goal-due-picker-row">
+                      <button type="button" class="picker-box goal-due-picker" id="goalDuePickerBox" data-open-date-picker="goalDueInput" aria-label="Hạn trả">
+                        <span id="goalDueDisplay" class="picker-display is-placeholder">Chọn ngày</span>
+                      </button>
+                      <input id="goalDueInput" type="hidden" value="">
+                      <button type="button" id="btnClearGoalDue" class="goal-due-clear" aria-label="Xóa hạn trả" style="display:none;">&times;</button>
+                    </div>
                   </div>
-                </div>
-                <div class="composer-extra-row" id="goalInitField">
-                  <label class="composer-sub-label" for="goalInitInput" id="goalInitLabel">Đã trả</label>
-                  <input id="goalInitInput" class="composer-clean-input tabular" type="text" inputmode="numeric" autocomplete="off" placeholder="">
+                  <div class="composer-extra-row" id="goalInitField">
+                    <label class="composer-sub-label" for="goalInitInput" id="goalInitLabel">Đã trả</label>
+                    <input id="goalInitInput" class="composer-clean-input tabular" type="text" inputmode="numeric" autocomplete="off" placeholder="">
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-          <div class="composer-controls">
-            <div class="composer-controls-left">
-              <button type="button" id="btnGoalToggleExtra" class="composer-plus-btn" aria-expanded="false" aria-controls="goalExtraDrawer" aria-label="Tuỳ chọn thêm">
-                <svg class="composer-plus-icon" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
-                  <line x1="9" y1="3.5" x2="9" y2="14.5"></line>
-                  <line x1="3.5" y1="9" x2="14.5" y2="9"></line>
+            <div class="composer-controls">
+              <div class="composer-controls-left">
+                <button type="button" id="btnGoalToggleExtra" class="composer-plus-btn" aria-expanded="false" aria-controls="goalExtraDrawer" aria-label="Tuỳ chọn thêm">
+                  <svg class="composer-plus-icon" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+                    <line x1="9" y1="3.5" x2="9" y2="14.5"></line>
+                    <line x1="3.5" y1="9" x2="14.5" y2="9"></line>
+                  </svg>
+                </button>
+                <button type="button" id="btnCancelNewGoal" class="composer-cancel-link">Huỷ</button>
+              </div>
+              <button type="submit" id="btnSaveNewGoal" class="composer-send-btn" aria-label="Lưu">
+                <svg class="composer-send-arrow" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="9" y1="14" x2="9" y2="4.5"></line>
+                  <polyline points="4.75 8.5 9 4.25 13.25 8.5"></polyline>
                 </svg>
               </button>
-              <button type="button" id="btnCancelNewGoal" class="composer-cancel-link">Huỷ</button>
             </div>
-            <button type="submit" id="btnSaveNewGoal" class="composer-send-btn" aria-label="Lưu">
-              <svg class="composer-send-arrow" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="9" y1="14" x2="9" y2="4.5"></line>
-                <polyline points="4.75 8.5 9 4.25 13.25 8.5"></polyline>
-              </svg>
-            </button>
           </div>
-        </div>
-      </form>
+        </form>
+      </div>
     </div>
   </div>
 
@@ -6509,8 +6592,52 @@
         }
       }, { passive: false });
 
+      function bindKeyboardViewport() {
+        var root = document.documentElement;
+        var vv = window.visualViewport;
+        var kbSyncTimer = null;
+        var rafScroll = 0;
+        var lastKbOffset = -1;
+
+        function applyViewport() {
+          var ih = Number(window.innerHeight) || 0;
+          var vh = (vv && Number(vv.height) > 0) ? Number(vv.height) : ih;
+          var ot = (vv && Number(vv.offsetTop) > 0) ? Number(vv.offsetTop) : 0;
+          var kbOffset = Math.max(0, Math.round(ih - vh - ot));
+          var vvh = Math.max(200, Math.round(vh));
+
+          if (lastKbOffset !== -1 && kbOffset !== lastKbOffset) {
+            document.body.classList.add('is-kb-syncing');
+            if (kbSyncTimer) clearTimeout(kbSyncTimer);
+            kbSyncTimer = setTimeout(function () {
+              document.body.classList.remove('is-kb-syncing');
+              kbSyncTimer = null;
+            }, 140);
+          }
+          lastKbOffset = kbOffset;
+
+          root.style.setProperty('--kb-offset', kbOffset + 'px');
+          root.style.setProperty('--vvh', vvh + 'px');
+          document.body.classList.toggle('kb-open', kbOffset > 0);
+        }
+
+        applyViewport();
+        if (vv && typeof vv.addEventListener === 'function') {
+          vv.addEventListener('resize', applyViewport);
+          vv.addEventListener('scroll', function () {
+            if (rafScroll) return;
+            rafScroll = requestAnimationFrame(function () {
+              rafScroll = 0;
+              applyViewport();
+            });
+          });
+        }
+        window.addEventListener('orientationchange', applyViewport);
+      }
+
       initRingTicks();
       bindWheelDatePicker();
+      bindKeyboardViewport();
       bindHistoryGestures();
       renderAll();
 
