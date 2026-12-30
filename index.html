@@ -1215,48 +1215,45 @@
     .quick-trigger-row {
       display: flex;
       justify-content: center;
-      margin: -2px 0;
+      margin: -4px 0;
     }
 
     .quick-strip-toggle {
       position: relative;
-      width: 34px;
-      height: 24px;
+      width: 44px;
+      height: 22px;
       padding: 0;
-      border-radius: var(--bento-radius-pill);
+      border-radius: 999px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: var(--bento-text-muted);
-      background: rgba(255, 255, 255, 0.74);
-      -webkit-backdrop-filter: blur(20px) saturate(180%);
-      backdrop-filter: blur(20px) saturate(180%);
-      border: 0.5px solid rgba(0, 0, 0, 0.07);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 2px 8px rgba(0, 0, 0, 0.045);
-      transform: translate3d(0, 0, 0) scale(1);
-      -webkit-backface-visibility: hidden;
-      backface-visibility: hidden;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      color: rgba(17, 17, 17, 0.34);
+      transform: translateZ(0) scale(1);
     }
 
     .quick-strip-toggle::after {
       content: "";
       position: absolute;
-      inset: -8px -12px;
-      border-radius: var(--bento-radius-pill);
+      inset: -6px -8px;
     }
 
     .quick-strip-toggle:active {
-      transform: translate3d(0, 0, 0) scale(0.88);
-      background: rgba(255, 255, 255, 0.94);
-      color: var(--text);
+      color: rgba(17, 17, 17, 0.62);
+      transform: translateZ(0) scale(0.90);
       opacity: 1;
+      transition: none !important;
     }
 
     .quick-strip-toggle.is-open {
-      color: var(--bento-accent);
-      background: rgba(255, 255, 255, 0.92);
-      border-color: rgba(255, 102, 0, 0.18);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 4px 12px rgba(255, 102, 0, 0.10);
+      color: rgba(17, 17, 17, 0.56);
+      background: transparent;
+      border: none;
+      box-shadow: none;
     }
 
     .quick-strip-chevron {
@@ -1267,7 +1264,6 @@
 
     .quick-strip-toggle.is-open .quick-strip-chevron {
       transform: rotate(90deg) translateZ(0);
-      color: var(--bento-accent);
     }
 
     .quick-strip-drawer {
@@ -1284,124 +1280,67 @@
     .quick-strip-inner {
       overflow: hidden;
       min-height: 0;
-      margin: 0 -8px;
-      padding: 0 8px;
+      padding: 0;
     }
 
     .quick-strip-pad {
-      padding: 8px 0 6px;
+      padding: 4px 0 2px;
     }
 
     .chips-grid {
-      position: relative;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 4px;
-      padding: 4px;
-      border-radius: var(--bento-radius-pill);
-      background: rgba(255, 255, 255, 0.76);
-      -webkit-backdrop-filter: blur(20px) saturate(180%);
-      backdrop-filter: blur(20px) saturate(180%);
-      border: 0.5px solid rgba(0, 0, 0, 0.065);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.94), 0 6px 18px rgba(0, 0, 0, 0.05);
+      padding: 0;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
       opacity: 0;
-      transform-origin: 50% 0%;
-      transform: translate3d(0, -8px, 0) scale(0.94);
-      -webkit-backface-visibility: hidden;
-      backface-visibility: hidden;
+      transform: translate3d(0, -4px, 0);
       will-change: transform, opacity;
     }
 
     .quick-strip-drawer.is-open .chips-grid {
       opacity: 1;
-      transform: translate3d(0, 0, 0) scale(1);
+      transform: translate3d(0, 0, 0);
     }
 
     .chip-btn {
-      position: relative;
-      isolation: isolate;
       flex: 1 1 0;
       min-width: 0;
-      height: 34px;
-      padding: 0 6px;
+      height: 36px;
+      padding: 0 4px;
       border-radius: var(--bento-radius-pill);
-      background: transparent;
+      background-color: transparent;
       border: none;
       box-shadow: none;
       color: var(--text);
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 600;
       font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
       line-height: 1;
       white-space: nowrap;
       text-align: center;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      opacity: 0;
-      transform: translate3d(0, -5px, 0) scale(0.88);
+      transform: scale(1) translateZ(0);
+      opacity: 1;
       -webkit-backface-visibility: hidden;
       backface-visibility: hidden;
-      will-change: transform, opacity;
     }
 
-    .chip-label {
-      position: relative;
-      z-index: 1;
-      pointer-events: none;
-    }
-
-    .chip-btn::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      z-index: 0;
-      pointer-events: none;
-      background: var(--bento-accent);
-      background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0) 62%);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 3px 10px rgba(255, 102, 0, 0.24);
-      opacity: 0;
-      transform: scale(0.84) translateZ(0);
-    }
-
-    .quick-strip-drawer.is-open .chip-btn {
+    .chip-btn:active,
+    .chip-btn.is-pressed {
+      background-color: rgba(60, 60, 67, 0.12);
+      color: #000000;
+      transform: scale(0.95) translateZ(0);
       opacity: 1;
-      transform: translate3d(0, 0, 0) scale(1);
-    }
-
-    .quick-strip-drawer.is-open .chip-btn:active {
-      color: var(--bento-accent);
-      transform: translate3d(0, 0, 0) scale(0.91);
-      opacity: 1;
-    }
-
-    .quick-strip-drawer.is-open .chip-btn:active::before {
-      background: rgba(255, 102, 0, 0.14);
-      background-image: none;
-      box-shadow: none;
-      opacity: 1;
-      transform: scale(0.96) translateZ(0);
-    }
-
-    .quick-strip-drawer.is-open .chip-btn.is-tapped {
-      color: #FFFFFF;
-      opacity: 1;
-    }
-
-    .quick-strip-drawer.is-open .chip-btn.is-tapped::before {
-      background: var(--bento-accent);
-      background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0) 62%);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 3px 10px rgba(255, 102, 0, 0.24);
-      opacity: 1;
-      transform: scale(1) translateZ(0);
-    }
-
-    @keyframes quickChipSpring {
-      0% { transform: translate3d(0, 0, 0) scale(0.91); }
-      46% { transform: translate3d(0, -1px, 0) scale(1.04); }
-      100% { transform: translate3d(0, 0, 0) scale(1); }
+      transition: none !important;
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -1425,71 +1364,25 @@
       }
 
       .quick-strip-toggle {
-        transition: transform 240ms var(--bento-ease-spring),
-                    background-color 200ms var(--bento-ease-spring),
-                    color 200ms var(--bento-ease-spring),
-                    border-color 200ms var(--bento-ease-spring),
-                    box-shadow 220ms var(--bento-ease-spring);
-      }
-
-      .quick-strip-toggle:active {
-        transition: transform 80ms var(--bento-ease-spring), background-color 80ms ease;
+        transition: transform 140ms cubic-bezier(0.2, 0, 0, 1), color 140ms ease;
       }
 
       .quick-strip-chevron {
-        transition: transform 340ms var(--bento-ease-spring), color 200ms var(--bento-ease-spring);
+        transition: transform 240ms var(--bento-ease-spring);
       }
 
       .quick-strip-drawer {
-        transition: grid-template-rows 250ms var(--bento-ease-spring);
-      }
-
-      .quick-strip-drawer.is-open {
-        transition: grid-template-rows 360ms var(--bento-ease-spring);
+        transition: grid-template-rows 220ms var(--bento-ease-spring);
       }
 
       .chips-grid {
-        transition: transform 220ms var(--bento-ease-spring),
-                    opacity 170ms var(--bento-ease-spring);
-      }
-
-      .quick-strip-drawer.is-open .chips-grid {
-        transition: transform 360ms var(--bento-ease-spring),
-                    opacity 260ms var(--bento-ease-spring);
+        transition: opacity 180ms ease, transform 220ms var(--bento-ease-spring);
       }
 
       .chip-btn {
-        transition: transform 170ms var(--bento-ease-spring) 0ms,
-                    opacity 140ms var(--bento-ease-spring) 0ms,
-                    color 160ms var(--bento-ease-spring) 0ms;
-      }
-
-      .quick-strip-drawer.is-open .chip-btn {
-        transition: transform 340ms var(--bento-ease-spring) var(--chip-delay, 0ms),
-                    opacity 240ms var(--bento-ease-spring) var(--chip-delay, 0ms),
-                    color 160ms var(--bento-ease-spring) 0ms;
-      }
-
-      .quick-strip-drawer.is-open.is-settled .chip-btn {
-        transition-delay: 0ms;
-      }
-
-      .quick-strip-drawer.is-open .chip-btn:active {
-        transition: transform 80ms var(--bento-ease-spring) 0ms, color 80ms ease 0ms;
-      }
-
-      .chip-btn::before {
-        transition: opacity 220ms var(--bento-ease-spring),
-                    transform 240ms var(--bento-ease-spring),
-                    background-color 160ms var(--bento-ease-spring);
-      }
-
-      .quick-strip-drawer.is-open .chip-btn:active::before {
-        transition: opacity 70ms ease, transform 80ms var(--bento-ease-spring);
-      }
-
-      .quick-strip-drawer.is-open .chip-btn.is-tapped {
-        animation: quickChipSpring 340ms var(--bento-ease-spring);
+        transition: background-color 115ms cubic-bezier(0.2, 0, 0, 1),
+                    transform 115ms cubic-bezier(0.2, 0, 0, 1),
+                    color 115ms ease;
       }
     }
 
@@ -1498,10 +1391,8 @@
       .quick-strip-chevron,
       .quick-strip-toggle,
       .chips-grid,
-      .chip-btn,
-      .chip-btn::before {
-        transition: none;
-        animation: none !important;
+      .chip-btn {
+        transition: none !important;
       }
     }
 
@@ -3710,7 +3601,7 @@
     <section class="actions-wrap" aria-label="Nhập đơn nhanh">
       <div class="quick-trigger-row">
         <button type="button" id="quickStripToggle" class="quick-strip-toggle" aria-expanded="false" aria-controls="quickStripDrawer" aria-label="Mở dải nhập đơn nhanh">
-          <svg class="quick-strip-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="quick-strip-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="9.5 6.5 15 12 9.5 17.5"></polyline>
           </svg>
         </button>
@@ -3719,8 +3610,8 @@
         <div class="quick-strip-inner">
           <div class="quick-strip-pad">
             <div id="quickChipsGrid" class="chips-grid">
-              <button type="button" class="chip-btn tabular" data-quick="13500"><span class="chip-label">13.5k</span></button>
-              <button type="button" class="chip-btn tabular" data-quick="20500"><span class="chip-label">20.5k</span></button>
+              <button type="button" class="chip-btn tabular" data-quick="13500">13.5k</button>
+              <button type="button" class="chip-btn tabular" data-quick="20500">20.5k</button>
             </div>
           </div>
         </div>
@@ -4143,10 +4034,6 @@
         audioCtx: null,
         pendingDeletes: [],
         quickStripOpen: false,
-        quickStripSettleTimer: null,
-        quickFlipTimers: [],
-        tappedQuickAmt: null,
-        tappedQuickTimer: null,
         orderTipOpen: false,
         expenseCatOpen: false,
         expenseListScope: 'today',
@@ -6114,129 +6001,66 @@
         var grid = document.getElementById('quickChipsGrid');
         if (!grid) return;
         var values = getQuickChipValues();
-        var doFlip = !!(opts && opts.animateReorder && ui.quickStripOpen && !prefersReducedMotion());
-
         var existing = new Map();
-        var prevRects = new Map();
+        var currentAmts = [];
         Array.prototype.slice.call(grid.children).forEach(function (child) {
           if (!child || !child.getAttribute) return;
           var key = parseInt(child.getAttribute('data-quick'), 10);
           if (!isNaN(key) && key > 0) {
             existing.set(key, child);
-            if (doFlip && typeof child.getBoundingClientRect === 'function') {
-              prevRects.set(key, child.getBoundingClientRect().left);
-            }
+            currentAmts.push(key);
           }
         });
 
-        var valueSet = new Set(values);
+        // Keep key positions stable while typing rapidly (like an iOS keyboard)
+        var ordered = values;
+        if (ui.quickStripOpen && !(opts && opts.forceOrder) && currentAmts.length === values.length) {
+          var currentSet = new Set(currentAmts);
+          var sameSet = values.every(function (v) { return currentSet.has(v); });
+          if (sameSet) {
+            ordered = currentAmts;
+          }
+        }
+
+        var orderedSet = new Set(ordered);
         existing.forEach(function (el, key) {
-          if (!valueSet.has(key) && el.parentNode === grid) {
+          if (!orderedSet.has(key) && el.parentNode === grid) {
             grid.removeChild(el);
           }
         });
 
-        var mid = (values.length - 1) / 2;
-        var orderedBtns = [];
-        var newlyAdded = [];
-        values.forEach(function (amt, idx) {
+        ordered.forEach(function (amt, idx) {
           var btn = existing.get(amt);
-          var isNew = false;
           if (!btn) {
-            isNew = true;
             btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'chip-btn tabular';
             btn.setAttribute('data-quick', String(amt));
-            var lbl = document.createElement('span');
-            lbl.className = 'chip-label';
-            btn.appendChild(lbl);
-          }
-          var labelEl = btn.querySelector('.chip-label');
-          if (!labelEl) {
-            labelEl = document.createElement('span');
-            labelEl.className = 'chip-label';
-            btn.textContent = '';
-            btn.appendChild(labelEl);
           }
           var labelText = formatK(amt);
-          if (labelEl.textContent !== labelText) {
-            labelEl.textContent = labelText;
+          if (btn.textContent !== labelText) {
+            btn.textContent = labelText;
           }
-          var delayMs = Math.round(Math.abs(idx - mid) * 28) + 20;
-          btn.style.setProperty('--chip-delay', delayMs + 'ms');
-          btn.classList.toggle('is-tapped', ui.tappedQuickAmt === amt);
-
           var refNode = grid.children[idx] || null;
           if (refNode !== btn) {
             grid.insertBefore(btn, refNode);
           }
-          orderedBtns.push({ amt: amt, btn: btn });
-          if (isNew) newlyAdded.push(btn);
         });
-
-        if (doFlip) {
-          if (ui.quickFlipTimers && ui.quickFlipTimers.length) {
-            ui.quickFlipTimers.forEach(function (tid) { clearTimeout(tid); });
-            ui.quickFlipTimers = [];
-          }
-          var toFlip = [];
-          orderedBtns.forEach(function (entry) {
-            if (entry.amt === ui.tappedQuickAmt) return;
-            var btn = entry.btn;
-            if (prevRects.has(entry.amt) && typeof btn.getBoundingClientRect === 'function') {
-              var oldLeft = prevRects.get(entry.amt);
-              var newLeft = btn.getBoundingClientRect().left;
-              var dx = oldLeft - newLeft;
-              if (Math.abs(dx) > 1) {
-                btn.style.transition = 'none';
-                btn.style.transform = 'translate3d(' + dx.toFixed(1) + 'px, 0, 0) scale(1)';
-                toFlip.push(btn);
-              }
-            } else if (newlyAdded.indexOf(btn) !== -1) {
-              btn.style.transition = 'none';
-              btn.style.transform = 'scale(0.86) translateZ(0)';
-              btn.style.opacity = '0';
-              toFlip.push(btn);
-            }
-          });
-          if (toFlip.length > 0) {
-            void grid.offsetWidth;
-            toFlip.forEach(function (btn) {
-              btn.style.transition = 'transform 320ms cubic-bezier(0.32, 0.72, 0, 1), opacity 240ms cubic-bezier(0.32, 0.72, 0, 1)';
-              btn.style.transform = '';
-              btn.style.opacity = '';
-              var tid = setTimeout(function () {
-                btn.style.transition = '';
-              }, 340);
-              ui.quickFlipTimers.push(tid);
-            });
-          }
-        }
       }
 
       function setQuickStripOpen(open) {
-        ui.quickStripOpen = !!open;
+        var nextOpen = !!open;
+        if (nextOpen && !ui.quickStripOpen) {
+          ui.quickStripOpen = true;
+          renderQuickChips({ forceOrder: true });
+        } else {
+          ui.quickStripOpen = nextOpen;
+        }
         var drawer = document.getElementById('quickStripDrawer');
         var toggle = document.getElementById('quickStripToggle');
-        if (ui.quickStripSettleTimer) {
-          clearTimeout(ui.quickStripSettleTimer);
-          ui.quickStripSettleTimer = null;
-        }
         if (drawer) {
-          if (ui.quickStripOpen) {
-            drawer.classList.remove('is-settled');
-            drawer.classList.add('is-open');
-            drawer.setAttribute('aria-hidden', 'false');
-            ui.quickStripSettleTimer = setTimeout(function () {
-              drawer.classList.add('is-settled');
-              ui.quickStripSettleTimer = null;
-            }, 440);
-          } else {
-            drawer.classList.remove('is-settled');
-            drawer.classList.remove('is-open');
-            drawer.setAttribute('aria-hidden', 'true');
-          }
+          drawer.classList.toggle('is-open', ui.quickStripOpen);
+          drawer.setAttribute('aria-hidden', ui.quickStripOpen ? 'false' : 'true');
         }
         if (toggle) {
           toggle.classList.toggle('is-open', ui.quickStripOpen);
@@ -6309,7 +6133,7 @@
       function renderAll(opts) {
         renderHeaderAndBanner();
         renderHeroAndMetrics();
-        renderQuickChips({ animateReorder: !!(opts && opts.animateQuickChips) || ui.quickStripOpen });
+        renderQuickChips();
         renderSevenDayChart();
         renderHistory({ skipStagger: !!(opts && opts.skipHistoryStagger) });
         var gs = document.getElementById('goalsSheetBackdrop');
@@ -7458,55 +7282,117 @@
         bd.addEventListener('click', function (e) { if (e.target === bd) closeSheet(bd.id); });
       });
 
-      document.getElementById('quickChipsGrid').addEventListener('click', function (e) {
-        var grid = this;
-        var b = e.target && e.target.closest ? e.target.closest('[data-quick]') : null;
-        if (!b || !grid.contains(b)) return;
-        var amt = parseInt(b.getAttribute('data-quick'), 10);
-        if (!amt || amt <= 0) return;
-        flushPendingDeletes();
-        ui.tappedQuickAmt = amt;
-        if (ui.tappedQuickTimer) clearTimeout(ui.tappedQuickTimer);
-        grid.querySelectorAll('.chip-btn.is-tapped').forEach(function (el) {
-          el.classList.remove('is-tapped');
-        });
-        void b.offsetWidth;
-        b.classList.add('is-tapped');
+      (function bindQuickChipsKeyboardFeedback() {
+        var grid = document.getElementById('quickChipsGrid');
+        if (!grid) return;
+        var pressedBtn = null;
+        var pressTs = 0;
+        var pressStartX = 0;
+        var pressStartY = 0;
+        var hadPointerPress = false;
 
-        var now = new Date();
-        var ord = { id: makeId('o'), base: amt, bonus: 0, tip: 0, date: getLocalDateStr(now), time: getLocalTimeStr(now), timestamp: now.getTime() };
-        state.orders.push(ord);
-        ui.selectedChartDate = ord.date;
-        saveState();
-        renderHeaderAndBanner();
-        renderGoalHeaderBtn();
-        renderHeroAndMetrics();
-        renderSevenDayChart();
-        renderHistory({ skipStagger: true });
-        var gs = document.getElementById('goalsSheetBackdrop');
-        if (gs && gs.classList.contains('open')) renderGoalsSheet();
-        var es = document.getElementById('expenseListSheetBackdrop');
-        if (es && es.classList.contains('open')) renderExpenseListSheet();
-
-        ui.tappedQuickTimer = setTimeout(function () {
-          ui.tappedQuickAmt = null;
-          ui.tappedQuickTimer = null;
-          grid.querySelectorAll('.chip-btn.is-tapped').forEach(function (el) {
-            el.classList.remove('is-tapped');
-          });
-          renderQuickChips({ animateReorder: ui.quickStripOpen });
-        }, 280);
-        showToast('Đã thêm +' + formatVnd(amt), function () {
-          if (ui.tappedQuickTimer) {
-            clearTimeout(ui.tappedQuickTimer);
-            ui.tappedQuickTimer = null;
+        function pressChipInstant(btn) {
+          if (!btn) return;
+          if (btn.__relTimer) {
+            clearTimeout(btn.__relTimer);
+            btn.__relTimer = null;
           }
-          ui.tappedQuickAmt = null;
-          state.orders = state.orders.filter(function (o) { return o.id !== ord.id; });
-          saveState();
-          renderAll({ animateQuickChips: ui.quickStripOpen });
+          btn.classList.add('is-pressed');
+          pressTs = (window.performance && typeof window.performance.now === 'function')
+            ? window.performance.now()
+            : Date.now();
+        }
+
+        function releaseChipCrisp(btn, immediate) {
+          if (!btn) return;
+          if (btn.__relTimer) {
+            clearTimeout(btn.__relTimer);
+            btn.__relTimer = null;
+          }
+          if (immediate) {
+            btn.classList.remove('is-pressed');
+            return;
+          }
+          var nowTs = (window.performance && typeof window.performance.now === 'function')
+            ? window.performance.now()
+            : Date.now();
+          var rem = Math.max(0, 65 - (nowTs - pressTs));
+          if (rem === 0) {
+            btn.classList.remove('is-pressed');
+          } else {
+            btn.__relTimer = setTimeout(function () {
+              btn.__relTimer = null;
+              btn.classList.remove('is-pressed');
+            }, rem);
+          }
+        }
+
+        grid.addEventListener('pointerdown', function (e) {
+          if (e.button !== undefined && e.button !== 0) return;
+          var btn = e.target && e.target.closest ? e.target.closest('[data-quick]') : null;
+          if (!btn || !grid.contains(btn)) return;
+          if (pressedBtn && pressedBtn !== btn) {
+            releaseChipCrisp(pressedBtn, true);
+          }
+          hadPointerPress = true;
+          pressedBtn = btn;
+          pressStartX = typeof e.clientX === 'number' ? e.clientX : 0;
+          pressStartY = typeof e.clientY === 'number' ? e.clientY : 0;
+          pressChipInstant(btn);
         });
-      });
+
+        grid.addEventListener('pointermove', function (e) {
+          if (!pressedBtn) return;
+          if (typeof e.clientX === 'number' && typeof e.clientY === 'number') {
+            if (Math.abs(e.clientX - pressStartX) > 10 || Math.abs(e.clientY - pressStartY) > 10) {
+              releaseChipCrisp(pressedBtn, true);
+              pressedBtn = null;
+            }
+          }
+        });
+
+        grid.addEventListener('pointerup', function () {
+          if (!pressedBtn) return;
+          releaseChipCrisp(pressedBtn, false);
+          pressedBtn = null;
+        });
+
+        grid.addEventListener('pointercancel', function () {
+          if (!pressedBtn) return;
+          releaseChipCrisp(pressedBtn, true);
+          pressedBtn = null;
+        });
+
+        grid.addEventListener('pointerleave', function () {
+          if (!pressedBtn) return;
+          releaseChipCrisp(pressedBtn, true);
+          pressedBtn = null;
+        });
+
+        grid.addEventListener('click', function (e) {
+          var b = e.target && e.target.closest ? e.target.closest('[data-quick]') : null;
+          if (!b || !grid.contains(b)) return;
+          if (!hadPointerPress) {
+            pressChipInstant(b);
+            releaseChipCrisp(b, false);
+          }
+          hadPointerPress = false;
+          var amt = parseInt(b.getAttribute('data-quick'), 10);
+          if (!amt || amt <= 0) return;
+          flushPendingDeletes();
+          var now = new Date();
+          var ord = { id: makeId('o'), base: amt, bonus: 0, tip: 0, date: getLocalDateStr(now), time: getLocalTimeStr(now), timestamp: now.getTime() };
+          state.orders.push(ord);
+          ui.selectedChartDate = ord.date;
+          saveState();
+          renderAll({ skipHistoryStagger: true });
+          showToast('Đã thêm +' + formatVnd(amt), function () {
+            state.orders = state.orders.filter(function (o) { return o.id !== ord.id; });
+            saveState();
+            renderAll();
+          });
+        });
+      })();
 
       document.querySelectorAll('#expenseCatGrid .cat-btn').forEach(function (b) {
         b.addEventListener('click', function () {
