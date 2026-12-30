@@ -1215,97 +1215,112 @@
     .quick-trigger-row {
       display: flex;
       justify-content: center;
-      margin-top: 2px;
+      margin: -2px 0;
     }
 
     .quick-strip-toggle {
-      height: 28px;
-      padding: 0 12px;
+      position: relative;
+      width: 34px;
+      height: 24px;
+      padding: 0;
       border-radius: var(--bento-radius-pill);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
-      font-size: 11.5px;
-      font-weight: 600;
-      letter-spacing: -0.1px;
       color: var(--bento-text-muted);
       background: rgba(255, 255, 255, 0.74);
-      -webkit-backdrop-filter: blur(18px) saturate(180%);
-      backdrop-filter: blur(18px) saturate(180%);
-      border: 0.5px solid rgba(0, 0, 0, 0.06);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.90), 0 2px 8px rgba(0, 0, 0, 0.04);
-      transform: translateZ(0) scale(1);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      backdrop-filter: blur(20px) saturate(180%);
+      border: 0.5px solid rgba(0, 0, 0, 0.07);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 2px 8px rgba(0, 0, 0, 0.045);
+      transform: translate3d(0, 0, 0) scale(1);
       -webkit-backface-visibility: hidden;
       backface-visibility: hidden;
-      transition: transform var(--bento-duration-press) var(--bento-ease-spring),
-                  background-color 180ms ease,
-                  color 180ms ease;
+    }
+
+    .quick-strip-toggle::after {
+      content: "";
+      position: absolute;
+      inset: -8px -12px;
+      border-radius: var(--bento-radius-pill);
     }
 
     .quick-strip-toggle:active {
-      transform: translateZ(0) scale(var(--bento-scale-press));
-      background: rgba(255, 255, 255, 0.92);
+      transform: translate3d(0, 0, 0) scale(0.88);
+      background: rgba(255, 255, 255, 0.94);
       color: var(--text);
+      opacity: 1;
     }
 
     .quick-strip-toggle.is-open {
-      color: var(--text);
-      background: rgba(255, 255, 255, 0.88);
+      color: var(--bento-accent);
+      background: rgba(255, 255, 255, 0.92);
+      border-color: rgba(255, 102, 0, 0.18);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 4px 12px rgba(255, 102, 0, 0.10);
     }
 
     .quick-strip-chevron {
       display: block;
+      transform-origin: 50% 50%;
       transform: rotate(0deg) translateZ(0);
-      transition: transform 280ms var(--bento-ease-spring);
     }
 
     .quick-strip-toggle.is-open .quick-strip-chevron {
-      transform: rotate(180deg) translateZ(0);
+      transform: rotate(90deg) translateZ(0);
       color: var(--bento-accent);
     }
 
     .quick-strip-drawer {
       display: grid;
       grid-template-rows: 0fr;
-      opacity: 0;
       pointer-events: none;
-      transform: translate3d(0, -6px, 0) scale(0.96);
-      transform-origin: center top;
-      will-change: grid-template-rows, opacity, transform;
-      transition: grid-template-rows 300ms var(--bento-ease-spring),
-                  opacity 240ms var(--bento-ease-spring),
-                  transform 300ms var(--bento-ease-spring);
     }
 
     .quick-strip-drawer.is-open {
       grid-template-rows: 1fr;
-      opacity: 1;
       pointer-events: auto;
-      transform: translate3d(0, 0, 0) scale(1);
     }
 
     .quick-strip-inner {
       overflow: hidden;
       min-height: 0;
-      padding: 8px 2px 2px;
+      margin: 0 -8px;
+      padding: 0 8px;
+    }
+
+    .quick-strip-pad {
+      padding: 8px 0 6px;
     }
 
     .chips-grid {
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 4px;
       padding: 4px;
       border-radius: var(--bento-radius-pill);
-      background: rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.76);
       -webkit-backdrop-filter: blur(20px) saturate(180%);
       backdrop-filter: blur(20px) saturate(180%);
-      border: 0.5px solid rgba(0, 0, 0, 0.06);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 4px 14px rgba(0, 0, 0, 0.045);
+      border: 0.5px solid rgba(0, 0, 0, 0.065);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.94), 0 6px 18px rgba(0, 0, 0, 0.05);
+      opacity: 0;
+      transform-origin: 50% 0%;
+      transform: translate3d(0, -8px, 0) scale(0.94);
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      will-change: transform, opacity;
+    }
+
+    .quick-strip-drawer.is-open .chips-grid {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
     }
 
     .chip-btn {
+      position: relative;
+      isolation: isolate;
       flex: 1 1 0;
       min-width: 0;
       height: 34px;
@@ -1324,28 +1339,69 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transform: translateZ(0) scale(1);
+      opacity: 0;
+      transform: translate3d(0, -5px, 0) scale(0.88);
       -webkit-backface-visibility: hidden;
       backface-visibility: hidden;
-      transition: transform 220ms var(--bento-ease-spring),
-                  background-color 180ms var(--bento-ease-spring),
-                  color 180ms var(--bento-ease-spring),
-                  box-shadow 180ms var(--bento-ease-spring);
+      will-change: transform, opacity;
     }
 
-    .chip-btn:active {
-      background: rgba(255, 102, 0, 0.14);
-      color: var(--bento-accent);
-      transform: translateZ(0) scale(var(--bento-scale-press));
-      opacity: 1;
+    .chip-label {
+      position: relative;
+      z-index: 1;
+      pointer-events: none;
     }
 
-    .chip-btn.is-tapped {
+    .chip-btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      z-index: 0;
+      pointer-events: none;
       background: var(--bento-accent);
-      color: #FFFFFF;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 3px 10px rgba(255, 102, 0, 0.24);
-      transform: translateZ(0) scale(var(--bento-scale-press));
+      background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0) 62%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 3px 10px rgba(255, 102, 0, 0.24);
+      opacity: 0;
+      transform: scale(0.84) translateZ(0);
+    }
+
+    .quick-strip-drawer.is-open .chip-btn {
       opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .quick-strip-drawer.is-open .chip-btn:active {
+      color: var(--bento-accent);
+      transform: translate3d(0, 0, 0) scale(0.91);
+      opacity: 1;
+    }
+
+    .quick-strip-drawer.is-open .chip-btn:active::before {
+      background: rgba(255, 102, 0, 0.14);
+      background-image: none;
+      box-shadow: none;
+      opacity: 1;
+      transform: scale(0.96) translateZ(0);
+    }
+
+    .quick-strip-drawer.is-open .chip-btn.is-tapped {
+      color: #FFFFFF;
+      opacity: 1;
+    }
+
+    .quick-strip-drawer.is-open .chip-btn.is-tapped::before {
+      background: var(--bento-accent);
+      background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0) 62%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 3px 10px rgba(255, 102, 0, 0.24);
+      opacity: 1;
+      transform: scale(1) translateZ(0);
+    }
+
+    @keyframes quickChipSpring {
+      0% { transform: translate3d(0, 0, 0) scale(0.91); }
+      46% { transform: translate3d(0, -1px, 0) scale(1.04); }
+      100% { transform: translate3d(0, 0, 0) scale(1); }
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -1368,20 +1424,72 @@
                     filter 80ms cubic-bezier(0.32, 0.72, 0, 1);
       }
 
-      .quick-strip-drawer {
-        transition: grid-template-rows 280ms cubic-bezier(0.22, 1, 0.36, 1),
-                    opacity 280ms cubic-bezier(0.22, 1, 0.36, 1),
-                    transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+      .quick-strip-toggle {
+        transition: transform 240ms var(--bento-ease-spring),
+                    background-color 200ms var(--bento-ease-spring),
+                    color 200ms var(--bento-ease-spring),
+                    border-color 200ms var(--bento-ease-spring),
+                    box-shadow 220ms var(--bento-ease-spring);
+      }
+
+      .quick-strip-toggle:active {
+        transition: transform 80ms var(--bento-ease-spring), background-color 80ms ease;
       }
 
       .quick-strip-chevron {
-        transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms var(--ease-out);
+        transition: transform 340ms var(--bento-ease-spring), color 200ms var(--bento-ease-spring);
+      }
+
+      .quick-strip-drawer {
+        transition: grid-template-rows 250ms var(--bento-ease-spring);
+      }
+
+      .quick-strip-drawer.is-open {
+        transition: grid-template-rows 360ms var(--bento-ease-spring);
+      }
+
+      .chips-grid {
+        transition: transform 220ms var(--bento-ease-spring),
+                    opacity 170ms var(--bento-ease-spring);
+      }
+
+      .quick-strip-drawer.is-open .chips-grid {
+        transition: transform 360ms var(--bento-ease-spring),
+                    opacity 260ms var(--bento-ease-spring);
       }
 
       .chip-btn {
-        transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
-                    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
-                    color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+        transition: transform 170ms var(--bento-ease-spring) 0ms,
+                    opacity 140ms var(--bento-ease-spring) 0ms,
+                    color 160ms var(--bento-ease-spring) 0ms;
+      }
+
+      .quick-strip-drawer.is-open .chip-btn {
+        transition: transform 340ms var(--bento-ease-spring) var(--chip-delay, 0ms),
+                    opacity 240ms var(--bento-ease-spring) var(--chip-delay, 0ms),
+                    color 160ms var(--bento-ease-spring) 0ms;
+      }
+
+      .quick-strip-drawer.is-open.is-settled .chip-btn {
+        transition-delay: 0ms;
+      }
+
+      .quick-strip-drawer.is-open .chip-btn:active {
+        transition: transform 80ms var(--bento-ease-spring) 0ms, color 80ms ease 0ms;
+      }
+
+      .chip-btn::before {
+        transition: opacity 220ms var(--bento-ease-spring),
+                    transform 240ms var(--bento-ease-spring),
+                    background-color 160ms var(--bento-ease-spring);
+      }
+
+      .quick-strip-drawer.is-open .chip-btn:active::before {
+        transition: opacity 70ms ease, transform 80ms var(--bento-ease-spring);
+      }
+
+      .quick-strip-drawer.is-open .chip-btn.is-tapped {
+        animation: quickChipSpring 340ms var(--bento-ease-spring);
       }
     }
 
@@ -1389,8 +1497,11 @@
       .quick-strip-drawer,
       .quick-strip-chevron,
       .quick-strip-toggle,
-      .chip-btn {
+      .chips-grid,
+      .chip-btn,
+      .chip-btn::before {
         transition: none;
+        animation: none !important;
       }
     }
 
@@ -3599,17 +3710,18 @@
     <section class="actions-wrap" aria-label="Nhập đơn nhanh">
       <div class="quick-trigger-row">
         <button type="button" id="quickStripToggle" class="quick-strip-toggle" aria-expanded="false" aria-controls="quickStripDrawer" aria-label="Mở dải nhập đơn nhanh">
-          <span>Nhập nhanh</span>
-          <svg class="quick-strip-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="6 9 12 15 18 9"></polyline>
+          <svg class="quick-strip-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9.5 6.5 15 12 9.5 17.5"></polyline>
           </svg>
         </button>
       </div>
       <div id="quickStripDrawer" class="quick-strip-drawer" aria-hidden="true">
         <div class="quick-strip-inner">
-          <div id="quickChipsGrid" class="chips-grid">
-            <button type="button" class="chip-btn tabular" data-quick="13500">13.5k</button>
-            <button type="button" class="chip-btn tabular" data-quick="20500">20.5k</button>
+          <div class="quick-strip-pad">
+            <div id="quickChipsGrid" class="chips-grid">
+              <button type="button" class="chip-btn tabular" data-quick="13500"><span class="chip-label">13.5k</span></button>
+              <button type="button" class="chip-btn tabular" data-quick="20500"><span class="chip-label">20.5k</span></button>
+            </div>
           </div>
         </div>
       </div>
@@ -4031,6 +4143,8 @@
         audioCtx: null,
         pendingDeletes: [],
         quickStripOpen: false,
+        quickStripSettleTimer: null,
+        quickFlipTimers: [],
         tappedQuickAmt: null,
         tappedQuickTimer: null,
         orderTipOpen: false,
@@ -5996,28 +6110,133 @@
         return values;
       }
 
-      function renderQuickChips() {
+      function renderQuickChips(opts) {
         var grid = document.getElementById('quickChipsGrid');
         if (!grid) return;
         var values = getQuickChipValues();
-        grid.innerHTML = '';
-        values.forEach(function (amt) {
-          var btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'chip-btn tabular' + (ui.tappedQuickAmt === amt ? ' is-tapped' : '');
-          btn.setAttribute('data-quick', String(amt));
-          btn.textContent = formatK(amt);
-          grid.appendChild(btn);
+        var doFlip = !!(opts && opts.animateReorder && ui.quickStripOpen && !prefersReducedMotion());
+
+        var existing = new Map();
+        var prevRects = new Map();
+        Array.prototype.slice.call(grid.children).forEach(function (child) {
+          if (!child || !child.getAttribute) return;
+          var key = parseInt(child.getAttribute('data-quick'), 10);
+          if (!isNaN(key) && key > 0) {
+            existing.set(key, child);
+            if (doFlip && typeof child.getBoundingClientRect === 'function') {
+              prevRects.set(key, child.getBoundingClientRect().left);
+            }
+          }
         });
+
+        var valueSet = new Set(values);
+        existing.forEach(function (el, key) {
+          if (!valueSet.has(key) && el.parentNode === grid) {
+            grid.removeChild(el);
+          }
+        });
+
+        var mid = (values.length - 1) / 2;
+        var orderedBtns = [];
+        var newlyAdded = [];
+        values.forEach(function (amt, idx) {
+          var btn = existing.get(amt);
+          var isNew = false;
+          if (!btn) {
+            isNew = true;
+            btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'chip-btn tabular';
+            btn.setAttribute('data-quick', String(amt));
+            var lbl = document.createElement('span');
+            lbl.className = 'chip-label';
+            btn.appendChild(lbl);
+          }
+          var labelEl = btn.querySelector('.chip-label');
+          if (!labelEl) {
+            labelEl = document.createElement('span');
+            labelEl.className = 'chip-label';
+            btn.textContent = '';
+            btn.appendChild(labelEl);
+          }
+          var labelText = formatK(amt);
+          if (labelEl.textContent !== labelText) {
+            labelEl.textContent = labelText;
+          }
+          var delayMs = Math.round(Math.abs(idx - mid) * 28) + 20;
+          btn.style.setProperty('--chip-delay', delayMs + 'ms');
+          btn.classList.toggle('is-tapped', ui.tappedQuickAmt === amt);
+
+          var refNode = grid.children[idx] || null;
+          if (refNode !== btn) {
+            grid.insertBefore(btn, refNode);
+          }
+          orderedBtns.push({ amt: amt, btn: btn });
+          if (isNew) newlyAdded.push(btn);
+        });
+
+        if (doFlip) {
+          if (ui.quickFlipTimers && ui.quickFlipTimers.length) {
+            ui.quickFlipTimers.forEach(function (tid) { clearTimeout(tid); });
+            ui.quickFlipTimers = [];
+          }
+          var toFlip = [];
+          orderedBtns.forEach(function (entry) {
+            if (entry.amt === ui.tappedQuickAmt) return;
+            var btn = entry.btn;
+            if (prevRects.has(entry.amt) && typeof btn.getBoundingClientRect === 'function') {
+              var oldLeft = prevRects.get(entry.amt);
+              var newLeft = btn.getBoundingClientRect().left;
+              var dx = oldLeft - newLeft;
+              if (Math.abs(dx) > 1) {
+                btn.style.transition = 'none';
+                btn.style.transform = 'translate3d(' + dx.toFixed(1) + 'px, 0, 0) scale(1)';
+                toFlip.push(btn);
+              }
+            } else if (newlyAdded.indexOf(btn) !== -1) {
+              btn.style.transition = 'none';
+              btn.style.transform = 'scale(0.86) translateZ(0)';
+              btn.style.opacity = '0';
+              toFlip.push(btn);
+            }
+          });
+          if (toFlip.length > 0) {
+            void grid.offsetWidth;
+            toFlip.forEach(function (btn) {
+              btn.style.transition = 'transform 320ms cubic-bezier(0.32, 0.72, 0, 1), opacity 240ms cubic-bezier(0.32, 0.72, 0, 1)';
+              btn.style.transform = '';
+              btn.style.opacity = '';
+              var tid = setTimeout(function () {
+                btn.style.transition = '';
+              }, 340);
+              ui.quickFlipTimers.push(tid);
+            });
+          }
+        }
       }
 
       function setQuickStripOpen(open) {
         ui.quickStripOpen = !!open;
         var drawer = document.getElementById('quickStripDrawer');
         var toggle = document.getElementById('quickStripToggle');
+        if (ui.quickStripSettleTimer) {
+          clearTimeout(ui.quickStripSettleTimer);
+          ui.quickStripSettleTimer = null;
+        }
         if (drawer) {
-          drawer.classList.toggle('is-open', ui.quickStripOpen);
-          drawer.setAttribute('aria-hidden', ui.quickStripOpen ? 'false' : 'true');
+          if (ui.quickStripOpen) {
+            drawer.classList.remove('is-settled');
+            drawer.classList.add('is-open');
+            drawer.setAttribute('aria-hidden', 'false');
+            ui.quickStripSettleTimer = setTimeout(function () {
+              drawer.classList.add('is-settled');
+              ui.quickStripSettleTimer = null;
+            }, 440);
+          } else {
+            drawer.classList.remove('is-settled');
+            drawer.classList.remove('is-open');
+            drawer.setAttribute('aria-hidden', 'true');
+          }
         }
         if (toggle) {
           toggle.classList.toggle('is-open', ui.quickStripOpen);
@@ -6090,7 +6309,7 @@
       function renderAll(opts) {
         renderHeaderAndBanner();
         renderHeroAndMetrics();
-        renderQuickChips();
+        renderQuickChips({ animateReorder: !!(opts && opts.animateQuickChips) || ui.quickStripOpen });
         renderSevenDayChart();
         renderHistory({ skipStagger: !!(opts && opts.skipHistoryStagger) });
         var gs = document.getElementById('goalsSheetBackdrop');
@@ -7240,33 +7459,52 @@
       });
 
       document.getElementById('quickChipsGrid').addEventListener('click', function (e) {
+        var grid = this;
         var b = e.target && e.target.closest ? e.target.closest('[data-quick]') : null;
-        if (!b || !this.contains(b)) return;
+        if (!b || !grid.contains(b)) return;
         var amt = parseInt(b.getAttribute('data-quick'), 10);
         if (!amt || amt <= 0) return;
         flushPendingDeletes();
         ui.tappedQuickAmt = amt;
         if (ui.tappedQuickTimer) clearTimeout(ui.tappedQuickTimer);
+        grid.querySelectorAll('.chip-btn.is-tapped').forEach(function (el) {
+          el.classList.remove('is-tapped');
+        });
+        void b.offsetWidth;
+        b.classList.add('is-tapped');
+
         var now = new Date();
         var ord = { id: makeId('o'), base: amt, bonus: 0, tip: 0, date: getLocalDateStr(now), time: getLocalTimeStr(now), timestamp: now.getTime() };
         state.orders.push(ord);
         ui.selectedChartDate = ord.date;
         saveState();
-        renderAll({ skipHistoryStagger: true });
+        renderHeaderAndBanner();
+        renderGoalHeaderBtn();
+        renderHeroAndMetrics();
+        renderSevenDayChart();
+        renderHistory({ skipStagger: true });
+        var gs = document.getElementById('goalsSheetBackdrop');
+        if (gs && gs.classList.contains('open')) renderGoalsSheet();
+        var es = document.getElementById('expenseListSheetBackdrop');
+        if (es && es.classList.contains('open')) renderExpenseListSheet();
+
         ui.tappedQuickTimer = setTimeout(function () {
           ui.tappedQuickAmt = null;
           ui.tappedQuickTimer = null;
-          var grid = document.getElementById('quickChipsGrid');
-          if (grid) {
-            grid.querySelectorAll('.chip-btn.is-tapped').forEach(function (el) {
-              el.classList.remove('is-tapped');
-            });
-          }
-        }, 240);
+          grid.querySelectorAll('.chip-btn.is-tapped').forEach(function (el) {
+            el.classList.remove('is-tapped');
+          });
+          renderQuickChips({ animateReorder: ui.quickStripOpen });
+        }, 280);
         showToast('Đã thêm +' + formatVnd(amt), function () {
+          if (ui.tappedQuickTimer) {
+            clearTimeout(ui.tappedQuickTimer);
+            ui.tappedQuickTimer = null;
+          }
+          ui.tappedQuickAmt = null;
           state.orders = state.orders.filter(function (o) { return o.id !== ord.id; });
           saveState();
-          renderAll();
+          renderAll({ animateQuickChips: ui.quickStripOpen });
         });
       });
 
