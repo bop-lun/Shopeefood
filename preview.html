@@ -1631,6 +1631,7 @@
       border-radius: 12px;
       padding: 4px;
       min-height: 38px;
+      min-width: 174px;
       flex-shrink: 0;
       transform: translateZ(0);
     }
@@ -5886,6 +5887,14 @@
         var downIdx = null;
         var didDrag = false;
         var verticalAbort = false;
+        var holdTimer = null;
+
+        function clearHold() {
+          if (holdTimer) {
+            clearTimeout(holdTimer);
+            holdTimer = null;
+          }
+        }
 
         function getIdxFromClientX(clientX) {
           var rect = container.getBoundingClientRect();
@@ -5898,6 +5907,7 @@
         container.addEventListener('pointerdown', function (e) {
           if (e.pointerType === 'mouse' && e.button !== 0) return;
           if (wkChartCache.pts.length < 7) return;
+          clearHold();
           active = true;
           pointerId = e.pointerId;
           startX = e.clientX;
@@ -5906,20 +5916,25 @@
           downIdx = getIdxFromClientX(e.clientX);
           didDrag = false;
           verticalAbort = false;
-          applySevenDayScrub(downIdx);
+          holdTimer = setTimeout(function () {
+            holdTimer = null;
+            if (!active || verticalAbort) return;
+            didDrag = true;
+            applySevenDayScrub(downIdx);
+          }, 85);
         });
 
         container.addEventListener('pointermove', function (e) {
           if (!active) return;
           var dx = e.clientX - startX;
           var dy = e.clientY - startY;
-          if (!didDrag && Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) {
+          if (Math.abs(dx) > 5 || Math.abs(dy) > 5) clearHold();
+          if (!didDrag && Math.abs(dy) > 6 && Math.abs(dy) > Math.abs(dx)) {
             verticalAbort = true;
             active = false;
-            applySevenDayScrub(null);
             return;
           }
-          if (Math.abs(dx) > 6) {
+          if (didDrag || (Math.abs(dx) > 6 && Math.abs(dx) >= Math.abs(dy))) {
             if (!didDrag) {
               didDrag = true;
               try {
@@ -5930,7 +5945,14 @@
           }
         });
 
+        container.addEventListener('touchmove', function (e) {
+          if (active && didDrag && e.cancelable) {
+            e.preventDefault();
+          }
+        }, { passive: false });
+
         function endGesture() {
+          clearHold();
           if (!active) return;
           active = false;
           try {
@@ -5938,7 +5960,7 @@
           } catch (err) {}
           pointerId = null;
           if (verticalAbort) {
-            applySevenDayScrub(null);
+            return;
           } else if (didDrag) {
             applySevenDayScrub(null);
           } else if (prevIdx === downIdx) {
@@ -5950,10 +5972,11 @@
 
         container.addEventListener('pointerup', endGesture);
         container.addEventListener('pointercancel', function () {
+          clearHold();
           if (!active) return;
           active = false;
           pointerId = null;
-          applySevenDayScrub(null);
+          if (didDrag) applySevenDayScrub(null);
         });
 
         document.addEventListener('pointerdown', function (e) {
@@ -5972,6 +5995,7 @@
         var todayStr = getLocalDateStr(todayObj);
         var days = [];
         var max7Days = 0;
+        var min7Days = 0;
         var total7Net = 0;
 
         for (var i = 6; i >= 0; i--) {
@@ -5979,15 +6003,15 @@
           var iso = getLocalDateStr(d);
           var s = getDaySummary(iso);
           var netVal = Number(s.net) || 0;
-          var plotVal = Math.max(0, netVal);
-          if (plotVal > max7Days) max7Days = plotVal;
+          if (netVal > max7Days) max7Days = netVal;
+          if (netVal < min7Days) min7Days = netVal;
           total7Net += netVal;
           days.push({
             iso: iso,
             dayNum: String(d.getDate()),
             shortDate: formatDisplayDate(iso).slice(0, 5),
             net: netVal,
-            plotVal: plotVal,
+            plotVal: netVal,
             orderCount: s.orderCount,
             isToday: iso === todayStr
           });
@@ -6007,27 +6031,29 @@
         animateNumber('revDay', document.getElementById('revDayVal'), todayItem.net, formatVnd);
         document.getElementById('revDaySub').textContent = todayItem.orderCount + ' đơn';
 
-        // shortcut: negative daily net plots on 0 baseline while scrub pill still shows exact signed net; add sub-baseline axis if negative-day depth matters
         var dailyTarget = Math.max(0, Number(state.settings && state.settings.dailyGoal) || 0);
-        var rawScale = Math.max(max7Days, dailyTarget * 1.1);
-        var yMax = (rawScale > 0 && isFinite(rawScale)) ? rawScale : 1;
+        var rawMax = Math.max(max7Days, dailyTarget * 1.1);
+        var yMax = (rawMax > 0 && isFinite(rawMax)) ? rawMax : 1;
+        var yMin = min7Days < 0 ? (min7Days * 1.12) : 0;
+        var ySpan = ((yMax - yMin) > 0 && isFinite(yMax - yMin)) ? (yMax - yMin) : 1;
 
         var g = WK_CHART_GEOM;
-        var pts = days.map(function (item, idx) {
-          var x = g.PAD_X + (idx * g.PLOT_W) / 6;
-          var y = g.BASE_Y - (item.plotVal / yMax) * g.PLOT_H;
+        function valToY(v) {
+          var y = g.BASE_Y - ((v - yMin) / ySpan) * g.PLOT_H;
           if (!isFinite(y)) y = g.BASE_Y;
-          y = Math.max(g.PAD_TOP, Math.min(g.BASE_Y, y));
-          return { x: x, y: y };
+          return Math.max(g.PAD_TOP, Math.min(g.BASE_Y, y));
+        }
+        var zeroY = valToY(0);
+        var pts = days.map(function (item, idx) {
+          return { x: g.PAD_X + (idx * g.PLOT_W) / 6, y: valToY(item.net) };
         });
 
         var curveD = buildSmoothSplinePath(pts, g.PAD_TOP, g.BASE_Y);
-        var areaD = curveD + ' L ' + pts[6].x.toFixed(2) + ' ' + g.BASE_Y.toFixed(2) + ' L ' + pts[0].x.toFixed(2) + ' ' + g.BASE_Y.toFixed(2) + ' Z';
+        var areaD = curveD + ' L ' + pts[6].x.toFixed(2) + ' ' + zeroY.toFixed(2) + ' L ' + pts[0].x.toFixed(2) + ' ' + zeroY.toFixed(2) + ' Z';
 
         var goalLineSvg = '';
         if (dailyTarget > 0) {
-          var goalY = g.BASE_Y - (dailyTarget / yMax) * g.PLOT_H;
-          goalY = Math.max(g.PAD_TOP, Math.min(g.BASE_Y, goalY));
+          var goalY = valToY(dailyTarget);
           goalLineSvg = '<line x1="12" y1="' + goalY.toFixed(2) + '" x2="308" y2="' + goalY.toFixed(2) + '" stroke="rgba(0,0,0,0.12)" stroke-width="1" stroke-dasharray="3 4"/>';
         }
 
@@ -6056,7 +6082,7 @@
                 '<stop offset="100%" stop-color="#FF6600" stop-opacity="0"/>' +
               '</linearGradient>' +
             '</defs>' +
-            '<line x1="12" y1="' + g.BASE_Y + '" x2="308" y2="' + g.BASE_Y + '" stroke="rgba(0,0,0,0.06)" stroke-width="1"/>' +
+            '<line x1="12" y1="' + zeroY.toFixed(2) + '" x2="308" y2="' + zeroY.toFixed(2) + '" stroke="rgba(0,0,0,' + (min7Days < 0 ? '0.10' : '0.06') + ')" stroke-width="1"/>' +
             goalLineSvg +
             '<path d="' + areaD + '" fill="url(#wkAreaGrad)"/>' +
             '<path d="' + curveD + '" fill="none" stroke="#FF6600" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>' +
