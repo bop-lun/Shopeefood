@@ -1508,77 +1508,86 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      min-height: 26px;
+      flex-wrap: nowrap;
     }
 
     .chart-head .card-title {
       margin: 0;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .chart-pill {
+      display: inline-flex;
+      align-items: center;
+      height: 24px;
+      padding: 0 10px;
+      border-radius: 999px;
       background: var(--surface-secondary);
       color: var(--text);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
       white-space: nowrap;
+      max-width: 100%;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+
+    .chart-pill.is-scrubbing {
+      background: rgba(255, 102, 0, 0.12);
+      color: #D95300;
     }
 
     .seven-day-card {
       padding-bottom: 14px;
     }
 
-    .bars-grid {
+    .wk-chart-wrap {
       margin-top: 10px;
-      display: grid;
-      grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 6px;
-      align-items: end;
-      height: 108px;
+      position: relative;
+      touch-action: pan-y;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      cursor: pointer;
     }
 
-    .bar-btn {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-end;
-      height: 100%;
-      gap: 5px;
-    }
-
-    .bar-track {
+    .wk-chart-svg {
+      display: block;
       width: 100%;
-      max-width: 24px;
-      height: 78px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
+      height: 98px;
+      overflow: visible;
     }
 
-    .bar-fill {
-      width: 100%;
-      border-radius: var(--bento-radius-pill);
-      background: #E5E5EA;
-      min-height: 4px;
-      transition: height var(--dur-sync) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+    .wk-axis-row {
+      position: relative;
+      height: 18px;
+      margin-top: 2px;
     }
 
-    .bar-fill.has-data {
-      background: #D1D1D6;
-    }
-
-    .bar-fill.active {
-      background: var(--accent);
-    }
-
-    .bar-day {
+    .wk-day-label {
+      position: absolute;
+      top: 0;
+      transform: translateX(-50%);
       font-size: 11px;
       font-weight: 600;
       color: var(--text-secondary);
-      line-height: 1.1;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      pointer-events: none;
+      transition: color 140ms ease;
     }
 
-    .bar-btn.is-active .bar-day {
+    .wk-day-label.is-today {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .wk-day-label.is-scrubbed {
       color: var(--accent);
       font-weight: 800;
     }
@@ -1611,32 +1620,32 @@
       margin: 0;
     }
 
+    /* shortcut: equal 1fr grid tracks keep translateX(100%/200%) pixel-exact without JS ResizeObserver; upgrade if tabs ever switch to unequal auto widths */
     .segmented {
       position: relative;
-      display: grid;
+      display: inline-grid;
       grid-template-columns: 1fr 1fr;
-      background: rgba(255, 255, 255, 0.62);
-      -webkit-backdrop-filter: blur(14px) saturate(170%);
-      backdrop-filter: blur(14px) saturate(170%);
-      border: 1px solid rgba(0, 0, 0, 0.06);
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.85), 0 2px 8px rgba(0, 0, 0, 0.03);
-      border-radius: 999px;
-      padding: 2px;
-      width: 142px;
+      background: rgba(118, 118, 128, 0.12);
+      border: 0.5px solid rgba(0, 0, 0, 0.04);
+      box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.02);
+      border-radius: 12px;
+      padding: 4px;
+      min-height: 38px;
       flex-shrink: 0;
       transform: translateZ(0);
     }
 
     .seg-indicator {
       position: absolute;
-      top: 2px;
-      left: 2px;
-      width: calc(50% - 2px);
-      height: calc(100% - 4px);
-      background: rgba(255, 255, 255, 0.94);
-      border: 1px solid rgba(0, 0, 0, 0.04);
-      border-radius: 999px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08), 0 0.5px 1px rgba(0, 0, 0, 0.04);
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      width: calc(50% - 4px);
+      height: auto;
+      background: #FFFFFF;
+      border: none;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 1px rgba(0, 0, 0, 0.04);
       transform: translateX(0%) translateZ(0);
       pointer-events: none;
       will-change: transform;
@@ -1649,45 +1658,49 @@
     .seg-btn {
       position: relative;
       z-index: 1;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 29px;
+      padding: 0 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
       color: var(--text-secondary);
-      padding: 5px 6px;
       text-align: center;
       white-space: nowrap;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .seg-btn.active {
       color: var(--text);
-      font-weight: 700;
+      font-weight: 600;
     }
 
     .history-kind-bar {
       position: relative;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      padding: 3px;
+      padding: 4px;
       margin: 0 0 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.62);
-      -webkit-backdrop-filter: blur(14px) saturate(170%);
-      backdrop-filter: blur(14px) saturate(170%);
-      border: 1px solid rgba(0, 0, 0, 0.06);
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.85), 0 2px 8px rgba(0, 0, 0, 0.03);
+      min-height: 46px;
+      border-radius: 14px;
+      background: rgba(118, 118, 128, 0.12);
+      border: 0.5px solid rgba(0, 0, 0, 0.04);
+      box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.02);
       transform: translateZ(0);
     }
 
     .kind-seg-indicator {
       position: absolute;
-      top: 3px;
-      bottom: 3px;
-      left: 3px;
-      width: calc((100% - 6px) / 3);
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.94);
-      border: 1px solid rgba(0, 0, 0, 0.04);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08), 0 0.5px 1px rgba(0, 0, 0, 0.04);
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      width: calc((100% - 8px) / 3);
+      border-radius: 10px;
+      background: #FFFFFF;
+      border: none;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 1px rgba(0, 0, 0, 0.04);
       transform: translateX(0%) translateZ(0);
       pointer-events: none;
       will-change: transform;
@@ -1704,18 +1717,22 @@
     .kind-seg-btn {
       position: relative;
       z-index: 1;
-      height: 30px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 37px;
+      border-radius: 10px;
+      font-size: 14.5px;
+      font-weight: 500;
       color: var(--text-secondary);
       text-align: center;
       white-space: nowrap;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .kind-seg-btn.active {
       color: var(--text);
-      font-weight: 700;
+      font-weight: 600;
     }
 
     .history-list {
@@ -2029,7 +2046,7 @@
     @media (prefers-reduced-motion: no-preference) {
       .seg-indicator,
       .kind-seg-indicator {
-        transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+        transition: transform 280ms cubic-bezier(0.32, 0.72, 0, 1);
       }
 
       .tx-wrap {
@@ -2359,6 +2376,100 @@
       color: #D95300;
     }
 
+    .composer-cat-pill {
+      gap: 3px;
+      height: 22px;
+      padding: 0 7px 0 9px;
+      border: 0.5px solid rgba(0, 0, 0, 0.04);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 160ms cubic-bezier(0.32, 0.72, 0, 1), background-color 180ms ease, color 180ms ease;
+    }
+
+    .composer-cat-pill:active {
+      transform: scale(0.92);
+    }
+
+    .composer-cat-pill.is-open {
+      background: rgba(255, 102, 0, 0.12);
+      color: #D95300;
+    }
+
+    .composer-cat-chevron {
+      display: block;
+      flex-shrink: 0;
+      transform: rotate(0deg) translateZ(0);
+    }
+
+    .composer-cat-pill.is-open .composer-cat-chevron {
+      transform: rotate(180deg) translateZ(0);
+    }
+
+    #btnExpenseToggleCat {
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 160ms cubic-bezier(0.32, 0.72, 0, 1), background-color 180ms ease;
+    }
+
+    #btnExpenseToggleCat:active {
+      transform: scale(0.92);
+    }
+
+    #expenseCatDrawer .composer-extra-content {
+      gap: 0;
+    }
+
+    #expenseCatDrawer,
+    .exp-note-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-6px) scale(0.98) translateZ(0);
+    }
+
+    #expenseCatDrawer.is-open,
+    .exp-note-drawer.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1) translateZ(0);
+    }
+
+    .exp-note-inner {
+      overflow: hidden;
+      min-height: 0;
+      padding: 0;
+    }
+
+    .exp-note-wrap {
+      padding-top: 8px;
+    }
+
+    .exp-note-input {
+      width: 100%;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 12px;
+      border: 0.5px solid rgba(0, 0, 0, 0.06);
+      background: rgba(255, 255, 255, 0.88);
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text);
+      font-family: inherit;
+      outline: none;
+      transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+    }
+
+    .exp-note-input::placeholder {
+      color: rgba(60, 60, 67, 0.48);
+    }
+
+    .exp-note-input:focus {
+      background: #FFFFFF;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(255, 102, 0, 0.14);
+    }
+
     .composer-body {
       display: flex;
       flex-direction: column;
@@ -2543,6 +2654,18 @@
 
       .composer-plus-icon {
         transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      #expenseCatDrawer,
+      .exp-note-drawer {
+        transition: grid-template-rows 280ms cubic-bezier(0.32, 0.72, 0, 1),
+                    opacity 260ms cubic-bezier(0.32, 0.72, 0, 1),
+                    transform 280ms cubic-bezier(0.32, 0.72, 0, 1);
+      }
+
+      .composer-cat-chevron,
+      #btnExpenseToggleCat .composer-plus-icon {
+        transition: transform 280ms cubic-bezier(0.32, 0.72, 0, 1);
       }
 
       .composer-send-btn.is-launching .composer-send-arrow {
@@ -3747,7 +3870,7 @@
           <div id="revDaySub" class="rev-sub tabular">0 đơn</div>
         </div>
       </div>
-      <div id="sevenDayBars" class="bars-grid"></div>
+      <div id="sevenDayBars" class="wk-chart-wrap" aria-label="Biểu đồ doanh thu 7 ngày gần nhất"></div>
     </section>
 
     <!-- 6. History Section (Apple Wallet / Liquid Glass Grouped List) -->
@@ -3859,7 +3982,12 @@
               <span id="expenseDateDisplay" class="composer-date-text tabular">28/12/2026</span>
             </button>
             <input id="expenseDateInput" type="hidden" value="">
-            <span id="expenseCatBadge" class="composer-tag-pill">Xăng xe</span>
+            <button type="button" id="expenseCatBadge" class="composer-tag-pill composer-cat-pill" aria-expanded="false" aria-controls="expenseCatDrawer" aria-label="Chọn mục chi phí">
+              <span id="expenseCatBadgeText">Xăng xe</span>
+              <svg class="composer-cat-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
           </div>
           <div class="composer-body">
             <textarea id="expenseAmountInput" class="composer-textarea tabular" rows="1" inputmode="numeric" autocomplete="off" placeholder="" aria-label="Số tiền chi phí"></textarea>
@@ -3874,14 +4002,21 @@
                   <button type="button" class="cat-btn" data-cat="Ăn uống">Ăn uống</button>
                   <button type="button" class="cat-btn" data-cat="Khác">Khác</button>
                 </div>
+                <div id="expenseNoteDrawer" class="exp-note-drawer" aria-hidden="true">
+                  <div class="exp-note-inner">
+                    <div class="exp-note-wrap">
+                      <input id="expenseNoteInput" class="exp-note-input" type="text" maxlength="120" autocomplete="off" placeholder="Ghi chú (vd: sửa xe, nước uống...)" aria-label="Ghi chú khoản chi">
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
           <div class="composer-controls">
-            <button type="button" id="btnExpenseToggleCat" class="composer-plus-btn" aria-expanded="false" aria-controls="expenseCatDrawer" aria-label="Chọn loại chi phí">
-              <svg class="composer-plus-icon" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
-                <line x1="9" y1="3.5" x2="9" y2="14.5"></line>
-                <line x1="3.5" y1="9" x2="14.5" y2="9"></line>
+            <button type="button" id="btnExpenseToggleCat" class="composer-plus-btn" aria-expanded="false" aria-controls="expenseCatDrawer" aria-label="Mở danh mục chi phí">
+              <svg class="composer-plus-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
               </svg>
             </button>
             <button type="submit" id="btnExpenseSend" class="composer-send-btn" aria-label="Lưu chi phí">
@@ -4131,6 +4266,7 @@
         kindFilter: 'all',
         todayExpanded: false,
         selectedChartDate: getLocalDateStr(new Date()),
+        scrubDayIdx: null,
         lastRenderedPct: null,
         lastGoalSlotMode: null,
         lastGoalOverAmount: 0,
@@ -4307,6 +4443,11 @@
             date: eDate || getLocalDateStr(new Date()),
             time: (e && isValidTime24(e.time)) ? e.time : getLocalTimeStr(new Date())
           };
+          // shortcut: optional note capped at 120 chars & shown for 'Khác', generalize if notes are requested for all categories
+          var cleanNote = (e && typeof e.note === 'string') ? e.note.trim().slice(0, 120) : '';
+          if (cleanNote) {
+            item.note = cleanNote;
+          }
           if (e && Number(e.timestamp) > 0 && isFinite(Number(e.timestamp))) {
             item.timestamp = Math.round(Number(e.timestamp));
           }
@@ -4588,9 +4729,34 @@
         }
       }
 
+      function formatExpenseLabel(ex) {
+        var cat = (ex && ex.category) ? String(ex.category) : 'Khác';
+        var note = (ex && typeof ex.note === 'string') ? ex.note.trim() : '';
+        return (cat === 'Khác' && note) ? ('Khác · ' + note) : cat;
+      }
+
       function syncExpenseCatBadge() {
+        var badgeText = document.getElementById('expenseCatBadgeText');
+        if (badgeText) badgeText.textContent = ui.selectedCategory || 'Xăng xe';
+      }
+
+      function setExpenseCatOpen(open) {
+        var isOpen = !!open;
+        ui.expenseCatOpen = isOpen;
+        setComposerExtraOpen('btnExpenseToggleCat', 'expenseCatDrawer', isOpen);
+        var btn = document.getElementById('btnExpenseToggleCat');
+        if (btn) btn.setAttribute('aria-label', isOpen ? 'Thu gọn danh mục chi phí' : 'Mở danh mục chi phí');
         var badge = document.getElementById('expenseCatBadge');
-        if (badge) badge.textContent = ui.selectedCategory || 'Xăng xe';
+        if (badge) {
+          badge.classList.toggle('is-open', isOpen);
+          badge.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        }
+        var noteDrawer = document.getElementById('expenseNoteDrawer');
+        var noteOpen = isOpen && ui.selectedCategory === 'Khác';
+        if (noteDrawer) {
+          noteDrawer.classList.toggle('is-open', noteOpen);
+          noteDrawer.setAttribute('aria-hidden', noteOpen ? 'false' : 'true');
+        }
       }
 
       function formatGoalSavedTime(item) {
@@ -4624,9 +4790,19 @@
         var expTotal = expenses.reduce(function (acc, e) { return acc + (Number(e.amount) || 0); }, 0);
 
         var catTotals = {};
+        var latestKhacNote = '';
+        var latestKhacKey = '';
         expenses.forEach(function (e) {
           var c = e.category || 'Khác';
           catTotals[c] = (catTotals[c] || 0) + (Number(e.amount) || 0);
+          var n = (c === 'Khác' && typeof e.note === 'string') ? e.note.trim() : '';
+          if (n) {
+            var k = String(e.time || '00:00') + '|' + String(Number(e.timestamp) || 0);
+            if (!latestKhacNote || k >= latestKhacKey) {
+              latestKhacNote = n;
+              latestKhacKey = k;
+            }
+          }
         });
         var topCat = '';
         var topCatAmt = 0;
@@ -4636,6 +4812,9 @@
             topCat = c;
           }
         });
+        if (topCat === 'Khác' && latestKhacNote) {
+          topCat = 'Khác · ' + latestKhacNote;
+        }
 
         return {
           orders: orders,
@@ -5635,37 +5814,188 @@
         return latest;
       }
 
+      var WK_CHART_GEOM = { VIEW_W: 320, VIEW_H: 98, PAD_X: 20, PAD_TOP: 14, BASE_Y: 90, PLOT_W: 280, PLOT_H: 76 };
+      var wkChartCache = { days: [], pts: [], total7Net: 0, bound: false };
+
+      function formatScrubPill(d) {
+        var moneyStr = Math.abs(d.net) >= 1000000
+          ? (formatDots(Math.round(d.net / 1000)) + 'k')
+          : formatVnd(d.net);
+        return d.shortDate + ' · ' + moneyStr + ' · ' + d.orderCount + ' đơn';
+      }
+
+      function applySevenDayScrub(idx) {
+        var validIdx = (typeof idx === 'number' && idx >= 0 && idx < wkChartCache.days.length && idx < wkChartCache.pts.length) ? idx : null;
+        ui.scrubDayIdx = validIdx;
+        var pill = document.getElementById('chartSelectedVal');
+        var group = document.getElementById('wkScrubGroup');
+        var line = document.getElementById('wkScrubLine');
+        var halo = document.getElementById('wkScrubHalo');
+        var dot = document.getElementById('wkScrubDot');
+        var container = document.getElementById('sevenDayBars');
+
+        if (container) {
+          container.querySelectorAll('.wk-day-label').forEach(function (lbl) {
+            lbl.classList.toggle('is-scrubbed', validIdx !== null && Number(lbl.getAttribute('data-wk-idx')) === validIdx);
+          });
+        }
+
+        if (validIdx === null) {
+          if (group) group.style.display = 'none';
+          if (pill) {
+            pill.classList.remove('is-scrubbing');
+            pill.textContent = formatVnd(wkChartCache.total7Net);
+          }
+          return;
+        }
+
+        var d = wkChartCache.days[validIdx];
+        var pt = wkChartCache.pts[validIdx];
+        if (group) group.style.display = '';
+        if (line) {
+          var xStr = pt.x.toFixed(2);
+          line.setAttribute('x1', xStr);
+          line.setAttribute('x2', xStr);
+          line.setAttribute('y1', WK_CHART_GEOM.BASE_Y.toFixed(2));
+          line.setAttribute('y2', pt.y.toFixed(2));
+        }
+        if (halo) {
+          halo.setAttribute('cx', pt.x.toFixed(2));
+          halo.setAttribute('cy', pt.y.toFixed(2));
+        }
+        if (dot) {
+          dot.setAttribute('cx', pt.x.toFixed(2));
+          dot.setAttribute('cy', pt.y.toFixed(2));
+        }
+        if (pill) {
+          pill.classList.add('is-scrubbing');
+          pill.textContent = formatScrubPill(d);
+        }
+      }
+
+      function initSevenDayChartScrub() {
+        var container = document.getElementById('sevenDayBars');
+        if (!container || wkChartCache.bound) return;
+        wkChartCache.bound = true;
+
+        var active = false;
+        var pointerId = null;
+        var startX = 0;
+        var startY = 0;
+        var prevIdx = null;
+        var downIdx = null;
+        var didDrag = false;
+        var verticalAbort = false;
+
+        function getIdxFromClientX(clientX) {
+          var rect = container.getBoundingClientRect();
+          if (!rect || rect.width <= 0) return 0;
+          var relX = ((clientX - rect.left) / rect.width) * WK_CHART_GEOM.VIEW_W;
+          var raw = Math.round(((relX - WK_CHART_GEOM.PAD_X) / WK_CHART_GEOM.PLOT_W) * 6);
+          return Math.max(0, Math.min(6, raw));
+        }
+
+        container.addEventListener('pointerdown', function (e) {
+          if (e.pointerType === 'mouse' && e.button !== 0) return;
+          if (wkChartCache.pts.length < 7) return;
+          active = true;
+          pointerId = e.pointerId;
+          startX = e.clientX;
+          startY = e.clientY;
+          prevIdx = ui.scrubDayIdx;
+          downIdx = getIdxFromClientX(e.clientX);
+          didDrag = false;
+          verticalAbort = false;
+          applySevenDayScrub(downIdx);
+        });
+
+        container.addEventListener('pointermove', function (e) {
+          if (!active) return;
+          var dx = e.clientX - startX;
+          var dy = e.clientY - startY;
+          if (!didDrag && Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) {
+            verticalAbort = true;
+            active = false;
+            applySevenDayScrub(null);
+            return;
+          }
+          if (Math.abs(dx) > 6) {
+            if (!didDrag) {
+              didDrag = true;
+              try {
+                if (container.setPointerCapture && pointerId !== null) container.setPointerCapture(pointerId);
+              } catch (err) {}
+            }
+            applySevenDayScrub(getIdxFromClientX(e.clientX));
+          }
+        });
+
+        function endGesture() {
+          if (!active) return;
+          active = false;
+          try {
+            if (container.releasePointerCapture && pointerId !== null) container.releasePointerCapture(pointerId);
+          } catch (err) {}
+          pointerId = null;
+          if (verticalAbort) {
+            applySevenDayScrub(null);
+          } else if (didDrag) {
+            applySevenDayScrub(null);
+          } else if (prevIdx === downIdx) {
+            applySevenDayScrub(null);
+          } else {
+            applySevenDayScrub(downIdx);
+          }
+        }
+
+        container.addEventListener('pointerup', endGesture);
+        container.addEventListener('pointercancel', function () {
+          if (!active) return;
+          active = false;
+          pointerId = null;
+          applySevenDayScrub(null);
+        });
+
+        document.addEventListener('pointerdown', function (e) {
+          if (ui.scrubDayIdx !== null && !container.contains(e.target)) {
+            applySevenDayScrub(null);
+          }
+        });
+      }
+
       function renderSevenDayChart() {
         var container = document.getElementById('sevenDayBars');
+        if (!container) return;
+        initSevenDayChartScrub();
+
         var todayObj = new Date();
         var todayStr = getLocalDateStr(todayObj);
         var days = [];
-        var maxNet = 50000;
+        var max7Days = 0;
+        var total7Net = 0;
 
         for (var i = 6; i >= 0; i--) {
           var d = new Date(todayObj.getFullYear(), todayObj.getMonth(), todayObj.getDate() - i);
           var iso = getLocalDateStr(d);
           var s = getDaySummary(iso);
-          if (Math.max(0, s.net) > maxNet) maxNet = s.net;
+          var netVal = Number(s.net) || 0;
+          var plotVal = Math.max(0, netVal);
+          if (plotVal > max7Days) max7Days = plotVal;
+          total7Net += netVal;
           days.push({
             iso: iso,
-            label: String(d.getDate()),
-            net: s.net,
+            dayNum: String(d.getDate()),
+            shortDate: formatDisplayDate(iso).slice(0, 5),
+            net: netVal,
+            plotVal: plotVal,
             orderCount: s.orderCount,
             isToday: iso === todayStr
           });
         }
 
-        var sel = days.find(function (d) { return d.iso === ui.selectedChartDate; });
-        if (!sel) {
-          sel = days[days.length - 1];
-          ui.selectedChartDate = sel.iso;
-        }
-
-        document.getElementById('chartSelectedVal').textContent = formatVnd(sel.net);
-
-        // Split summary: Tháng (left) / Ngày (right)
-        var ym = sel.iso.slice(0, 7);
+        var todayItem = days[days.length - 1];
+        // Split summary: Tháng (left) / Ngày (right) stays anchored to today
+        var ym = todayItem.iso.slice(0, 7);
         var mSum = getMonthSummary(ym);
         var ymParts = ym.split('-');
         var isCurMonth = ym === todayStr.slice(0, 7);
@@ -5673,38 +6003,76 @@
         animateNumber('revMonth', document.getElementById('revMonthVal'), mSum.net, formatVnd);
         document.getElementById('revMonthSub').textContent = mSum.orderCount + ' đơn';
 
-        document.getElementById('revDayLabel').textContent = sel.isToday ? 'Hôm nay' : ('Ngày ' + formatDisplayDate(sel.iso).slice(0, 5));
-        animateNumber('revDay', document.getElementById('revDayVal'), sel.net, formatVnd);
-        document.getElementById('revDaySub').textContent = sel.orderCount + ' đơn';
+        document.getElementById('revDayLabel').textContent = 'Hôm nay';
+        animateNumber('revDay', document.getElementById('revDayVal'), todayItem.net, formatVnd);
+        document.getElementById('revDaySub').textContent = todayItem.orderCount + ' đơn';
 
-        container.innerHTML = '';
-        days.forEach(function (d) {
-          var btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'bar-btn' + (d.iso === ui.selectedChartDate ? ' is-active' : '');
+        // shortcut: negative daily net plots on 0 baseline while scrub pill still shows exact signed net; add sub-baseline axis if negative-day depth matters
+        var dailyTarget = Math.max(0, Number(state.settings && state.settings.dailyGoal) || 0);
+        var rawScale = Math.max(max7Days, dailyTarget * 1.1);
+        var yMax = (rawScale > 0 && isFinite(rawScale)) ? rawScale : 1;
 
-          var track = document.createElement('div');
-          track.className = 'bar-track';
-
-          var fill = document.createElement('div');
-          var hPx = d.net > 0 ? Math.max(8, Math.round((d.net / maxNet) * 76)) : 4;
-          var isOrange = (d.iso === ui.selectedChartDate || d.isToday);
-          fill.className = 'bar-fill' + (d.net > 0 ? ' has-data' : '') + (isOrange ? ' active' : '');
-          fill.style.height = hPx + 'px';
-          track.appendChild(fill);
-
-          var label = document.createElement('span');
-          label.className = 'bar-day tabular';
-          label.textContent = d.label;
-
-          btn.appendChild(track);
-          btn.appendChild(label);
-          btn.addEventListener('click', function () {
-            ui.selectedChartDate = d.iso;
-            renderSevenDayChart();
-          });
-          container.appendChild(btn);
+        var g = WK_CHART_GEOM;
+        var pts = days.map(function (item, idx) {
+          var x = g.PAD_X + (idx * g.PLOT_W) / 6;
+          var y = g.BASE_Y - (item.plotVal / yMax) * g.PLOT_H;
+          if (!isFinite(y)) y = g.BASE_Y;
+          y = Math.max(g.PAD_TOP, Math.min(g.BASE_Y, y));
+          return { x: x, y: y };
         });
+
+        var curveD = buildSmoothSplinePath(pts, g.PAD_TOP, g.BASE_Y);
+        var areaD = curveD + ' L ' + pts[6].x.toFixed(2) + ' ' + g.BASE_Y.toFixed(2) + ' L ' + pts[0].x.toFixed(2) + ' ' + g.BASE_Y.toFixed(2) + ' Z';
+
+        var goalLineSvg = '';
+        if (dailyTarget > 0) {
+          var goalY = g.BASE_Y - (dailyTarget / yMax) * g.PLOT_H;
+          goalY = Math.max(g.PAD_TOP, Math.min(g.BASE_Y, goalY));
+          goalLineSvg = '<line x1="12" y1="' + goalY.toFixed(2) + '" x2="308" y2="' + goalY.toFixed(2) + '" stroke="rgba(0,0,0,0.12)" stroke-width="1" stroke-dasharray="3 4"/>';
+        }
+
+        var dotsSvg = '';
+        days.forEach(function (item, idx) {
+          var pt = pts[idx];
+          var isOver = dailyTarget > 0 && item.net > dailyTarget;
+          if (item.isToday) {
+            dotsSvg += '<circle id="wkTodayDot" cx="' + pt.x.toFixed(2) + '" cy="' + pt.y.toFixed(2) + '" r="3.4" fill="#FFFFFF" stroke="' + (isOver ? '#2442B0' : '#FF6600') + '" stroke-width="2.2"/>';
+          } else if (isOver) {
+            dotsSvg += '<circle cx="' + pt.x.toFixed(2) + '" cy="' + pt.y.toFixed(2) + '" r="2.6" fill="#FFFFFF" stroke="#2442B0" stroke-width="1.8"/>';
+          }
+        });
+
+        var axisHtml = days.map(function (item, idx) {
+          var pctLeft = ((pts[idx].x / g.VIEW_W) * 100).toFixed(3);
+          return '<span class="wk-day-label tabular' + (item.isToday ? ' is-today' : '') + '" data-wk-idx="' + idx + '" style="left:' + pctLeft + '%">' + escapeHtml(item.dayNum) + '</span>';
+        }).join('');
+
+        // gradientUnits="userSpaceOnUse" avoids Safari zero-height objectBoundingBox collapse when all 7 days are 0 đ
+        container.innerHTML =
+          '<svg class="wk-chart-svg" viewBox="0 0 ' + g.VIEW_W + ' ' + g.VIEW_H + '" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' +
+            '<defs>' +
+              '<linearGradient id="wkAreaGrad" gradientUnits="userSpaceOnUse" x1="0" y1="' + g.PAD_TOP + '" x2="0" y2="' + g.BASE_Y + '">' +
+                '<stop offset="0%" stop-color="#FF6600" stop-opacity="0.18"/>' +
+                '<stop offset="100%" stop-color="#FF6600" stop-opacity="0"/>' +
+              '</linearGradient>' +
+            '</defs>' +
+            '<line x1="12" y1="' + g.BASE_Y + '" x2="308" y2="' + g.BASE_Y + '" stroke="rgba(0,0,0,0.06)" stroke-width="1"/>' +
+            goalLineSvg +
+            '<path d="' + areaD + '" fill="url(#wkAreaGrad)"/>' +
+            '<path d="' + curveD + '" fill="none" stroke="#FF6600" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+            dotsSvg +
+            '<g id="wkScrubGroup" style="display:none; pointer-events:none;">' +
+              '<line id="wkScrubLine" x1="0" y1="' + g.BASE_Y + '" x2="0" y2="' + g.BASE_Y + '" stroke="rgba(255,102,0,0.34)" stroke-width="1" stroke-linecap="round"/>' +
+              '<circle id="wkScrubHalo" cx="0" cy="0" r="8.5" fill="rgba(255,102,0,0.20)"/>' +
+              '<circle id="wkScrubDot" cx="0" cy="0" r="4.5" fill="#FFFFFF" stroke="#FF6600" stroke-width="2.5"/>' +
+            '</g>' +
+          '</svg>' +
+          '<div class="wk-axis-row">' + axisHtml + '</div>';
+
+        wkChartCache.days = days;
+        wkChartCache.pts = pts;
+        wkChartCache.total7Net = total7Net;
+        applySevenDayScrub(ui.scrubDayIdx);
       }
 
       function duplicateOrder(id) {
@@ -6160,7 +6528,7 @@
             title.className = 'tx-title';
             title.textContent = item.kind === 'order'
               ? ('Đơn #' + (orderSeqById[item.data.id] || 1))
-              : item.data.category;
+              : formatExpenseLabel(item.data);
             titleRow.appendChild(title);
 
             if (item.kind === 'order' && Number(item.data.tip) > 0) {
@@ -6367,7 +6735,7 @@
 
         listEl.innerHTML = items.map(function (ex) {
           var safeId = escapeHtml(ex.id);
-          var safeCat = escapeHtml(ex.category || 'Khác');
+          var safeCat = escapeHtml(formatExpenseLabel(ex));
           var timeMeta = scope === 'all'
             ? (formatDisplayDate(ex.date) + ' · ' + escapeHtml(ex.time || '00:00'))
             : escapeHtml(ex.time || '00:00');
@@ -6424,6 +6792,9 @@
           resetArm(document.getElementById('btnDeleteOrder'), 'Xóa đơn', 'deleteOrderArmed', 'deleteOrderTimer');
         } else if (id === 'expenseSheetBackdrop') {
           resetArm(document.getElementById('btnDeleteExpense'), 'Xóa chi phí', 'deleteExpenseArmed', 'deleteExpenseTimer');
+          var noteResetEl = document.getElementById('expenseNoteInput');
+          if (noteResetEl) noteResetEl.value = '';
+          setExpenseCatOpen(false);
         } else if (id === 'settingsSheetBackdrop') {
           resetArm(document.getElementById('btnClearAll'), 'Xóa toàn bộ dữ liệu', 'clearAllArmed', 'clearAllTimer');
         } else if (id === 'goalsSheetBackdrop') {
@@ -6486,21 +6857,23 @@
         syncExpenseCatBadge();
 
         var amtIn = document.getElementById('expenseAmountInput');
+        var noteIn = document.getElementById('expenseNoteInput');
         var dIn = document.getElementById('expenseDateInput');
         var now = new Date();
 
         if (expense) {
           amtIn.value = expense.amount > 0 ? formatDots(expense.amount) : '';
           dIn.value = expense.date;
+          if (noteIn) noteIn.value = (expense.category === 'Khác' && expense.note) ? expense.note : '';
           delBtn.style.display = 'flex';
         } else {
           amtIn.value = '';
           dIn.value = getLocalDateStr(now);
+          if (noteIn) noteIn.value = '';
           delBtn.style.display = 'none';
         }
-        ui.expenseCatOpen = false;
         document.getElementById('expenseDateDisplay').textContent = formatDisplayDate(dIn.value);
-        setComposerExtraOpen('btnExpenseToggleCat', 'expenseCatDrawer', false);
+        setExpenseCatOpen(!!(expense && expense.category === 'Khác'));
         autoGrowTextarea(amtIn);
         openSheet('expenseSheetBackdrop');
       }
@@ -6664,7 +7037,7 @@
             rows.push([o.date, o.time, 'Đơn giao', '', o.base, o.bonus || 0, o.tip || 0, total, Math.round(total / rate)]);
           });
           state.expenses.forEach(function (e) {
-            rows.push([e.date, e.time, 'Chi phí', e.category, 0, 0, 0, -e.amount, Math.round(-e.amount / rate)]);
+            rows.push([e.date, e.time, 'Chi phí', formatExpenseLabel(e), 0, 0, 0, -e.amount, Math.round(-e.amount / rate)]);
           });
           var csv = '\uFEFF' + rows.map(function (r) {
             return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(',');
@@ -6751,8 +7124,10 @@
         }
       });
       document.getElementById('btnExpenseToggleCat').addEventListener('click', function () {
-        ui.expenseCatOpen = !ui.expenseCatOpen;
-        setComposerExtraOpen('btnExpenseToggleCat', 'expenseCatDrawer', ui.expenseCatOpen);
+        setExpenseCatOpen(!ui.expenseCatOpen);
+      });
+      document.getElementById('expenseCatBadge').addEventListener('click', function () {
+        setExpenseCatOpen(!ui.expenseCatOpen);
       });
       document.getElementById('btnGoalToggleExtra').addEventListener('click', function () {
         ui.goalExtraOpen = !ui.goalExtraOpen;
@@ -7659,6 +8034,15 @@
           ui.selectedCategory = b.getAttribute('data-cat');
           document.querySelectorAll('#expenseCatGrid .cat-btn').forEach(function (x) { x.classList.toggle('active', x === b); });
           syncExpenseCatBadge();
+          if (ui.selectedCategory === 'Khác') {
+            setExpenseCatOpen(true);
+            var noteEl = document.getElementById('expenseNoteInput');
+            if (noteEl) {
+              try { noteEl.focus({ preventScroll: true }); } catch (err) {}
+            }
+          } else {
+            setExpenseCatOpen(false);
+          }
         });
       });
 
@@ -7733,6 +8117,9 @@
         document.getElementById('expenseFormError').classList.remove('show');
         triggerSendArrowLaunch(document.getElementById('btnExpenseSend'));
 
+        var noteInEl = document.getElementById('expenseNoteInput');
+        var noteVal = (ui.selectedCategory === 'Khác' && noteInEl) ? String(noteInEl.value || '').trim().slice(0, 120) : '';
+
         if (ui.editingExpenseId) {
           var target = state.expenses.find(function (x) { return x.id === ui.editingExpenseId; });
           if (target) {
@@ -7740,6 +8127,8 @@
             target.amount = amt;
             target.date = date;
             target.time = (typeof target.time === 'string' && /^\d{2}:\d{2}$/.test(target.time)) ? target.time : realTime;
+            if (noteVal) target.note = noteVal;
+            else delete target.note;
           }
           saveState();
           closeSheet('expenseSheetBackdrop');
@@ -7747,6 +8136,7 @@
           showToast('Đã cập nhật chi phí');
         } else {
           var created = { id: makeId('e'), category: ui.selectedCategory, amount: amt, date: date, time: realTime, timestamp: now.getTime() };
+          if (noteVal) created.note = noteVal;
           state.expenses.push(created);
           ui.selectedChartDate = created.date;
           saveState();
